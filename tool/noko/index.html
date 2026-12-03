@@ -30,7 +30,7 @@
   --grad-brand: linear-gradient(135deg, #457b9d 0%, #1d3557 100%);
   --grad-logo: linear-gradient(160deg, #1d3557 30%, #457b9d 100%);
   --grad-soft: linear-gradient(135deg, #e3f3f3 0%, #dbeaf2 50%, #fbe6e8 100%);
-  --grad-hero: radial-gradient(600px 420px at 8% 15%, #e63946 0%, transparent 65%), radial-gradient(640px 460px at 95% 90%, #a8dadc 0%, transparent 65%), radial-gradient(520px 380px at 70% 0%, #457b9d 0%, transparent 70%), linear-gradient(135deg, #1d3557, #457b9d);
+  --grad-hero: radial-gradient(600px 420px at 8% 15%, #e2434d 0%, transparent 65%), radial-gradient(640px 460px at 95% 90%, #a8dadc 0%, transparent 65%), radial-gradient(520px 380px at 70% 0%, #457b9d 0%, transparent 70%), linear-gradient(135deg, #1d3557, #457b9d);
   --bg-glow: radial-gradient(800px 600px at 0% 0%, rgba(168,218,220,.95), transparent 70%), radial-gradient(700px 600px at 100% 0%, rgba(230,57,70,.55), transparent 70%), radial-gradient(900px 700px at 100% 100%, rgba(69,123,157,.75), transparent 70%), radial-gradient(800px 600px at 0% 100%, rgba(230,57,70,.35), transparent 70%), linear-gradient(135deg, #a8dadc, #457b9d);
   --shadow-s: 0 1px 2px rgba(29,53,87,.06); --shadow: 0 1px 2px rgba(29,53,87,.04), 0 10px 30px rgba(29,53,87,.07);
   --sheet: #f5f7fa; --mix: #ffffff; --pl: 80%; --grain: rgba(29,53,87,.25);
@@ -179,7 +179,7 @@ button.act:disabled { opacity: 0.45; cursor: default; }
 button.act.primary svg { color: currentColor; }
 button.act.danger svg { color: var(--bad); }
 button.act.primary { background: var(--bad); color: #fff; }
-#btn-fichier.act.primary { background: #e63946; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
+#btn-fichier.act.primary { background: #e2434d; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
 #btn-menu { display: none; }
 button.act.save { background: #2a9d8f; color: #fff; }
 button.act.jaune, .welcome .act.jaune { background: #e9b44c; color: #1d3557; }
@@ -200,10 +200,12 @@ button.act.save svg { color: currentColor; }
 dialog#dlg-mat { border: 0; border-radius: 22px; padding: 0; overflow: hidden; width: min(1320px, 96vw); max-height: 90vh; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
 dialog#dlg-mat::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-mat[open] { display: flex; flex-direction: column; }
-.mat-hero { position: relative; overflow: hidden; padding: 16px 24px; background: var(--grad-hero); color: #fff; flex: none; }
-.mat-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-.65'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 320px; mix-blend-mode: overlay; opacity: .9; }
-.mat-hero > * { position: relative; }
-dialog#dlg-mat .mat-hero h2 { margin: 0; color: #fff; font-size: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.mat-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px 0; flex: none; }
+dialog#dlg-mat .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+#mat-close { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #1d3557; color: #fff; transition: background .15s, transform .15s; }
+:root[data-theme="dark"] #mat-close { background: #2d5577; }
+#mat-close svg { width: 18px; height: 18px; color: #fff; }
+#mat-close:hover, #mat-close:focus-visible { background: #e2434d; transform: none; }
 .mat-corps { padding: 20px 24px 22px; display: flex; flex-direction: column; min-height: 0; flex: 1; }
 #mat-liste { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; overflow: auto; min-height: 0; margin: 0 -8px 16px; padding: 0 8px 4px; outline: none; align-items: start; }
 @media (max-width: 760px) { #mat-liste { grid-template-columns: minmax(0, 1fr); } }
@@ -249,7 +251,7 @@ details.mat-fam .nb { margin-left: auto; font-size: 12px; color: var(--muted); }
 #mat-liste input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .mat-grp .mat-plus { margin: 10px 0 0 24px; }
 .mat-col .mat-ajout { align-self: flex-start; margin-top: 4px; }
-dialog#dlg-mat button.act:not(.primary) { background: var(--panel2); }
+dialog#dlg-mat button.act:not(.primary):not(.save) { background: var(--panel2); }
 .mat-pied { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 #mat-msg { margin-top: 12px; font-size: 13px; min-height: 1.2em; }
 #mat-msg.ok { color: #2a9d8f; } #mat-msg.err { color: var(--bad); }
@@ -458,7 +460,7 @@ tr.se label { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .stat { background: #1d3557; color: #fff; border-radius: 16px; padding: 14px 16px; }
 .stat:nth-child(2) { background: #457b9d; }
 .stat.jaune { background: #e9b44c; color: #1d3557; } .stat.jaune span { color: rgba(29,53,87,.8); }
-.stat:nth-child(3), .stat.tot { background: #e63946; }
+.stat:nth-child(3), .stat.tot { background: #e2434d; }
 .stat b { display: block; font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
 .stat span { color: rgba(255,255,255,.85); font-size: 12px; }
 .buy { width: 100%; margin-top: 12px; }
@@ -563,7 +565,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome .sub { color: rgba(255,255,255,.9); font-size: 15px; max-width: 460px; margin: 0 auto; }
 .welcome .act { background: #fff; color: #1d3557; }
 .welcome .act:not(.primary):not(.jaune) svg { color: #1d3557; }
-.welcome .act.primary { background: #e63946; color: #fff; }
+.welcome .act.primary { background: #e2434d; color: #fff; }
 .welcome .act.primary svg { color: #fff; }
 .welcome .acts { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
@@ -583,7 +585,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .actions > button.act, .actions .menu-wrap > button.act { width: 100%; min-height: 46px; justify-content: flex-start; padding: 10px 14px; gap: 12px; border-radius: 10px; background: transparent !important; color: var(--ink) !important; font-size: 15px; font-weight: 500; }
   .actions > button.act:hover:not(:disabled), .actions .menu-wrap > button.act:hover:not(:disabled) { background: var(--panel2) !important; transform: none; }
   .actions > button.act svg, .actions .menu-wrap > button.act svg { width: 20px; height: 20px; }
-  .actions > .act.primary svg { color: #e63946; } .actions > .act.save svg { color: #2a9d8f; } .actions > .act.jaune svg { color: #e9b44c; } .actions > .act.github svg { color: var(--ink); }
+  .actions > .act.primary svg { color: #e2434d; } .actions > .act.save svg { color: #2a9d8f; } .actions > .act.jaune svg { color: #e9b44c; } .actions > .act.github svg { color: var(--ink); }
   .actions .menu-wrap { width: 100%; }
   .actions .menu-wrap > button.act .lbl { display: inline-flex; align-items: center; justify-content: space-between; flex: 1; }
   .actions .menu { position: static; min-width: 0; margin: 2px 0 4px 18px; padding: 0 0 0 8px; background: transparent; box-shadow: none; border-radius: 0; border-left: 2px solid var(--line); }
@@ -600,9 +602,9 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .welcome .titre { gap: 14px; } .welcome .slogan { font-size: 12px; letter-spacing: .03em; white-space: nowrap; }
   .card.welcome h2 { font-size: 16px; margin: 26px 0 0; font-weight: 400; text-transform: none; letter-spacing: 0; }
   .welcome .sub { font-size: 17px; max-width: none; }
-  .welcome .acts { flex-direction: column; align-items: stretch; margin-top: 26px; gap: 10px; width: min(260px, 100%); margin-inline: auto; }
-  .welcome .act { min-height: 44px; padding: 8px 14px; font-size: 15px; }
-  .welcome .act svg { width: 20px; height: 20px; }
+  .welcome .acts { flex-direction: column; align-items: stretch; margin-top: 26px; gap: 10px; width: min(236px, 100%); margin-inline: auto; }
+  .welcome .act { min-height: 38px; padding: 6px 12px; font-size: 14px; gap: 8px; }
+  .welcome .act svg { width: 18px; height: 18px; }
   .card { padding: 20px 16px; border-radius: 22px; }
   .card h2 { font-size: 13px; }
   input, select { min-height: 48px; }
@@ -800,14 +802,13 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 </main>
 </div>
 <dialog id="dlg-mat">
-  <header class="mat-hero"><h2>Matériauthèque</h2></header>
+  <header class="mat-tete"><h2>Matériauthèque</h2><button type="button" id="mat-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
   <div id="mat-liste"></div>
   <div class="mat-pied">
-    <button type="button" class="act" id="mat-reset">Liste d'origine</button>
+    <button type="button" class="act" id="mat-reset" title="Remet les matériaux de la liste d'origine"><svg><use href="#i-refresh"/></svg>Liste d'origine</button>
     <span style="flex:1"></span>
-    <button type="button" class="act" id="mat-close">Fermer</button>
-    <button type="button" class="act" id="mat-go" title="Ajoute ces matériaux (nom et densité) à un fichier .sc. Les prix restent dans l'outil."><svg><use href="#i-open"/></svg>Importer dans SolidCraft</button>
+    <button type="button" class="act save" id="mat-go" title="Ajoute ces matériaux (nom et densité) à un fichier .sc. Les prix restent dans l'outil."><svg><use href="#i-save"/></svg>Export .sc</button>
   </div>
   <div id="mat-msg" role="status"></div>
   </div>
@@ -2053,7 +2054,7 @@ const LOGO = { w: 240, h: 360, b64: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 const hx = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 // mêmes teintes que l'outil à l'écran (thème clair)
 const INK = hx('#1d3557'), MUTED = hx('#587089'), LINE = hx('#d6dee7'), ACC = hx('#457b9d'), ACCSOFT = hx('#d3e9ee'), ACCLIGHT = hx('#e9f4f6'),
-  PANEL2 = hx('#f3f6fa'), SLATE = hx('#1d3557'), BAND = hx('#e2ebf2'), BAD = hx('#c9303d'), BADSOFT = hx('#fcecee'), ROUGE = hx('#e63946'), BLANC = [1, 1, 1];
+  PANEL2 = hx('#f3f6fa'), SLATE = hx('#1d3557'), BAND = hx('#e2ebf2'), BAD = hx('#c9303d'), BADSOFT = hx('#fcecee'), ROUGE = hx('#e2434d'), BLANC = [1, 1, 1];
 const COUL_TYPE = { massif: hx('#9a6b3f'), panneau: ACC, placage: hx('#2a9d8f'), chant: hx('#e9b44c') };
 const melange = (hex, k) => hx(hex).map(v => v * k + (1 - k));   // couleur du groupe mélangée de blanc (pour le papier)
 function hslRgb(h, s, l) {
@@ -2857,7 +2858,7 @@ const VUE = { yaw: -0.65, pitch: 0.5, zoom: 1, pan: [0, 0], drag: null, mode: 'r
 const seListe = () => [...new Set((S.vue || []).map(v => String(v.se)))].sort((a, b) => a - b);
 const seToutes = () => [...new Set([...(S.vue || []).map(v => String(v.se)), ...S.pieces.map(p => String(p.se || ''))])].sort((a, b) => a - b);
 /* Une couleur de base par sous-ensemble, tirée de la même famille que l'interface (bleu, rouge, vert d'eau, ocre, violet doux, terre cuite, sauge). */
-const PALETTE_SE = ['#457b9d', '#e63946', '#2a9d8f', '#e9b44c', '#7b6fa8', '#e07a5f', '#81b29a', '#5c7aa6'];
+const PALETTE_SE = ['#457b9d', '#e2434d', '#2a9d8f', '#e9b44c', '#7b6fa8', '#e07a5f', '#81b29a', '#5c7aa6'];
 function hex2hsl(x) {
   const r = parseInt(x.slice(1, 3), 16) / 255, g = parseInt(x.slice(3, 5), 16) / 255, b = parseInt(x.slice(5, 7), 16) / 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
@@ -2869,7 +2870,7 @@ function hex2hsl(x) {
 const baseSE = se => { const i = Math.max(0, seToutes().indexOf(String(se))), hex = PALETTE_SE[i % PALETTE_SE.length]; const [h, s] = hex2hsl(hex); return { hex, h, s }; };
 const couleurSE = se => baseSE(se).hex;
 /* Couleur par matière : « MDF · 19 mm » (panneaux : matière + épaisseur) ou l'essence seule (massif). */
-const PALETTE_MAT = ['#c8873c', '#457b9d', '#e63946', '#2a9d8f', '#7b6fa8', '#e9b44c', '#81b29a', '#e07a5f', '#5c7aa6', '#9a6b3f', '#d97ab0', '#8d99ae'];
+const PALETTE_MAT = ['#c8873c', '#457b9d', '#e2434d', '#2a9d8f', '#7b6fa8', '#e9b44c', '#81b29a', '#e07a5f', '#5c7aa6', '#9a6b3f', '#d97ab0', '#8d99ae'];
 const matCorps = b => { const l = ligneDeCorps(b); if (!l) return 'Sans matière'; const m = l.mat || 'Sans matière'; return l.kind === 'massif' || !(l.E > 0) ? m : `${m} · ${fr(l.E, 1).replace(',0', '')} mm`; };
 const matListe = () => [...new Set((S.vue || []).map(matCorps))].sort((a, b) => a.localeCompare(b, 'fr'));
 function couleurCorps(b, liste) {
@@ -3520,7 +3521,7 @@ function familleMat(m) {   // regroupement purement visuel
   if (/^(sipo|sapelli|moabi|movingui|ipe|cumaru|teck|iroko|wenge|padouk|acajou)/.test(n)) return 'Bois exotiques';
   return 'Feuillus';
 }
-const COUL_FAM = { 'CP': '#e9b44c', 'Mélaminés': '#e63946', 'Panneaux 3 plis': '#7b6fa8', 'MDF et OSB': '#457b9d', 'Placages et chants': '#e07a5f', 'Autres panneaux': '#587089', 'Feuillus': '#2a9d8f', 'Résineux': '#81b29a', 'Bois exotiques': '#e07a5f' };
+const COUL_FAM = { 'CP': '#e9b44c', 'Mélaminés': '#e2434d', 'Panneaux 3 plis': '#7b6fa8', 'MDF et OSB': '#457b9d', 'Placages et chants': '#e07a5f', 'Autres panneaux': '#587089', 'Feuillus': '#2a9d8f', 'Résineux': '#81b29a', 'Bois exotiques': '#e07a5f' };
 const FAMILLES = { p: ['CP', 'Mélaminés', 'Panneaux 3 plis', 'MDF et OSB', 'Placages et chants'], e: ['Feuillus', 'Résineux', 'Bois exotiques'] };
 const OUV_MATS = new Set();   // familles dépliées (clé « catégorie|famille »)
 function afficherMats() {
@@ -3577,7 +3578,7 @@ async function enrichirSC(f) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act="materiaux"]'); if (b) { afficherMats(); msgMat(''); document.getElementById('dlg-mat').showModal(); return; }
-  if (e.target.id === 'mat-close') document.getElementById('dlg-mat').close();
+  if (e.target.closest('#mat-close')) document.getElementById('dlg-mat').close();
   const ad = e.target.closest('[data-madd]'); if (ad) { const c = ad.dataset.madd; MATS.push({ nom: '', d: c === 'p' ? 0.7 : 0.6, cat: c }); const fm = familleMat(MATS[MATS.length - 1]); OUV_MATS.add(c + '|' + fm); OUV_MATS.add('g|' + c + '|' + fm + '|' + (MATS.length - 1)); sauverMats(); afficherMats(); const last = [...document.querySelectorAll('#mat-liste input[data-gnom]')].find(x => !x.value && catMat(MATS[+x.dataset.gnom]) === c); if (last) last.focus(); }
   if (e.target.id === 'mat-reset') { MATS = MATS_DEFAUT.map(m => ({ ...m })); sauverMats(); afficherMats(); }
   const dup = e.target.closest('[data-mdup]'); if (dup) { const i = +dup.dataset.mdup, c = { ...MATS[i] }; delete c.ep; delete c.prix; if (!c.cat) c.cat = catMat(MATS[i]); MATS.splice(i + 1, 0, c); sauverMats(); afficherMats(); const nx = document.querySelector(`#mat-liste input[data-m="ep"][data-i="${i + 1}"]`); if (nx) nx.focus(); return; }
