@@ -356,7 +356,7 @@ td { padding: 2px 3px; vertical-align: middle; }
 #t-pieces .seg, #t-stock .seg { background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; gap: 0; }
 #t-pieces .seg button + button, #t-stock .seg button + button { border-left: 0; }
 #t-pieces .seg button, #t-stock .seg button { padding: 4px 2px; border: 0; background: transparent; border-radius: 3px; color: color-mix(in srgb, var(--ink) 26%, transparent); }
-#t-pieces .seg button:hover, #t-stock .seg button:hover { color: var(--ink); }
+@media (hover: hover) { #t-pieces .seg button:not(.on):hover, #t-stock .seg button:not(.on):hover { color: color-mix(in srgb, var(--ink) 60%, transparent); } }   /* pas de survol « collé » au doigt : il ressemblait à un état actif */
 #t-pieces .seg button.on, #t-stock .seg button.on { color: var(--ink); background: transparent; }
 #t-pieces .seg svg, #t-stock .seg svg { width: 21px; height: 21px; } #t-pieces .seg.chants svg { width: 19px; height: 19px; }
 #t-pieces td .seg, #t-stock td .seg { margin: 0 auto; }
