@@ -3940,8 +3940,9 @@ tout();
 (() => {
   if (!window.matchMedia('(hover: hover)').matches) return;
   const b = document.createElement('div'); b.id = 'bulle'; b.setAttribute('role', 'tooltip'); document.body.appendChild(b);
-  let cible = null, minuteur = 0;
-  const cacher = () => { clearTimeout(minuteur); minuteur = 0; b.classList.remove('on'); cible = null; };
+  let cible = null, minuteur = 0, dernier = 0;   // DELAI : attente avant l'apparition (ms)
+  const DELAI = 900;
+  const cacher = () => { clearTimeout(minuteur); minuteur = 0; if (b.classList.contains('on')) dernier = Date.now(); b.classList.remove('on'); cible = null; };
   const montrer = el => {
     b.textContent = el.dataset.tip; b.style.left = '0px'; b.style.top = '0px';
     const r = el.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
@@ -3959,7 +3960,7 @@ tout();
       if (t) { el.dataset.tip = t; if (!el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', t); }
     }
     if (!el.dataset.tip) return;
-    cible = el; minuteur = setTimeout(() => montrer(el), 120);
+    cible = el; minuteur = setTimeout(() => montrer(el), Date.now() - dernier < 400 ? 150 : DELAI);   // enchaînement rapide d'une bulle à l'autre
   });
   document.addEventListener('mouseout', e => { if (cible && !cible.contains(e.relatedTarget)) cacher(); });
   ['pointerdown', 'keydown', 'wheel'].forEach(t => document.addEventListener(t, cacher, true));
