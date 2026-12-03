@@ -181,6 +181,7 @@ button.act.danger svg { color: var(--bad); }
 button.act.primary { background: var(--bad); color: #fff; }
 #btn-fichier.act.primary { background: #e2434d; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
 #btn-menu { display: none; }
+td.resume { display: none; }
 button.act.save { background: #2a9d8f; color: #fff; }
 button.act.jaune, .welcome .act.jaune { background: #e9b44c; color: #1d3557; }
 button.act.github, .welcome .act.github { background: #24292f; color: #fff; }
@@ -659,6 +660,57 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .kpi b { font-size: 22px; } .kpi span { font-size: 13px; }
   section.group { overflow-x: auto; } svg.plan { min-width: 720px; }
   td button.ghost { background: var(--panel); }
+  /* ---- téléphone, v2 : lignes compactes dépliables (stock, fiche de débit) et synthèse resserrée ---- */
+  #card-stock, #card-pieces, #synthese .card { padding: 14px 12px 8px; border-radius: 18px; }
+  #card-stock h2, #card-pieces h2, #synthese .card h2 { font-size: 11.5px; margin: 0 0 8px 3px; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; } .kpis > :last-child:nth-child(odd) { grid-column: auto; }
+  .kpi { padding: 8px 10px; gap: 8px; border-radius: 12px; } .kpi svg { width: 20px; height: 20px; } .kpi b { font-size: 16px; line-height: 1.1; } .kpi span { font-size: 10.5px; line-height: 1.2; }
+  .grid-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .stat { padding: 8px 10px; border-radius: 12px; } .stat b { font-size: 15px; line-height: 1.15; white-space: nowrap; } .stat span { font-size: 10.5px; line-height: 1.2; display: block; margin-top: 2px; }
+  table.buy td, table.buy th { padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; }
+  .note-prix { font-size: 10.5px; line-height: 1.35; }
+  #t-stock tr:not(:has(th)), #t-pieces tr[data-pi]:not(.se):not(:has(th)), #t-pieces tr[data-mk]:not(.se):not(:has(th)) { display: block; margin: 0; padding: 0; background: transparent; border-radius: 0; border-top: 1px solid var(--line); position: relative; }
+  #t-stock tr:not(:has(th)):first-of-type, #t-pieces tr.se + tr[data-pi], #t-pieces tr.se + tr[data-mk] { border-top: 0; }
+  #t-stock tr:not(:has(th)):not(.ouvert) > td:not(.resume), #t-pieces tr[data-pi]:not(.ouvert) > td:not(.resume):not(:nth-child(17)):not(:nth-child(18)), #t-pieces tr[data-mk]:not(.ouvert) > td:not(.resume):not(:nth-child(16)):not(:nth-child(17)) { display: none; }
+  :is(#t-stock, #t-pieces) td.resume { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; row-gap: 1px; align-items: center; padding: 8px 40px 8px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :is(#t-stock, #t-pieces) td.resume::before { content: none !important; }
+  :is(#t-stock, #t-pieces) td.resume .rs-rep { grid-row: 1 / 3; font: 600 12px var(--mono); color: var(--accent); }
+  :is(#t-stock, #t-pieces) td.resume .rs-i { grid-row: 1 / 3; color: var(--accent); display: grid; place-items: center; } :is(#t-stock, #t-pieces) td.resume .rs-i svg { width: 20px; height: 20px; }
+  :is(#t-stock, #t-pieces) td.resume .rs-nm { font-weight: 600; font-size: 14px; letter-spacing: -.005em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :is(#t-stock, #t-pieces) td.resume .rs-nm em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 12px; }
+  :is(#t-stock, #t-pieces) td.resume .rs-d { grid-column: 2; font: 11.5px var(--mono); color: var(--muted); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } :is(#t-stock, #t-pieces) td.resume .rs-d b { color: var(--ink); font-weight: 500; }
+  #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(16), #t-pieces tr[data-mk] > td:nth-child(17),
+  #t-stock tr:not(.stock-massif):not(:has(th)) > td:nth-child(8), #t-stock tr.stock-massif > td:nth-child(6) { position: absolute; top: 5px; z-index: 2; display: block; }
+  #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-mk] > td:nth-child(16) { right: 2px; }
+  #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(17) { right: 36px; }
+  #t-pieces tr[data-pi]:not(.ouvert) > td:nth-child(18), #t-pieces tr[data-mk]:not(.ouvert) > td:nth-child(17) { display: none; }
+  #t-stock tr:not(.stock-massif):not(:has(th)) > td:nth-child(8), #t-stock tr.stock-massif > td:nth-child(6) { right: 2px; top: 9px; }
+  #t-pieces tr[data-pi] > td:nth-child(17) button, #t-pieces tr[data-pi] > td:nth-child(18) button.ghost, #t-pieces tr[data-mk] > td:nth-child(16) button, #t-pieces tr[data-mk] > td:nth-child(17) button.ghost,
+  #t-stock td:nth-child(8) button.ghost, #t-stock tr.stock-massif td:nth-child(6) button.ghost { min-width: 32px; min-height: 32px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; box-shadow: none; background: transparent; display: grid; place-items: center; font-size: 16px; }
+  #t-pieces tr[data-pi] > td:nth-child(17) svg, #t-pieces tr[data-mk] > td:nth-child(16) svg { width: 18px; height: 18px; }
+  #t-pieces tr[data-pi].ouvert:not(.se):not(:has(th)), #t-pieces tr[data-mk].ouvert:not(.se):not(:has(th)), #t-stock tr.ouvert:not(:has(th)) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; padding-bottom: 10px; align-items: end; }
+  :is(#t-stock, #t-pieces) td.resume { grid-column: 1 / -1; grid-row: 1; }
+  :is(#t-stock, #t-pieces) tr.ouvert > td.resume { padding-right: 74px; }
+  #t-pieces tr[data-pi].ouvert:not(.se):not(:has(th)), #t-pieces tr[data-mk].ouvert:not(.se):not(:has(th)), #t-stock tr.ouvert:not(:has(th)) { background: var(--panel2); border-radius: 12px; border-top: 0; margin: 4px 0; padding: 0 10px 12px; }
+  :is(#t-stock, #t-pieces) tr.ouvert > td { background: transparent; }
+  :is(#t-stock, #t-pieces) tr.ouvert > td.resume { padding-left: 0; }
+  #t-pieces tr:not(.se):not(:has(th)) td.resume, #t-stock tr:not(:has(th)) td.resume { padding: 8px 40px 8px 2px !important; } #t-pieces tr.ouvert:not(.se):not(:has(th)) td.resume, #t-stock tr.ouvert:not(:has(th)) td.resume { padding: 8px 74px 8px 0 !important; }
+  :is(#t-stock, #t-pieces) .ouvert > td:not(.resume)::before { font-size: 10.5px; font-weight: 500; margin: 0 0 2px 2px; }
+  :is(#t-stock, #t-pieces) .ouvert input:not([type=checkbox]) { min-height: 38px !important; padding-top: 6px; padding-bottom: 6px; border-radius: 9px; }
+  #t-pieces tr.ouvert td:nth-child(1) { grid-area: 2 / 1 / 3 / 4; } #t-pieces tr.ouvert td:nth-child(2) { grid-area: 2 / 4 / 3 / 10; } #t-pieces tr.ouvert td:nth-child(3) { grid-area: 2 / 10 / 3 / 13; }
+  #t-pieces tr.ouvert td:nth-child(4) { grid-area: 3 / 1 / 4 / 13; }
+  #t-pieces tr.ouvert td:nth-child(5) { grid-area: 4 / 1 / 5 / 5; } #t-pieces tr.ouvert td:nth-child(6) { grid-area: 4 / 5 / 5 / 9; } #t-pieces tr.ouvert td:nth-child(7) { grid-area: 4 / 9 / 5 / 13; }
+  #t-pieces tr.ouvert td:nth-child(8) { grid-area: 5 / 1 / 6 / 5; } #t-pieces tr.ouvert td:nth-child(9) { grid-area: 5 / 5 / 6 / 9; } #t-pieces tr.ouvert td:nth-child(10) { grid-area: 5 / 9 / 6 / 13; }
+  #t-pieces tr.ouvert td:nth-child(14) { grid-area: 6 / 1 / 7 / 6; } #t-pieces tr.ouvert td:nth-child(15) { grid-area: 6 / 6 / 7 / 13; } #t-pieces tr.ouvert td:nth-child(16) { grid-area: 7 / 1 / 8 / 13; }
+  #t-pieces tr.massif.ouvert td:nth-child(14) { grid-area: 6 / 1 / 7 / 13; } #t-pieces tr.massif.ouvert td:nth-child(15) { grid-area: 7 / 1 / 8 / 13; } #t-pieces tr.massif.ouvert td:nth-child(16), #t-pieces tr.massif.ouvert td:nth-child(17) { grid-area: auto; }
+  .seg { margin: 0; } .seg button { min-height: 34px; } .seg svg, .seg.chants svg { width: 20px; height: 20px; }
+  #t-stock tr:not(.stock-massif).ouvert td:nth-child(1) { grid-area: 2 / 1 / 3 / 13; } #t-stock tr:not(.stock-massif).ouvert td:nth-child(2) { grid-area: 3 / 1 / 4 / 4; } #t-stock tr:not(.stock-massif).ouvert td:nth-child(3) { grid-area: 3 / 4 / 4 / 7; } #t-stock tr:not(.stock-massif).ouvert td:nth-child(4) { grid-area: 3 / 7 / 4 / 10; } #t-stock tr:not(.stock-massif).ouvert td:nth-child(5) { grid-area: 3 / 10 / 4 / 13; }
+  #t-stock tr:not(.stock-massif).ouvert td:nth-child(6) { grid-area: 4 / 7 / 5 / 13; } #t-stock tr:not(.stock-massif).ouvert td:nth-child(7) { grid-area: 4 / 1 / 5 / 7; }
+  #t-stock tr.stock-massif.ouvert td:nth-child(1) { grid-area: 2 / 1 / 3 / 13; } #t-stock tr.stock-massif.ouvert td:nth-child(3) { grid-area: 3 / 1 / 4 / 7; } #t-stock tr.stock-massif.ouvert td:nth-child(5) { grid-area: 3 / 7 / 4 / 13; } #t-stock tr.stock-massif.ouvert td:nth-child(4) { grid-area: auto; display: none; }
+  #t-pieces tr.se { margin: 8px 0 0; border-radius: 10px; min-height: 0; align-items: stretch; } #t-pieces tr.se td:not([style*="display"]) { display: flex; align-items: center; } #t-pieces tr.se td { padding: 5px 4px; font-size: 13px; letter-spacing: .02em; } #t-pieces tr.se td.se-num { padding: 5px 0 5px 11px; } #t-pieces tr.se td.se-nom { padding: 5px 8px 5px 6px; }
+  #t-pieces tr.se button.eye, #t-pieces tr.se button.ghost { min-width: 30px; min-height: 30px; width: 30px; height: 30px; padding: 0; }
+  #t-pieces tr.se svg { width: 16px; height: 16px; }
+  #t-pieces tr.se td.se-nom { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; } #t-pieces tr.se td.se-nom label { overflow: hidden; text-overflow: ellipsis; } #t-pieces tr.se td.se-n { flex: none; font: 500 11.5px var(--font); color: rgba(255,255,255,.88); padding-right: 2px; }
+  #t-pieces tr.sous { margin: 0; padding: 4px 10px; font-size: 12px; }
 }
 
 /* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
@@ -1672,10 +1724,45 @@ function majDebits(tr, l, piece = false, force = false) {   // recopie les dimen
     el.value = el.disabled ? f1(x) : (x ?? ''); el.classList.toggle('ov', l.ov?.[ok] != null);
   }
   { const el = tr.querySelector('[data-q="all"]'); if (el) el.textContent = qtxt(l); }
+  majResume(tr);
 }
 function majMassifStock() {
+  setTimeout(majResumes, 0);
   const t = document.getElementById('t-stock'); t.querySelectorAll('tr.stock-massif').forEach(r => r.remove()); t.insertAdjacentHTML('beforeend', htmlStockMassif());
 }
+/* ------------------------------------------------ téléphone : résumé d'une ligne et dépliage (stock, fiche de débit) */
+const OUVERTS = new Set();
+function cleRangee(tr) { return tr.dataset.pi !== undefined ? 'p' + tr.dataset.pi : tr.dataset.mk !== undefined ? 'm' + tr.dataset.mk : (tr.classList.contains('stock-massif') ? 'sm' : 's') + [...tr.parentNode.children].indexOf(tr); }
+function majResume(tr) {
+  if (!tr || tr.querySelector('th') || tr.classList.contains('se') || tr.classList.contains('sous') || tr.classList.contains('esp')) return;
+  const v = q => { const e = tr.querySelector(q); return e ? String(e.value ?? '').trim() : ''; };
+  const n = x => x === '' ? '—' : x;
+  let html = '';
+  if (tr.dataset.pi !== undefined) {
+    const k = c => v(`input[data-k="${c}"]`);
+    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qty') || '1')}</em></span><span class="rs-d"><b>${esc(k('mat'))} ${esc(k('ep'))}</b> · ${esc(n(k('fL')))}×${esc(n(k('fW')))} → ${esc(n(v('[data-deb="L"]')))}×${esc(n(v('[data-deb="W"]')))}</span>`;
+  } else if (tr.dataset.mk !== undefined) {
+    const k = c => v(`input[data-mf="${c}"]`);
+    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qt') || '1')}</em></span><span class="rs-d"><b>${esc(k('mat'))} ${esc(k('E'))}</b> · ${esc(n(k('L')))}×${esc(n(k('W')))} → ${esc(n(v('[data-deb="L"]')))}×${esc(n(v('[data-deb="W"]')))}</span>`;
+  } else if (tr.classList.contains('stock-massif')) {
+    html = `<span class="rs-i"><svg><use href="#i-massif"/></svg></span><span class="rs-nm">${esc(v('input[data-mnom]'))}<em>massif</em></span><span class="rs-d">plot ${esc(n(v('input[data-epm]')))} mm · ${esc(n(v('input[data-pxm]')))} €/m³</span>`;
+  } else {
+    const k = c => v(`input[data-k="${c}"]`);
+    html = `<span class="rs-i"><svg><use href="#i-panneau"/></svg></span><span class="rs-nm">${esc(k('mat'))}<em>${esc(k('ep'))} mm</em></span><span class="rs-d">${esc(n(k('L')))}×${esc(n(k('W')))} · ${esc(k('qty') || '∞')} · ${esc(n(v('input[data-pxs]')))} €/m²</span>`;
+  }
+  let td = tr.querySelector(':scope > td.resume');
+  if (!td) { td = document.createElement('td'); td.className = 'resume'; td.colSpan = 19; tr.appendChild(td); }
+  if (td.innerHTML !== html) td.innerHTML = html;
+  tr.classList.toggle('ouvert', OUVERTS.has(cleRangee(tr)));
+}
+function majResumes() { document.querySelectorAll('#t-stock tr, #t-pieces tr').forEach(majResume); }
+document.addEventListener('click', e => {
+  const td = e.target.closest('td.resume'); if (!td) return;
+  const tr = td.parentNode, c = cleRangee(tr);
+  if (OUVERTS.has(c)) OUVERTS.delete(c); else OUVERTS.add(c);
+  tr.classList.toggle('ouvert', OUVERTS.has(c));
+});
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const tr = e.target.closest && e.target.closest('#t-stock tr, #t-pieces tr'); if (tr) majResume(tr); }));
 function appliquerPlis() {
   let cache = false;
   for (const tr of document.querySelectorAll('#t-pieces tr')) {
@@ -1746,7 +1833,7 @@ function tableaux() {
       <td><input type="text" class="obs" data-t="pieces" data-i="${i}" data-k="obs" value="${esc(p.obs ?? p.lig?.obs ?? '')}" aria-label="Observations"></td>
       <td>${oeil('data-eyep', i, off, off ? 'Afficher cette ligne' : 'Masquer cette ligne')}</td>
       <td><button type="button" class="ghost" data-del="pieces" data-i="${i}" aria-label="Supprimer cette ligne" title="Supprimer cette ligne">✕</button></td><td class="vide"></td></tr>` + sousLignes(p.lig) }; })).join('');
-  appliquerPlis();
+  appliquerPlis(); majResumes();
   document.querySelectorAll('input[data-se]').forEach(c => {
     const ps = [...S.pieces.filter(p => (p.se || '') === c.dataset.se), ...lignesMassif(true).filter(l => (l.se || '') === c.dataset.se).map(l => ({ on: !l.off }))], on = ps.filter(p => p.on).length;
     c.checked = on === ps.length; c.indeterminate = on > 0 && on < ps.length;
