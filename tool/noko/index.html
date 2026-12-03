@@ -1638,6 +1638,52 @@ function emballer(items, stocks, kerf, trim, politique, bmax = 0) {
   }
   return { feuilles, non };
 }
+/** Coupe guillotine libre (récursive) : chaque pièce est posée dans un rectangle libre, puis le reste est partagé par une coupe qui traverse tout le rectangle,
+    dans un sens ou dans l'autre. On peut donc couper d'abord en tranche, y sortir des pièces, puis continuer dans la longueur sur l'autre partie.
+    Coupe dans la longueur du panneau (parallèle au guide) : interdite si les deux morceaux dépassent la course du guide parallèle (bmax). */
+function emballerLibre(items, stocks, kerf, trim, politique, bmax, fit, scission) {
+  const reste = stocks.map(s => s.qty == null ? Infinity : s.qty);
+  const feuilles = [], non = [];
+  const oris = (it, fil) => { const l = orients(it, fil); if (!bmax) return l; const g = l.filter(t => dim(it, t).h <= bmax + EPS); return g.length ? g : l; };
+  const entre = (it, s) => orients(it, s.fil).some(t => { const d = dim(it, t); return d.w <= s.L - 2 * trim + EPS && d.h <= s.W - 2 * trim + EPS; });
+  const mieux = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+  const cherche = liste => {
+    let best = null;
+    for (const f of liste) for (const [ri, r] of f.libres.entries()) for (const t of oris(items.cur, f.fil)) {
+      const d = dim(items.cur, t); if (d.w > r.w + EPS || d.h > r.h + EPS) continue;
+      const dw = r.w - d.w, dh = r.h - d.h;
+      const sc = fit === 'BAF' ? [r.w * r.h - d.w * d.h, Math.min(dw, dh)] : fit === 'BSSF' ? [Math.min(dw, dh), Math.max(dw, dh)] : [Math.max(dw, dh), Math.min(dw, dh)];
+      if (!best || mieux(sc, best.sc)) best = { sc, f, ri, t, d };
+    }
+    return best;
+  };
+  for (const it of items) {
+    items.cur = it;
+    let best = cherche(feuilles);
+    if (!best) {
+      const cands = [];
+      stocks.forEach((s, si) => { if (reste[si] > 0 && entre(it, s)) cands.push({ si, area: s.L * s.W }); });
+      if (!cands.length) { non.push({ it, raison: stocks.some(s => entre(it, s)) ? 'stock épuisé' : 'plus grande que le panneau' }); continue; }
+      cands.sort((a, b) => politique === 'grand' ? b.area - a.area : a.area - b.area);
+      const s = stocks[cands[0].si]; reste[cands[0].si]--;
+      const f = { si: cands[0].si, fil: s.fil || 'aucun', L: s.L, W: s.W, uw: s.L - 2 * trim, uh: s.W - 2 * trim, y: 0, bandes: [], placees: [], libres: [{ x: 0, y: 0, w: s.L - 2 * trim, h: s.W - 2 * trim }] };
+      feuilles.push(f); best = cherche([f]);
+    }
+    const { f, ri, t, d } = best, r = f.libres.splice(ri, 1)[0];
+    f.placees.push({ it, x: trim + r.x, y: trim + r.y, w: d.w, h: d.h, t });
+    const rw = r.w - d.w - kerf, rh = r.h - d.h - kerf;   // largeur / hauteur restantes (lame comprise)
+    const H = () => [rw > 1 ? { x: r.x + d.w + kerf, y: r.y, w: rw, h: d.h } : null, rh > 1 ? { x: r.x, y: r.y + d.h + kerf, w: r.w, h: rh } : null];   // coupe dans la longueur d'abord
+    const V = () => [rw > 1 ? { x: r.x + d.w + kerf, y: r.y, w: rw, h: r.h } : null, rh > 1 ? { x: r.x, y: r.y + d.h + kerf, w: d.w, h: rh } : null];   // coupe en travers d'abord
+    const ripOk = !bmax || rh <= 1 || Math.min(d.h, rh) <= bmax + EPS;   // coupe dans la longueur : un des deux morceaux doit tenir contre le guide
+    const aire = L => L.reduce((m, q) => q ? Math.max(m, q.w * q.h) : m, 0);
+    let H1 = true;
+    if (scission === 'V') H1 = false; else if (scission === 'SAS') H1 = rw < rh; else if (scission === 'LAS') H1 = rw >= rh;
+    else if (scission === 'MAX') H1 = aire(H()) >= aire(V()); else if (scission === 'MIN') H1 = aire(H()) < aire(V());
+    if (H1 && !ripOk) H1 = false;
+    f.libres.push(...(H1 ? H() : V()).filter(Boolean));
+  }
+  return { feuilles, non };
+}
 function optimiser(g, stocks, kerf, trim, bmax = 0) {
   const items = [];
   for (const p of g.pieces) for (let i = 0; i < p.qty; i++) items.push({ id: p.id, rep: p.rep, nom: p.nom, w: p.L, h: p.W, mode: p.mode || 'libre', ck: cleP(p), se: p.se || '', ref: p });
@@ -1648,15 +1694,22 @@ function optimiser(g, stocks, kerf, trim, bmax = 0) {
     (a, b) => o0(b).w - o0(a).w || o0(b).h - o0(a).h || a.ck.localeCompare(b.ck),
     (a, b) => b.w * b.h - a.w * a.h || a.ck.localeCompare(b.ck)
   ];
-  let meilleur = null, cle = null;
-  for (const o of ordres) for (const pol of ['grand', 'petit']) {
-    const r = emballer([...items].sort(o), stocks, kerf, trim, pol, bmax);
+  const evalue = r => {
     const aireTot = r.feuilles.reduce((s, f) => s + f.L * f.W, 0);
     const grandeChute = r.feuilles.length ? Math.max(0, ...r.feuilles[r.feuilles.length - 1].libres.map(q => q.w * q.h)) : 0;
-    const k = [r.non.length, aireTot, r.feuilles.length, -grandeChute];
-    const mieux = !cle || k.some((v, i) => { for (let j = 0; j < i; j++) if (k[j] !== cle[j]) return false; return v < cle[i]; });
-    if (mieux) { meilleur = r; cle = k; }
-  }
+    return [r.non.length, aireTot, r.feuilles.length, -grandeChute];
+  };
+  const meilleurDe = (cands) => { let m = null, c = null; for (const { r } of cands) { const k = evalue(r); const mieux = !c || k.some((v, i) => { for (let j = 0; j < i; j++) if (k[j] !== c[j]) return false; return v < c[i]; }); if (mieux) { m = r; c = k; } } return { r: m, k: c }; };
+  // 1) bandes puis tranches (classique, lisible à la scie)
+  const classiques = []; for (const o of ordres) for (const pol of ['grand', 'petit']) classiques.push({ r: emballer([...items].sort(o), stocks, kerf, trim, pol, bmax) });
+  const cl = meilleurDe(classiques);
+  // 2) guillotine libre : tranche d'abord, puis longueur sur une autre partie, etc. ; retenue seulement si elle fait vraiment mieux (moins de pièces refusées, de matière ou de panneaux)
+  const libres = [];
+  const ordresL = [...ordres, (a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) || b.w * b.h - a.w * a.h || a.ck.localeCompare(b.ck)];
+  if (items.length <= 400) for (const o of ordresL) for (const pol of ['grand', 'petit']) for (const fit of ['BAF', 'BSSF', 'BLSF']) for (const sc of ['H', 'V', 'SAS', 'LAS', 'MAX', 'MIN']) libres.push({ r: emballerLibre([...items].sort(o), stocks, kerf, trim, pol, bmax, fit, sc) });
+  const li = libres.length ? meilleurDe(libres) : null;
+  let meilleur = cl.r;
+  if (li && li.k.slice(0, 3).some((v, i) => { for (let j = 0; j < i; j++) if (li.k[j] !== cl.k[j]) return false; return v < cl.k[i]; })) meilleur = li.r;
   return meilleur;
 }
 
@@ -2417,7 +2470,7 @@ function pagesCalepinage(pages) {
   const util = PW - 2 * MG, avecPanneaux = D.res.length > 0, mass = lignesMassif();
   if (!avecPanneaux && !mass.length) return;
   let p = new Pg(), y = entete(p, avecPanneaux ? 'Calepinage' : 'Synthèse');
-  if (avecPanneaux) { p.texte(MG, y + 2, 8, false, MUTED, `Dimensions majorées des pièces en panneau   ·   lame ${fr(D.kerf, 1)} mm   ·   rive ${fr(D.trim)} mm   ·   coupes guillotine (bandes${S.bande > 0 ? ' de ' + fr(S.bande) + ' mm max' : ''}, puis tranches)`); y += 18; }
+  if (avecPanneaux) { p.texte(MG, y + 2, 8, false, MUTED, `Dimensions majorées des pièces en panneau   ·   lame ${fr(D.kerf, 1)} mm   ·   rive ${fr(D.trim)} mm   ·   coupes guillotine de bord à bord, dans les deux sens${S.bande > 0 ? ' (coupes dans la longueur : ' + fr(S.bande) + ' mm max contre le guide)' : ''}`); y += 18; }
   const tw = (util - 24) / 3, act = S.pieces.filter(actif);
   const kp = [['Pièces', String(act.reduce((n, z) => n + (+z.qty || 0), 0) + mass.reduce((n, l) => n + (+l.qt || 0), 0)), 0], ['Sous-ensembles', String(new Set([...act, ...mass].map(z => z.se || '')).size), 1], ['Matières', String(new Set([...act.map(z => norm(z.mat) + '|' + z.ep), ...mass.map(l => norm(l.mat) + '|' + l.E)]).size), 2]];
   kp.forEach(([lib, val, k], i) => {

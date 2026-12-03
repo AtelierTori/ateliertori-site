@@ -163,7 +163,9 @@ Le cœur de l'outil : la liste de toutes les pièces, groupées par **sous-ensem
 
 ## Fenêtre : Calepinage
 
-Pour chaque matière en panneau, Noko calcule le **placement des pièces sur les panneaux** (coupes de type guillotine : bandes, puis tranches), en tenant compte de l'épaisseur de lame, de la rive, du sens du fil et de la rotation autorisée.
+Pour chaque matière en panneau, Noko calcule le **placement des pièces sur les panneaux** en tenant compte de l'épaisseur de lame, de la rive, du sens du fil, de la rotation autorisée et de la largeur maximale des bandes (guide parallèle).
+
+Les coupes sont toujours de type **guillotine** (de bord à bord). Noko essaie d'abord le classique « bandes dans la longueur, puis tranches », puis une guillotine **libre** : on peut couper d'abord en tranche, y sortir des pièces, puis continuer dans la longueur sur l'autre partie. La disposition libre n'est retenue que si elle économise des panneaux ou de la matière.
 
 - Chaque **panneau** est dessiné avec ses pièces numérotées, ses chutes et son taux d'utilisation. Les traits indiquent le sens du fil du panneau.
 - En-tête de panneau : dimensions, nombre de pièces, prix éventuel.
