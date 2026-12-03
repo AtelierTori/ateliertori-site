@@ -609,7 +609,16 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .card h2 { font-size: 13px; }
   input, select { min-height: 48px; }
   input[type=checkbox] { min-height: 0; width: 24px; height: 24px; }
-  #card-vue { min-height: 420px; }
+  #card-vue { order: -1; height: 46svh; min-height: 270px; max-height: 420px; padding: 14px 12px; }
+  #vue-fantome { order: -1; }
+  .page { gap: 10px; }
+  #card-params { gap: 12px; padding: 14px 12px 12px; }
+  #card-params input, #card-params select { min-height: 40px; }
+  #card-params .pg { gap: 10px 8px; } #card-params .pg3 { gap: 10px 8px; }
+  #card-params label { font-size: 11.5px; }
+  #card-params .pbloc { padding: 10px 12px 12px; gap: 8px; border-radius: 14px; } #card-params .pbloc h3 { font-size: 10.5px; } #card-params .pbloc h3 svg { width: 20px; height: 20px; }
+  #card-vue > .hint { display: none; }
+  #card-vue > .legende { max-width: calc(100% - 90px); font-size: 11.5px; gap: 4px 12px; } #card-vue .legende .lg-t { font-size: 10px; }
   .hint { font-size: 13px; }
   #t-stock, #t-stock tbody, #t-pieces, #t-pieces tbody { display: block; width: 100%; min-width: 0; }
   #t-pieces colgroup { display: none; }
@@ -674,7 +683,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-stock tr:not(:has(th)):not(.ouvert) > td:not(.resume), #t-pieces tr[data-pi]:not(.ouvert) > td:not(.resume):not(:nth-child(17)):not(:nth-child(18)), #t-pieces tr[data-mk]:not(.ouvert) > td:not(.resume):not(:nth-child(16)):not(:nth-child(17)) { display: none; }
   :is(#t-stock, #t-pieces) td.resume { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; row-gap: 1px; align-items: center; padding: 8px 40px 8px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   :is(#t-stock, #t-pieces) td.resume::before { content: none !important; }
-  :is(#t-stock, #t-pieces) td.resume .rs-rep { grid-row: 1 / 3; font: 600 12px var(--mono); color: var(--accent); }
+  :is(#t-stock, #t-pieces) td.resume .rs-rep { grid-row: 1 / 3; font: 400 13px var(--font); color: var(--ink); }
   :is(#t-stock, #t-pieces) td.resume .rs-i { grid-row: 1 / 3; color: var(--accent); display: grid; place-items: center; } :is(#t-stock, #t-pieces) td.resume .rs-i svg { width: 20px; height: 20px; }
   :is(#t-stock, #t-pieces) td.resume .rs-nm { font-weight: 600; font-size: 14px; letter-spacing: -.005em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :is(#t-stock, #t-pieces) td.resume .rs-nm em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 12px; }
   :is(#t-stock, #t-pieces) td.resume .rs-d { grid-column: 2; font: 11.5px var(--mono); color: var(--muted); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } :is(#t-stock, #t-pieces) td.resume .rs-d b { color: var(--ink); font-weight: 500; }
@@ -693,7 +702,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-pieces tr[data-pi].ouvert:not(.se):not(:has(th)), #t-pieces tr[data-mk].ouvert:not(.se):not(:has(th)), #t-stock tr.ouvert:not(:has(th)) { background: var(--panel2); border-radius: 12px; border-top: 0; margin: 4px 0; padding: 0 10px 12px; }
   :is(#t-stock, #t-pieces) tr.ouvert > td { background: transparent; }
   :is(#t-stock, #t-pieces) tr.ouvert > td.resume { padding-left: 0; }
-  #t-pieces tr:not(.se):not(:has(th)) td.resume, #t-stock tr:not(:has(th)) td.resume { padding: 8px 40px 8px 2px !important; } #t-pieces tr.ouvert:not(.se):not(:has(th)) td.resume, #t-stock tr.ouvert:not(:has(th)) td.resume { padding: 8px 74px 8px 0 !important; }
+  #t-pieces tr:not(.se):not(:has(th)) td.resume, #t-stock tr:not(:has(th)) td.resume { padding: 8px 40px 8px 2px !important; } #t-pieces tr.ouvert:not(.se):not(:has(th)) td.resume, #t-stock tr.ouvert:not(:has(th)) td.resume { padding: 8px 74px 8px 0 !important; } #t-pieces tr.ouvert:not(.se):not(:has(th)) td.resume.un { padding: 0 !important; }
   :is(#t-stock, #t-pieces) .ouvert > td:not(.resume)::before { font-size: 10.5px; font-weight: 500; margin: 0 0 2px 2px; }
   :is(#t-stock, #t-pieces) .ouvert input:not([type=checkbox]) { min-height: 38px !important; padding-top: 6px; padding-bottom: 6px; border-radius: 9px; }
   #t-pieces tr.ouvert td:nth-child(1) { grid-area: 2 / 1 / 3 / 4; } #t-pieces tr.ouvert td:nth-child(2) { grid-area: 2 / 4 / 3 / 10; } #t-pieces tr.ouvert td:nth-child(3) { grid-area: 2 / 10 / 3 / 13; }
@@ -709,6 +718,14 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-pieces tr.se { margin: 8px 0 0; border-radius: 10px; min-height: 0; align-items: stretch; } #t-pieces tr.se td:not([style*="display"]) { display: flex; align-items: center; } #t-pieces tr.se td { padding: 5px 4px; font-size: 13px; letter-spacing: .02em; } #t-pieces tr.se td.se-num { padding: 5px 0 5px 11px; } #t-pieces tr.se td.se-nom { padding: 5px 8px 5px 6px; }
   #t-pieces tr.se button.eye, #t-pieces tr.se button.ghost { min-width: 30px; min-height: 30px; width: 30px; height: 30px; padding: 0; }
   #t-pieces tr.se svg { width: 16px; height: 16px; }
+  /* ligne de pièce : une seule ligne (repère, nom × quantité, type, flèche) */
+  :is(#t-stock, #t-pieces) td.resume.un { grid-template-columns: 38px minmax(0, 1fr) auto; row-gap: 0; padding: 0 !important; min-height: 40px; }
+  :is(#t-stock, #t-pieces) td.resume.un .rs-rep, :is(#t-stock, #t-pieces) td.resume.un .rs-nm { grid-row: 1; }
+  :is(#t-stock, #t-pieces) td.resume.un .rs-t { grid-row: 1; grid-column: 3; color: var(--accent); display: grid; place-items: center; margin-right: 42px; } :is(#t-stock, #t-pieces) td.resume.un .rs-t svg { width: 18px; height: 18px; }
+  :is(#t-stock, #t-pieces) td.resume .rs-chev { position: absolute; right: 8px; top: 12px; width: 16px; height: 16px; color: var(--muted); transition: transform .15s; } :is(#t-stock, #t-pieces) tr.ouvert > td.resume .rs-chev { transform: rotate(180deg); }
+  #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-mk] > td:nth-child(16) { right: 34px; top: 4px; }
+  #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(17) { right: 66px; top: 4px; }
+  #t-pieces tr.se td.se-n { order: 6; } #t-pieces tr.se td:nth-child(5) { order: 5; } #t-pieces tr.se td:nth-child(7) { order: 7; }
   #t-pieces tr.se td.se-nom { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; } #t-pieces tr.se td.se-nom label { overflow: hidden; text-overflow: ellipsis; } #t-pieces tr.se td.se-n { flex: none; font: 500 11.5px var(--font); color: rgba(255,255,255,.88); padding-right: 2px; }
   #t-pieces tr.sous { margin: 0; padding: 4px 10px; font-size: 12px; }
 }
@@ -1737,15 +1754,15 @@ function majResume(tr) {
   if (!tr || tr.querySelector('th') || tr.classList.contains('se') || tr.classList.contains('sous') || tr.classList.contains('esp')) return;
   const v = q => { const e = tr.querySelector(q); return e ? String(e.value ?? '').trim() : ''; };
   const n = x => x === '' ? '—' : x;
-  let html = '';
+  let html = '', un = false;
   if (tr.dataset.pi !== undefined) {
     const k = c => v(`input[data-k="${c}"]`);
-    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qty') || '1')}</em></span><span class="rs-d"><b>${esc(k('mat'))} ${esc(k('ep'))}</b> · ${esc(n(k('fL')))}×${esc(n(k('fW')))} → ${esc(n(v('[data-deb="L"]')))}×${esc(n(v('[data-deb="W"]')))}</span>`;
+    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qty') || '1')}</em></span><span class="rs-t"><svg><use href="#i-panneau"/></svg></span><svg class="rs-chev"><use href="#i-chev"/></svg>`; un = true;
   } else if (tr.dataset.mk !== undefined) {
     const k = c => v(`input[data-mf="${c}"]`);
-    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qt') || '1')}</em></span><span class="rs-d"><b>${esc(k('mat'))} ${esc(k('E'))}</b> · ${esc(n(k('L')))}×${esc(n(k('W')))} → ${esc(n(v('[data-deb="L"]')))}×${esc(n(v('[data-deb="W"]')))}</span>`;
+    html = `<span class="rs-rep">${esc(k('rep'))}</span><span class="rs-nm">${esc(k('nom'))}<em>× ${esc(k('qt') || '1')}</em></span><span class="rs-t"><svg><use href="#i-massif"/></svg></span><svg class="rs-chev"><use href="#i-chev"/></svg>`; un = true;
   } else if (tr.classList.contains('stock-massif')) {
-    html = `<span class="rs-i"><svg><use href="#i-massif"/></svg></span><span class="rs-nm">${esc(v('input[data-mnom]'))}<em>massif</em></span><span class="rs-d">plot ${esc(n(v('input[data-epm]')))} mm · ${esc(n(v('input[data-pxm]')))} €/m³</span>`;
+    html = `<span class="rs-i"><svg><use href="#i-massif"/></svg></span><span class="rs-nm">${esc(v('input[data-mnom]'))}<em>plot ${esc(n(v('input[data-epm]')))} mm</em></span><span class="rs-d">${esc(n(v('input[data-pxm]')))} €/m³</span>`;
   } else {
     const k = c => v(`input[data-k="${c}"]`);
     html = `<span class="rs-i"><svg><use href="#i-panneau"/></svg></span><span class="rs-nm">${esc(k('mat'))}<em>${esc(k('ep'))} mm</em></span><span class="rs-d">${esc(n(k('L')))}×${esc(n(k('W')))} · ${esc(k('qty') || '∞')} · ${esc(n(v('input[data-pxs]')))} €/m²</span>`;
@@ -1753,6 +1770,7 @@ function majResume(tr) {
   let td = tr.querySelector(':scope > td.resume');
   if (!td) { td = document.createElement('td'); td.className = 'resume'; td.colSpan = 19; tr.appendChild(td); }
   if (td.innerHTML !== html) td.innerHTML = html;
+  td.classList.toggle('un', un);
   tr.classList.toggle('ouvert', OUVERTS.has(cleRangee(tr)));
 }
 function majResumes() { document.querySelectorAll('#t-stock tr, #t-pieces tr').forEach(majResume); }
