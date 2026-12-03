@@ -685,7 +685,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   :is(#t-stock, #t-pieces) td.resume::before { content: none !important; }
   :is(#t-stock, #t-pieces) td.resume .rs-rep { grid-row: 1 / 3; font: 400 13px var(--font); color: var(--ink); }
   :is(#t-stock, #t-pieces) td.resume .rs-i { grid-row: 1 / 3; color: var(--accent); display: grid; place-items: center; } :is(#t-stock, #t-pieces) td.resume .rs-i svg { width: 20px; height: 20px; }
-  :is(#t-stock, #t-pieces) td.resume .rs-nm { font-weight: 600; font-size: 14px; letter-spacing: -.005em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :is(#t-stock, #t-pieces) td.resume .rs-nm em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 12px; }
+  :is(#t-stock, #t-pieces) td.resume .rs-nm { font-weight: 400; font-size: 14px; letter-spacing: -.005em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :is(#t-stock, #t-pieces) td.resume .rs-nm em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 12px; }
   :is(#t-stock, #t-pieces) td.resume .rs-d { grid-column: 2; font: 11.5px var(--mono); color: var(--muted); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } :is(#t-stock, #t-pieces) td.resume .rs-d b { color: var(--ink); font-weight: 500; }
   #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(16), #t-pieces tr[data-mk] > td:nth-child(17),
   #t-stock tr:not(.stock-massif):not(:has(th)) > td:nth-child(8), #t-stock tr.stock-massif > td:nth-child(6) { position: absolute; top: 5px; z-index: 2; display: block; }
@@ -733,6 +733,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-mk] > td:nth-child(16) { right: 34px; }
   #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(17) { right: 66px; }
   #t-pieces tr.ouvert td.resume .rs-t { display: none !important; }
+  #t-pieces tr.se td.se-num, #t-pieces tr.se td.se-nom { font-size: 14.5px; font-weight: 700; letter-spacing: 0; } #t-pieces tr.se td.se-nom { padding-right: 0; }
   #t-pieces tr.se td.se-nom { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; } #t-pieces tr.se td.se-nom label { overflow: hidden; text-overflow: ellipsis; } #t-pieces tr.se td.se-n { flex: none; font: 500 11.5px var(--font); color: rgba(255,255,255,.88); padding-right: 2px; }
   #t-pieces tr.sous { margin: 0; padding: 4px 10px; font-size: 12px; }
 }
@@ -3123,7 +3124,7 @@ function dessinerVueLogiciel() {   // rendu de secours (sans carte graphique) : 
       const f = j / n, x = Math.round(ax + (bx - ax) * f), y = Math.round(ay + (by - ay) * f), z = p[2] + (q[2] - p[2]) * f;
       for (let dx = 0; dx < ep; dx++) for (let dy = 0; dy < ep; dy++) {
         const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
-        const i = Y * W + X; if (z <= zb[i] + biais) { px[4 * i] = 255; px[4 * i + 1] = 255; px[4 * i + 2] = 255; px[4 * i + 3] = 255; }
+        const i = Y * W + X; if (z <= zb[i] + biais) { px[4 * i] = 22; px[4 * i + 1] = 30; px[4 * i + 2] = 46; px[4 * i + 3] = 255; }
       }
     }
   }
@@ -3175,7 +3176,7 @@ const GLV = (() => {
         float kp = aE.x < .5 ? ka : kb;
         vec2 ndc = p.xy * kp * uS + uPan + ((vec2(-d.y, d.x) * aE.y + d * sg) * uW * .5) / uSz;
         gl_Position = vec4(ndc, (uD > 0. ? (1. - kp) * uD / (uR * 1.3) : p.z / (uR * 1.3)) - .004, 1.); }`,
-      `precision mediump float; void main() { gl_FragColor = vec4(1., 1., 1., 1.); }`);
+      `precision mediump float; void main() { gl_FragColor = vec4(22. / 255., 30. / 255., 46. / 255., 1.); }`);
   } catch (e) { return null; }
   const U = p => n => gl.getUniformLocation(p, n), uf = U(pf), ul = U(pl);
   const bufF = gl.createBuffer(), bufL = gl.createBuffer(); let nF = 0, nL = 0, sig = null, rgF = [];
