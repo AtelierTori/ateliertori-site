@@ -152,3 +152,11 @@
     tx = null;
   });
 })();
+
+/* Onglet du navigateur : « Atelier Tori | À propos » quand la section À propos est à l'écran (accueil) */
+(() => {
+  const about = document.getElementById('a-propos');
+  if (!about || !('IntersectionObserver' in window)) return;
+  const base = document.title;
+  new IntersectionObserver(([e]) => { document.title = e.isIntersecting ? 'Atelier Tori | À propos' : base; }, { threshold: 0.5 }).observe(about);
+})();

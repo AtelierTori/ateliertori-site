@@ -3,7 +3,10 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>Atelier Tori - Tool - v1.0</title>
+<title>Atelier Tori | Tool</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-noir-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/favicon-blanc-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Google+Sans:wght@400;500;600&display=swap">
@@ -1610,11 +1613,11 @@ function appliquerPlis() {
 }
 const VERSION = '1.0';   // version du projet, affichée à côté du titre et dans l'onglet
 (() => {   // onglet du navigateur : titre avec la version, favicon = logo Tori (blanc sur fond bleu nuit)
-  document.title = 'Atelier Tori - Tool - v' + VERSION;
+  document.title = 'Atelier Tori | Tool';
   document.getElementById('version').textContent = 'v' + VERSION;   // dès l'ouverture, pour que l'en-tête ne bouge pas au chargement d'un projet
   try {
     const m = /url\(["']?(data:image\/png;base64,[^"')]+)/.exec(getComputedStyle(document.querySelector('.logo')).webkitMaskImage || getComputedStyle(document.querySelector('.logo')).maskImage || '');
-    if (!m) return;
+    if (!m || document.querySelector('link[rel="icon"][type="image/svg+xml"]')) return;   // favicon du site déjà présent
     const img = new Image();
     const sombre = matchMedia('(prefers-color-scheme: dark)');
     const dessiner = () => {   // logo seul, sans fond : blanc si le navigateur est en mode sombre, noir sinon
