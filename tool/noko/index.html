@@ -2858,9 +2858,9 @@ function majChants() {
 function majSens(tr, mode) {
   tr.querySelectorAll('[data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-function appliquerSens(b, type, v) {   // b : un bouton de la ligne à modifier
+function appliquerSens(b, type, v, retour = false) {   // b : un bouton de la ligne à modifier
   const i = +b.dataset.i;
-  const retour = dernierTactile || (window.event && window.event.type === 'click' && window.event.detail === 0);   // doigt ou clavier : retoucher l'option active la désactive (retour à « libre » / « aucun »)
+  // retour : retoucher l'option active la désactive (retour à « libre » / « aucun »)
   if (type === 'mode') { const p = S.pieces[i]; if (!p) return; if (p.mode === v && retour && v !== 'libre') v = 'libre'; if (p.mode === v) return; p.mode = v; majSens(b.closest('tr'), v); }
   else {
     const st = S.stock[i]; if (!st) return; if ((st.fil || 'aucun') === v && retour && v !== 'aucun') v = 'aucun';
@@ -2873,8 +2873,7 @@ let dernierTactile = false;
 document.addEventListener('pointerdown', e => { dernierTactile = e.pointerType === 'touch'; }, true);
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.mode) { appliquerSens(b, 'mode', b.dataset.mode); return; }
-  if (b.dataset.fil) { appliquerSens(b, 'fil', b.dataset.fil); return; }
+  if (b.dataset.mode || b.dataset.fil) { if (e.detail > 0 && !dernierTactile) return; const t = b.dataset.mode ? 'mode' : 'fil'; appliquerSens(b, t, b.dataset[t], true); return; }   // souris : déjà traité à l'appui (glissé) ; doigt et clavier : ici
   if (b.dataset.mfil !== undefined) { const l = S.fiche && S.fiche.lignes[+b.dataset.mfil]; if (l) { l.fil = b.dataset.v; b.closest('.seg').querySelectorAll('button').forEach(x => { const on = x.dataset.v === l.fil; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); dessinerVue(); sauver(); } return; }
   if (b.dataset.chant) {
     const k = b.dataset.chant;
@@ -3812,7 +3811,7 @@ tout();
   const cible = el => { const b = el && el.closest && el.closest('button[data-mode], button[data-fil]'); return b && (type === 'mode' ? b.dataset.mode !== undefined : b.dataset.fil !== undefined) ? b : null; };
   document.addEventListener('pointerdown', e => {
     const b = e.target.closest && e.target.closest('button[data-mode], button[data-fil]'); if (!b || e.button > 0 || e.pointerType === 'touch') return;
-    e.preventDefault(); type = b.dataset.mode !== undefined ? 'mode' : 'fil'; valeur = b.dataset[type]; appliquerSens(b, type, valeur);
+    e.preventDefault(); type = b.dataset.mode !== undefined ? 'mode' : 'fil'; valeur = b.dataset[type]; appliquerSens(b, type, valeur, true);
   });
   document.addEventListener('pointermove', e => {
     if (!type || !(e.buttons & 1)) return;
