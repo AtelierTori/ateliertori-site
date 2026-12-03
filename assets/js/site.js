@@ -4,10 +4,12 @@
   const icon = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.2"><path d="${d}"/></svg>`;
 
   /* ---- En-tête : le nom « Atelier Tori » s'efface dès qu'on défile ---- */
+  // Le nom reste affiché au chargement ; il ne s'efface qu'après un vrai défilement.
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 30);
+  let armed = false;
+  const onScroll = () => { if (armed) header.classList.toggle('is-scrolled', scrollY > 160); };
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  addEventListener('load', () => setTimeout(() => { armed = true; onScroll(); }, 600));
 
   /* ---- Menu mobile ---- */
   const toggle = document.querySelector('.menu-toggle');
@@ -17,23 +19,29 @@
   });
   document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-  /* ---- Parallaxe des images de fond ---- */
+  /* ---- Parallaxe des images de fond (comme sur Wix : l'image défile à 80 % de la vitesse) ---- */
   const bgs = [...document.querySelectorAll('.panel-bg')];
   if (bgs.length && !reduce) {
+    const K = 0.2;
     let ticking = false;
+    const size = () => bgs.forEach(bg => {
+      const H = bg.parentElement.offsetHeight, vh = innerHeight;
+      bg.style.top = `${-Math.round(K * vh)}px`;
+      bg.style.height = `${Math.round(H + K * vh + K * H)}px`;
+    });
     const update = () => {
       const vh = innerHeight;
       bgs.forEach(bg => {
         const r = bg.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const p = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // -0.5 … 0.5
-        bg.style.transform = `translate3d(0, ${(-p * r.height * 0.2).toFixed(1)}px, 0)`;
+        if (r.bottom < -50 || r.top > vh + 50) return;
+        const ty = Math.max(-K * r.height, Math.min(K * vh, K * r.top));
+        bg.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
       });
       ticking = false;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
+    addEventListener('resize', () => { size(); update(); });
+    size(); update();
   }
 
   /* ---- Apparition douce des textes ---- */
