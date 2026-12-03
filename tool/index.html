@@ -586,6 +586,18 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   section.group { overflow-x: auto; } svg.plan { min-width: 720px; }
   td button.ghost { background: var(--panel); }
 }
+
+/* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
+.topbar { margin-top: -14px; }
+.brand { gap: 16px; }
+.brand > div { border-left: 0; padding-left: 0; min-height: 36px; }
+.brand h1 { font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
+.brand h1 .ver { margin-left: 6px; font-size: 12px; font-weight: 400; letter-spacing: .2em; vertical-align: 0; }
+@media (max-width: 700px) {
+  .topbar { margin-top: -6px; }
+  .logo { width: 24px; height: 36px; }
+  .brand h1 { font-size: 12px; } .brand > div { min-height: 36px; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
