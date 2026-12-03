@@ -83,8 +83,7 @@ Il est **préférable d'affecter les matériaux directement dans le modèle 3D**
 |---|---|
 | <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Actualiser** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Ouvre un autre fichier. |
-| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Enregistrer le projet** | Télécharge un fichier `.noko` qui contient tout le projet. |
-| <img src="img/icones/pdf.svg" width="22" height="22" alt="" align="center"> **Exporter** | Menu : **Export PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> ou **Export prestataire** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
+| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Exporter** | Bouton vert, menu déroulant : **Exporter le projet Noko** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (fichier `.noko` qui contient tout le projet), **Exporter en PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> ou **Exporter prestataire** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
 | <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
 | <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Effacer** | Vide le projet en cours. |
@@ -181,18 +180,19 @@ Ta bibliothèque de matériaux (nom, densité…), accessible depuis l'accueil o
 - **Export .sc** : ajoute ces matériaux à un fichier SolidCraft, pour retrouver les mêmes noms dans ton logiciel de 3D. Les prix restent dans Noko.
 - La croix en haut à droite ferme la fenêtre.
 
-## Exports : PDF et prestataires
+## Exports : projet, PDF et prestataires
 
 Menu **Exporter** :
 
-- **Export PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse.
-- **Export prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier.
+- **Exporter le projet Noko** : voir la section suivante.
+- **Exporter en PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse.
+- **Exporter prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier.
 
 Le nom des fichiers reprend le nom du projet.
 
 ## Enregistrer et rouvrir un projet (.noko)
 
-**Enregistrer le projet** télécharge un fichier `nom-du-projet.noko`. Il contient tout : les pièces et leurs réglages (chants, sens du fil, lignes masquées), les panneaux en stock, les paramètres, la 3D et la position de la vue. Pour reprendre ton travail, glisse simplement ce fichier dans Noko.
+**Exporter le projet Noko** télécharge un fichier `nom-du-projet.noko`. Il contient tout : les pièces et leurs réglages (chants, sens du fil, lignes masquées), les panneaux en stock, les paramètres, la 3D et la position de la vue. Pour reprendre ton travail, glisse simplement ce fichier dans Noko.
 
 Les anciens fichiers `.tori` restent lisibles.
 
