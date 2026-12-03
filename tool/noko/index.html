@@ -2337,8 +2337,8 @@ function signature(p, x, yBase, c = MUTED) {
 }
 function pied(p, n, N) {
   p.ligne(MG, PH - 26, PW - MG, PH - 26, 0.6, LINE);
-  signature(p, MG, PH - 14);
-  p.droite(PW - MG, PH - 14, 7.5, true, MUTED, `Page ${n} / ${N}`);
+  signature(p, PW - MG - lw(SIGN, 6.5, false) - 12, PH - 14);
+  p.texte(MG, PH - 14, 7.5, true, MUTED, `Page ${n} / ${N}`);
 }
 const titreSection = (p, y, t, x = MG) => p.texte(x, y, 7.5, true, MUTED, t.toUpperCase(), 1.1);
 const teteBande = (p, x, y, w, h) => p.rrect(x, y, w, h, 7, PANEL2);
