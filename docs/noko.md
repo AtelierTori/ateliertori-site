@@ -81,7 +81,7 @@ Il est **préférable d'affecter les matériaux directement dans le modèle 3D**
 
 | Élément | Rôle |
 |---|---|
-| <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Actualiser** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
+| <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Recharger le projet** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Ouvre un autre fichier. |
 | <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Exporter** | Bouton vert, menu déroulant : **Exporter le projet Noko** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (fichier `.noko` qui contient tout le projet), **Exporter en PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> ou **Exporter prestataire** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |

@@ -165,9 +165,11 @@ button.act .chev { width: 14px; height: 14px; margin-left: -2px; }
 .menu button > svg:not(.chev) { width: 18px; height: 18px; flex: none; color: var(--accent); }
 .menu button:disabled { opacity: .45; cursor: default; }
 @media (min-width: 701px) {
+  .menu .sub-wrap .submenu { left: auto; right: 100%; margin: 0 6px 0 0; } .menu .sub-wrap .submenu::before { left: auto; right: -10px; }
   .menu, .menu .sub-wrap .submenu { background: #2a9d8f; box-shadow: 0 10px 30px rgba(14,60,54,.4); }
   .menu button { color: #fff; }
   .menu button > svg:not(.chev), .menu button svg.chev { color: #fff; }
+  .menu .sub-wrap > button .chev { transform: rotate(90deg); }
   .menu button:hover, .menu .sub-wrap:hover > button, .menu .sub-wrap:focus-within > button { background: rgba(255,255,255,.2); }
 }
 .menu .sub-wrap { position: relative; }
@@ -811,7 +813,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Noko<small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
-    <button type="button" class="act icone" id="btn-refresh" disabled title="Actualiser depuis le fichier d'origine" aria-label="Actualiser depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Actualiser</span></button>
+    <button type="button" class="act icone" id="btn-refresh" disabled title="Recharger le projet depuis le fichier d'origine" aria-label="Recharger le projet depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Recharger le projet</span></button>
     <button type="button" class="act primary" id="btn-fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
     <div class="menu-wrap">
       <button type="button" class="act save" id="btn-export" disabled aria-haspopup="true" aria-expanded="false"><svg><use href="#i-save"/></svg><span class="lbl">Exporter<svg class="chev"><use href="#i-chev"/></svg></span></button>
