@@ -202,10 +202,9 @@ dialog#dlg-mat::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur
 dialog#dlg-mat[open] { display: flex; flex-direction: column; }
 .mat-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px 0; flex: none; }
 dialog#dlg-mat .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-#mat-close { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #1d3557; color: #fff; transition: background .15s, transform .15s; }
-:root[data-theme="dark"] #mat-close { background: #2d5577; }
-#mat-close svg { width: 18px; height: 18px; color: #fff; }
-#mat-close:hover, #mat-close:focus-visible { background: #e2434d; transform: none; }
+#mat-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); transition: color .15s; }
+#mat-close svg { width: 22px; height: 22px; color: currentColor; }
+#mat-close:hover, #mat-close:focus-visible { color: var(--bad); background: transparent; transform: none; }   /* comme la croix de suppression des matériaux en stock */
 .mat-corps { padding: 20px 24px 22px; display: flex; flex-direction: column; min-height: 0; flex: 1; }
 #mat-liste { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; overflow: auto; min-height: 0; margin: 0 -8px 16px; padding: 0 8px 4px; outline: none; align-items: start; }
 @media (max-width: 760px) { #mat-liste { grid-template-columns: minmax(0, 1fr); } }
