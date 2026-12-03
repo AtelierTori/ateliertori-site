@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Noko — © 2026 SARL Atelier Tori — licence MIT (voir LICENSE) — https://www.ateliertori.com -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Noko — © 2026 SARL Atelier Tori — licence MIT (voir LICENSE) — https://www.ateliertori.com -->
 <meta charset="utf-8">
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <title>Atelier Tori | Noko</title>
@@ -840,10 +840,11 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-panneau"/></svg>Panneaux</h3>
-        <div class="pg3">
+        <div class="pg">
           <div class="mini"><label for="kerf" title="Épaisseur de lame"><svg><use href="#i-lame"/></svg>Ép. lame</label><div class="inp"><input type="number" id="kerf" min="0" step="0.5" value="4"><span>mm</span></div></div>
           <div class="mini"><label for="trim" title="Bord de chaque panneau laissé inutilisé"><svg><use href="#i-diese"/></svg>Rive</label><div class="inp"><input type="number" id="trim" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini"><label for="sur-pan" title="Majoration ajoutée à la longueur et à la largeur finies de chaque panneau"><svg><use href="#i-rive"/></svg>Surcote</label><div class="inp"><input type="number" id="sur-pan" min="0" step="1" value="20"><span>mm</span></div></div>
+          <div class="mini"><label for="bande" title="Largeur maximale d'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée."><svg><use href="#i-largeur"/></svg>Bande max</label><div class="inp"><input type="number" id="bande" min="0" step="10" value="800"><span>mm</span></div></div>
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-massif"/></svg>Massif</h3>
@@ -914,20 +915,20 @@ function formatDefaut(mat) {
 }
 const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
-const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {} };
+const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {} };
 let nextId = 1;
 
 /* ------------------------------------------------------------ stockage local */
 const CLE = 'calepinage-atelier-v2';
 function sauver() {
-  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, sur2: S.sur, presets: S.presets })); } catch (e) { /* stockage indisponible : on continue sans */ }
+  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, bande: S.bande, sur2: S.sur, presets: S.presets })); } catch (e) { /* stockage indisponible : on continue sans */ }
 }
 function charger() {
   try {
     const raw = localStorage.getItem(CLE);
     if (!raw) return;
     const d = JSON.parse(raw);
-    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
+    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
   } catch (e) { /* ignoré */ }
 }
 
@@ -1010,7 +1011,7 @@ function enregistrerProjet() {
   const r3 = a => Array.from(a, x => Math.round(x * 1000) / 1000);
   const d = {
     format: 'noko-projet', version: 1, enregistre: new Date().toISOString(),
-    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, sur: S.sur,
+    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, sur: S.sur,
     fiche: S.fiche, stock: S.stock, prix: PRIX,
     pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 })),
     vue: (S.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: r3(b.P), idx: Array.from(b.idx) })),
@@ -1024,7 +1025,7 @@ function enregistrerProjet() {
 }
 function restaurerProjet(d) {
   if (!d || d.format !== 'noko-projet' && d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
-  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; if (d.sur) Object.assign(S.sur, d.sur);
+  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; if (d.sur) Object.assign(S.sur, d.sur);
   S.fiche = d.fiche || null; S.stock = d.stock || [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
   S.pieces = (d.pieces || []).map(({ ligIdx, ...p }) => ({ ...p, lig: S.fiche && ligIdx >= 0 ? S.fiche.lignes[ligIdx] : undefined }));
@@ -1582,7 +1583,9 @@ const dim = (it, t) => t ? { w: it.h, h: it.w } : { w: it.w, h: it.h };
 const cleP = p => norm(p.nom) + '|' + p.L + '|' + p.W;
 /** Coupe guillotine à deux niveaux : on coupe d'abord des bandes dans le sens de la longueur du panneau,
     puis chaque bande est recoupée en tranches (une pièce = une tranche). */
-function emballer(items, stocks, kerf, trim, politique) {
+function emballer(items, stocks, kerf, trim, politique, bmax = 0) {
+  // bande plus large que la course du guide parallèle : interdite, sauf pour une pièce qui ne peut pas faire autrement (ses deux côtés dépassent)
+  const oris = (it, fil) => { const l = orients(it, fil); if (!bmax) return l; const g = l.filter(t => dim(it, t).h <= bmax + EPS); return g.length ? g : l; };
   const reste = stocks.map(s => s.qty == null ? Infinity : s.qty);
   const feuilles = [], non = [];
   const entre = (it, s) => orients(it, s.fil).some(t => { const d = dim(it, t); return d.w <= s.L - 2 * trim + EPS && d.h <= s.W - 2 * trim + EPS; });
@@ -1590,7 +1593,7 @@ function emballer(items, stocks, kerf, trim, politique) {
   for (const it of items) {
     let best = null;
     feuilles.forEach((f, fi) => {
-      for (const t of orients(it, f.fil)) {
+      for (const t of oris(it, f.fil)) {
         const d = dim(it, t);
         f.bandes.forEach((b, bi) => {
           const libre = f.uw - b.x - kerf;
@@ -1615,7 +1618,7 @@ function emballer(items, stocks, kerf, trim, politique) {
       const f = { si: cands[0].si, fil: s.fil || 'aucun', L: s.L, W: s.W, uw: s.L - 2 * trim, uh: s.W - 2 * trim, y: 0, bandes: [], placees: [], libres: [] };
       feuilles.push(f);
       let ch = null;
-      for (const t of orients(it, f.fil)) { const d = dim(it, t); if (d.w <= f.uw + EPS && d.h <= f.uh + EPS && (!ch || d.h < ch.d.h)) ch = { t, d }; }
+      for (const t of oris(it, f.fil)) { const d = dim(it, t); if (d.w <= f.uw + EPS && d.h <= f.uh + EPS && (!ch || d.h < ch.d.h)) ch = { t, d }; }
       best = { fi: feuilles.length - 1, bi: -1, t: ch.t, d: ch.d };
     }
     const f = feuilles[best.fi], d = best.d;
@@ -1635,7 +1638,7 @@ function emballer(items, stocks, kerf, trim, politique) {
   }
   return { feuilles, non };
 }
-function optimiser(g, stocks, kerf, trim) {
+function optimiser(g, stocks, kerf, trim, bmax = 0) {
   const items = [];
   for (const p of g.pieces) for (let i = 0; i < p.qty; i++) items.push({ id: p.id, rep: p.rep, nom: p.nom, w: p.L, h: p.W, mode: p.mode || 'libre', ck: cleP(p), se: p.se || '', ref: p });
   // orientation préférée : le côté le plus court fait la hauteur de la bande
@@ -1647,7 +1650,7 @@ function optimiser(g, stocks, kerf, trim) {
   ];
   let meilleur = null, cle = null;
   for (const o of ordres) for (const pol of ['grand', 'petit']) {
-    const r = emballer([...items].sort(o), stocks, kerf, trim, pol);
+    const r = emballer([...items].sort(o), stocks, kerf, trim, pol, bmax);
     const aireTot = r.feuilles.reduce((s, f) => s + f.L * f.W, 0);
     const grandeChute = r.feuilles.length ? Math.max(0, ...r.feuilles[r.feuilles.length - 1].libres.map(q => q.w * q.h)) : 0;
     const k = [r.non.length, aireTot, r.feuilles.length, -grandeChute];
@@ -1827,7 +1830,7 @@ function tableaux() {
   document.getElementById('projet').value = S.projet || ''; document.getElementById('date').value = S.date || '';
   const actives = S.pieces.filter(actif);
   document.getElementById('kerf').value = S.kerf;
-  document.getElementById('trim').value = S.trim;
+  document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande;
   for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
@@ -1987,8 +1990,12 @@ function calculer() {
   for (const g of gs) {
     const stocks = S.stock.filter(s => cleGroupe(s.mat, s.ep) === g.k && s.L > 0 && s.W > 0);
     if (!stocks.length) { problemes.push(`Aucun panneau défini pour ${g.mat} ${fr(g.ep, 1)} mm.`); continue; }
-    const r = optimiser(g, stocks, kerf, trim);
+    const r = optimiser(g, stocks, kerf, trim, Math.max(0, +S.bande || 0));
     res.push({ g, r, stocks });
+    if (S.bande > 0) for (const f of r.feuilles) {   // bande plus large que la course du guide parallèle : à couper autrement (retournement, ou scie plongeante)
+      const trop = new Set(f.bandes.filter(b => b.h > S.bande + EPS).flatMap(b => f.placees.filter(q => Math.abs(q.y - trim - b.y) < 0.5).map(q => q.it.rep)));
+      if (trop.size) problemes.push(`${g.mat} ${fr(g.ep, 1)} mm : bande de plus de ${fr(S.bande)} mm (guide parallèle) pour ${[...trop].slice(0, 6).join(', ')}${trop.size > 6 ? '…' : ''} : à couper autrement.`);
+    }
     for (const n of r.non) problemes.push(`${n.it.rep} ${n.it.nom} (${fr(n.it.w)} × ${fr(n.it.h)}) : ${n.raison} (${g.mat} ${fr(g.ep, 1)} mm).`);
     for (const f of r.feuilles) {
       if (f.fil && f.fil !== 'aucun') for (const p of f.placees) for (const nm of nomsDe(p.it.ref || p.it)) GRAIN3D.set(String(p.it.se || '') + '|' + nm, (f.fil === 'long') !== !!p.t ? 'L' : 'W');
@@ -2410,7 +2417,7 @@ function pagesCalepinage(pages) {
   const util = PW - 2 * MG, avecPanneaux = D.res.length > 0, mass = lignesMassif();
   if (!avecPanneaux && !mass.length) return;
   let p = new Pg(), y = entete(p, avecPanneaux ? 'Calepinage' : 'Synthèse');
-  if (avecPanneaux) { p.texte(MG, y + 2, 8, false, MUTED, `Dimensions majorées des pièces en panneau   ·   lame ${fr(D.kerf, 1)} mm   ·   rive ${fr(D.trim)} mm   ·   coupes guillotine (bandes, puis tranches)`); y += 18; }
+  if (avecPanneaux) { p.texte(MG, y + 2, 8, false, MUTED, `Dimensions majorées des pièces en panneau   ·   lame ${fr(D.kerf, 1)} mm   ·   rive ${fr(D.trim)} mm   ·   coupes guillotine (bandes${S.bande > 0 ? ' de ' + fr(S.bande) + ' mm max' : ''}, puis tranches)`); y += 18; }
   const tw = (util - 24) / 3, act = S.pieces.filter(actif);
   const kp = [['Pièces', String(act.reduce((n, z) => n + (+z.qty || 0), 0) + mass.reduce((n, l) => n + (+l.qt || 0), 0)), 0], ['Sous-ensembles', String(new Set([...act, ...mass].map(z => z.se || '')).size), 1], ['Matières', String(new Set([...act.map(z => norm(z.mat) + '|' + z.ep), ...mass.map(l => norm(l.mat) + '|' + l.E)]).size), 2]];
   kp.forEach(([lib, val, k], i) => {
@@ -2816,6 +2823,7 @@ document.addEventListener('input', e => {
   if (t.id === 'date') { S.date = t.value; return; }
   if (t.id === 'kerf') { S.kerf = +t.value || 0; planifier(); return; }
   if (t.id === 'trim') { S.trim = +t.value || 0; planifier(); return; }
+  if (t.id === 'bande') { S.bande = Math.max(0, +t.value || 0); planifier(); return; }
   if (t.dataset.epm !== undefined) { const v = posPrix(t.value); if (v) PRIX[t.dataset.epm + '|ep'] = v; else delete PRIX[t.dataset.epm + '|ep']; sauverPrix(); planifier(); return; }
   if (t.dataset.mpm !== undefined) return;
   if (t.dataset.ovk !== undefined) {   // dimension de débit saisie à la main (champ vidé : retour au calcul)

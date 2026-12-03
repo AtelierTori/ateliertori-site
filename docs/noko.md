@@ -105,6 +105,7 @@ Réglages généraux du projet.
 - **Ép. lame** : épaisseur du trait de scie, retirée entre deux pièces dans le calepinage.
 - **Rive** : bord de chaque panneau laissé inutilisé.
 - **Surcote** : majoration ajoutée à la longueur et à la largeur finies de chaque pièce en panneau pour obtenir les dimensions de débit.
+- **Bande max** : largeur maximale d'une bande coupée au guide parallèle de la scie format (800 mm par défaut). Le calepinage évite les bandes plus larges ; si une pièce ne peut pas faire autrement, un avertissement « À vérifier » l'indique. `0` = pas de limite.
 
 **Massif**
 - **Largeur** et **Longueur** : majorations ajoutées aux dimensions finies d'une pièce en bois massif.
