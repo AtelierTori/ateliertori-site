@@ -355,9 +355,9 @@ td { padding: 2px 3px; vertical-align: middle; }
 #t-pieces td input.deb.ov { box-shadow: inset 0 -2px 0 var(--accent); }
 #t-pieces .seg, #t-stock .seg { background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; gap: 0; }
 #t-pieces .seg button + button, #t-stock .seg button + button { border-left: 0; }
-#t-pieces .seg button, #t-stock .seg button { padding: 4px 2px; border: 0; background: transparent; border-radius: 3px; color: color-mix(in srgb, var(--ink) 50%, transparent); }
+#t-pieces .seg button, #t-stock .seg button { padding: 4px 2px; border: 0; background: transparent; border-radius: 3px; color: color-mix(in srgb, var(--ink) 34%, transparent); }
 #t-pieces .seg button:hover, #t-stock .seg button:hover { color: var(--ink); }
-#t-pieces .seg button.on, #t-stock .seg button.on { color: var(--ink); }
+#t-pieces .seg button.on, #t-stock .seg button.on { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
 #t-pieces .seg svg, #t-stock .seg svg { width: 21px; height: 21px; } #t-pieces .seg.chants svg { width: 19px; height: 19px; }
 #t-pieces td .seg, #t-stock td .seg { margin: 0 auto; }
 input:disabled, select:disabled { opacity: .62; }
@@ -2860,9 +2860,10 @@ function majSens(tr, mode) {
 }
 function appliquerSens(b, type, v) {   // b : un bouton de la ligne à modifier
   const i = +b.dataset.i;
-  if (type === 'mode') { const p = S.pieces[i]; if (!p || p.mode === v) return; p.mode = v; majSens(b.closest('tr'), v); }
+  const retour = dernierTactile || (window.event && window.event.type === 'click' && window.event.detail === 0);   // doigt ou clavier : retoucher l'option active la désactive (retour à « libre » / « aucun »)
+  if (type === 'mode') { const p = S.pieces[i]; if (!p) return; if (p.mode === v && retour && v !== 'libre') v = 'libre'; if (p.mode === v) return; p.mode = v; majSens(b.closest('tr'), v); }
   else {
-    const st = S.stock[i]; if (!st) return;
+    const st = S.stock[i]; if (!st) return; if ((st.fil || 'aucun') === v && retour && v !== 'aucun') v = 'aucun';
     st.fil = v; memoFormat(st);
     b.closest('.seg').querySelectorAll('button').forEach(x => { const on = x.dataset.fil === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   }
