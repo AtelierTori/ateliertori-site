@@ -3,7 +3,8 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>Atelier Tori | Tool</title>
+<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
+<title>Atelier Tori | Noko</title>
 <link rel="icon" href="../assets/favicon-tori.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-tori-noir.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
 <link rel="icon" href="../assets/favicon-tori-blanc.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)">
@@ -178,6 +179,10 @@ button.act.danger svg { color: var(--bad); }
 button.act.primary { background: var(--bad); color: #fff; }
 button.act.save { background: #2a9d8f; color: #fff; }
 button.act.jaune, .welcome .act.jaune { background: #e9b44c; color: #1d3557; }
+button.act.github, .welcome .act.github { background: #24292f; color: #fff; }
+button.act.github svg, .welcome .act.github svg { color: currentColor; }
+:root[data-theme="dark"] button.act.github, :root[data-theme="dark"] .welcome .act.github { background: #fff; color: #24292f; }   /* mode sombre : logo inversé */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.act.github, :root:not([data-theme="light"]) .welcome .act.github { background: #fff; color: #24292f; } }
 button.act.jaune svg, .welcome .act.jaune svg { color: currentColor; }
 button.act.save svg { color: currentColor; }
 
@@ -502,7 +507,46 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome { text-align: center; padding: 110px 24px 120px; border: 0; background: none; color: #fff; }
 .welcome.over { outline: 3px dashed var(--accent); outline-offset: -12px; }
 .welcome svg { width: 80px; height: 80px; color: #fff; }
+.welcome svg.logo-b { box-sizing: content-box; width: 100px; height: auto; padding: 18px 30px; display: block; margin: -18px auto 0; overflow: visible; position: relative; z-index: 1; }
+.logo-b .b-pieces { opacity: 0; }
+.logo-b .b-cuts { opacity: 0; }
+.logo-b.joue .b-full { animation: bFull 2300ms both; }
+.logo-b.joue .b-onde { animation: bOnde 2300ms both; }
+.logo-b.joue .b-cuts { animation: bCuts 2300ms both; }
+.logo-b.joue .b-dash { animation: bDash .18s backwards; animation-delay: calc(var(--i) * .012s + .03s); }
+.logo-b.joue .b-pieces { animation: bPieces 2300ms both; }
+.logo-b.joue .b-top { animation: bTop 2300ms both; }
+.logo-b.joue .b-bot { animation: bBot 2300ms both; }
+@keyframes bFull { 0%, 18.70% { opacity: 1 } 19.00%, 85.22% { opacity: 0 } 85.52%, 100% { opacity: 1 } }
+@keyframes bPieces { 0%, 18.70% { opacity: 0 } 19.00%, 85.22% { opacity: 1 } 85.52%, 100% { opacity: 0 } }
+@keyframes bOnde { 0% { opacity: 1 } 5.22%, 86.09% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes bCuts { 0%, 16.96% { opacity: 1 } 19.13%, 100% { opacity: 0 } }
+@keyframes bDash { from { opacity: 0 } }
+@keyframes bTop {
+  0%, 17.39% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  19.13% { transform: translateY(0.45px); animation-timing-function: cubic-bezier(.1, .9, .25, 1); }
+  27.83% { transform: translateY(calc(var(--d) * -1.12)); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  34.78%, 65.22% { transform: translateY(calc(var(--d) * -1)); animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  76.09% { transform: translateY(-0.4px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  80.43% { transform: translateY(0.12px); animation-timing-function: ease-out; }
+  85.22%, 100% { transform: none; }
+}
+@keyframes bBot {
+  0%, 17.39% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  19.13% { transform: translateY(-0.45px); animation-timing-function: cubic-bezier(.1, .9, .25, 1); }
+  27.83% { transform: translateY(calc(var(--d) * 1.12)); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  34.78%, 65.22% { transform: translateY(calc(var(--d) * 1)); animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  76.09% { transform: translateY(0.4px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  80.43% { transform: translateY(-0.12px); animation-timing-function: ease-out; }
+  85.22%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-b.joue * { animation: none !important; } }
+.welcome .nom { font-size: 38px; font-weight: 600; letter-spacing: .14em; text-indent: .14em; line-height: 1; color: #fff; margin: 0 0 14px; position: relative; }
 .welcome h2 { font-size: 24px; letter-spacing: -0.01em; text-transform: none; color: #fff; margin: 12px 0 0; font-weight: 400; }
+.welcome .sub { margin-top: 6px; opacity: .85; }
+.welcome .beta { margin: 54px auto 0; font-size: 12.5px; color: rgba(255,255,255,.72); max-width: 520px; }
+.welcome .beta button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; color: inherit; }
+.welcome .beta button:hover, .welcome .beta button:focus-visible { color: #fff; }
 .welcome .sub { color: rgba(255,255,255,.9); font-size: 15px; max-width: 460px; margin: 0 auto; }
 .welcome .act { background: #fff; color: #1d3557; }
 .welcome .act.primary { background: #e63946; color: #fff; }
@@ -527,6 +571,8 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   button.act svg { width: 22px; height: 22px; }
   .welcome { padding: 56px 4px 64px; }
   .welcome svg { width: 76px; height: 76px; }
+  .welcome svg.logo-b { width: 90px; height: auto; padding: 14px 22px; margin: -14px auto 0; }
+  .welcome .nom { font-size: 34px; }
   .card.welcome h2 { font-size: 26px; margin: 16px 0 0; font-weight: 400; text-transform: none; letter-spacing: -0.01em; }
   .welcome .sub { font-size: 17px; max-width: none; }
   .welcome .acts { flex-direction: column; align-items: stretch; margin-top: 30px; gap: 14px; }
@@ -608,8 +654,8 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
     <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H9l2 2.5h7.5A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-fantome" viewBox="0 0 24 24"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.33-2-2.34 2-2.33-2-2.33 2-2.34-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/></symbol>
-    <symbol id="i-massif-grand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8.4h12.6a4.2 6.3 0 0 1 0 12.6H6"/><ellipse cx="6" cy="14.7" rx="4.2" ry="6.3"/><ellipse cx="6" cy="14.7" rx="1.7" ry="2.7"/><path d="M11.6 12.3h4.2M12.4 17.6h5.2"/><path d="M12.4 8.4 15.65 5.15 17.35 6.85 15.8 8.4"/><g transform="translate(16.5 6) rotate(-45)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6"/></g></g></symbol>
     <symbol id="i-crayon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1.1-4.2L16.3 4.6a2 2 0 0 1 2.8 0l.3.3a2 2 0 0 1 0 2.8L8.2 18.9z"/><path d="M14.3 6.6l3.1 3.1"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ch-av" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L13 3" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
@@ -637,7 +683,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-epaisseur" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 8.5v7M10 10.5l2-2 2 2M10 13.5l2 2 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-panneau" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9.5 12 4.5l9.5 5-9.5 5z"/><path d="M2.5 9.5v3.2l9.5 5 9.5-5V9.5"/><path d="M12 14.5v3.2"/></g></symbol>
-    <symbol id="i-massif" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 7.5h11.2a3.8 5.8 0 0 1 0 11.6H6.5"/><ellipse cx="6.5" cy="13.3" rx="3.8" ry="5.8"/><ellipse cx="6.5" cy="13.3" rx="1.5" ry="2.5"/><path d="M12 11.2h3.8M12.8 16.2h4.6"/><path d="M12.2 7.5V4h3.4v3.5"/></g></symbol>
+    <symbol id="i-massif" viewBox="1 -0.4 24.6 24.6"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M13 12.7h5.4M14.8 18h5.4"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/></g></g></symbol>
     <symbol id="i-largeur" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-fil-aucun" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-fil-long" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 9h12M6 12h12M6 15h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -649,7 +695,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><a class="logo" href="../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Tool<small class="ver" id="version"></small></h1></div></div>
+  <div class="brand"><a class="logo" href="../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Tori Noko<small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
     <button type="button" class="act icone" id="btn-refresh" disabled title="Actualiser depuis le fichier d'origine" aria-label="Actualiser depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Actualiser</span></button>
@@ -669,6 +715,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
       </div>
     </div>
     <button type="button" class="act jaune" data-act="materiaux"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
+    <button type="button" class="act github" data-act="retours" aria-label="Retours et bugs sur GitHub"><svg><use href="#i-github"/></svg><span class="lbl">Retours &amp; bugs</span></button>
     <button type="button" class="act danger" id="btn-effacer" disabled><svg><use href="#i-trash"/></svg><span class="lbl">Effacer</span></button>
   </nav>
   <button type="button" class="theme" id="btn-theme" role="switch" aria-checked="false" aria-label="Mode sombre" title="Mode clair / sombre"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
@@ -870,7 +917,7 @@ function enregistrerProjet() {
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
 }
 function restaurerProjet(d) {
-  if (!d || d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Tool.');
+  if (!d || d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
   S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; if (d.sur) Object.assign(S.sur, d.sur);
   S.fiche = d.fiche || null; S.stock = d.stock || [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
@@ -1611,9 +1658,11 @@ function appliquerPlis() {
     tr.hidden = cache;
   }
 }
+/** Page où les utilisateurs signalent bugs et remarques (à remplacer si l'outil a son propre dépôt). */
+const URL_RETOURS = 'https://github.com/AtelierTori/ateliertori-site/issues';
 const VERSION = '1.0';   // version du projet, affichée à côté du titre et dans l'onglet
 (() => {   // onglet du navigateur : titre avec la version, favicon = logo Tori (blanc sur fond bleu nuit)
-  document.title = 'Atelier Tori | Tool';
+  document.title = 'Atelier Tori | Noko';
   document.getElementById('version').textContent = 'v' + VERSION;   // dès l'ouverture, pour que l'en-tête ne bouge pas au chargement d'un projet
   try {
     const m = /url\(["']?(data:image\/png;base64,[^"')]+)/.exec(getComputedStyle(document.querySelector('.logo')).webkitMaskImage || getComputedStyle(document.querySelector('.logo')).maskImage || '');
@@ -1757,13 +1806,16 @@ function planSVG(f, g, trim = 0) {
 
 function accueil() {
   return `<div class="card welcome" id="zone-depot">
-    <svg><use href="#i-massif-grand"/></svg>
+    <svg class="logo-b" viewBox="0.8 -3.34 24.6 29.94" style="--d:3.6px" aria-hidden="true" focusable="false"><defs><clipPath id="bcT"><polygon points="-30.00,-30.00 60.00,-30.00 60.00,13.10 10.34,13.10 -19.66,8.24"/></clipPath><clipPath id="bcM"><polygon points="-19.66,8.24 10.34,13.10 60.00,13.10 60.00,17.70 10.34,17.70 -19.66,12.84"/></clipPath><clipPath id="bcB"><polygon points="-19.66,12.84 10.34,17.70 60.00,17.70 60.00,60.00 -30.00,60.00"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"><g class="b-full"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="b-onde" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><g class="b-cuts"><path class="b-dash" style="--i:0" d="M2.60 13.1h.85"/><path class="b-dash" style="--i:1" d="M4.20 13.1h.85"/><path class="b-dash" style="--i:2" d="M5.80 13.1h.85"/><path class="b-dash" style="--i:3" d="M7.40 13.1h.85"/><path class="b-dash" style="--i:4" d="M9.00 13.1h.85"/><path class="b-dash" style="--i:5" d="M10.60 13.1h.85"/><path class="b-dash" style="--i:6" d="M12.20 13.1h.85"/><path class="b-dash" style="--i:7" d="M13.80 13.1h.85"/><path class="b-dash" style="--i:8" d="M15.40 13.1h.85"/><path class="b-dash" style="--i:9" d="M17.00 13.1h.85"/><path class="b-dash" style="--i:10" d="M18.60 13.1h.85"/><path class="b-dash" style="--i:11" d="M20.20 13.1h.85"/><path class="b-dash" style="--i:12" d="M21.80 13.1h.85"/><path class="b-dash" style="--i:13" d="M23.40 13.1h.85"/><path class="b-dash" style="--i:0" d="M2.60 17.7h.85"/><path class="b-dash" style="--i:1" d="M4.20 17.7h.85"/><path class="b-dash" style="--i:2" d="M5.80 17.7h.85"/><path class="b-dash" style="--i:3" d="M7.40 17.7h.85"/><path class="b-dash" style="--i:4" d="M9.00 17.7h.85"/><path class="b-dash" style="--i:5" d="M10.60 17.7h.85"/><path class="b-dash" style="--i:6" d="M12.20 17.7h.85"/><path class="b-dash" style="--i:7" d="M13.80 17.7h.85"/><path class="b-dash" style="--i:8" d="M15.40 17.7h.85"/><path class="b-dash" style="--i:9" d="M17.00 17.7h.85"/><path class="b-dash" style="--i:10" d="M18.60 17.7h.85"/><path class="b-dash" style="--i:11" d="M20.20 17.7h.85"/><path class="b-dash" style="--i:12" d="M21.80 17.7h.85"/><path class="b-dash" style="--i:13" d="M23.40 17.7h.85"/></g><g class="b-pieces"><g class="b-top"><g clip-path="url(#bcT)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L10.34 13.10L24.54 13.10"/></g><g class="b-mid"><g clip-path="url(#bcM)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L16.54 12.14L24.54 13.10L10.34 13.10ZM1.88 16.68L10.34 17.70L24.54 17.70"/></g><g class="b-bot"><g clip-path="url(#bcB)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M1.88 16.68L16.08 16.68L24.54 17.70L10.34 17.70Z"/></g></g></g></svg>
+    <div class="nom">NOKO</div>
     <h2>Glisse, dépose ton projet.</h2>
+    <div class="sub">Fichiers SolidCraft (.sc) et FBX acceptés.</div>
     <div class="acts">
       <button type="button" class="act primary" data-act="ouvrir" aria-label="Ouvrir un fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
       <button type="button" class="act" data-act="manuel" aria-label="Saisir les pièces à la main"><svg><use href="#i-crayon"/></svg><span class="lbl">Saisir les pièces à la main</span></button>
       <button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
-    </div></div>`;
+    </div>
+    <p class="beta">Outil en cours de développement : des bugs sont possibles. <button type="button" data-act="retours">Un retour&nbsp;? Dis-le-nous sur GitHub</button></p></div>`;
 }
 
 /** Sens du fil de chaque pièce (clé « sous-ensemble|désignation ») : 'L' = dans la longueur de la pièce, 'W' = dans sa largeur, d'après son placement sur un panneau à fil. */
@@ -2048,7 +2100,7 @@ const typeRecap = t => /massif/i.test(t) ? 'massif' : /placage/i.test(t) ? 'plac
 function entete(p, titre, taille = 15) {
   p.logo(MG, 20, 34, INK);
   p.ligne(MG + 29, 22, MG + 29, 52, 0.7, INK);
-  p.texte(MG + 40, 43, 17, true, INK, 'Tool');
+  p.texte(MG + 40, 43, 17, true, INK, 'Noko');
   p.droite(PW - MG, 35, 11, true, INK, tronq(S.projet || '-', 11, 330, true));
   p.droite(PW - MG, 48, 8, false, MUTED, datePDF());
   p.ligne(MG, 64, PW - MG, 64, 0.6, LINE);
@@ -2092,11 +2144,18 @@ function iconeMatPDF(p, cx, cy, massif) {   // même dessin que les pictogrammes
   const c = MUTED, k = 14 / 24, X = v => cx + (v - 12) * k, Y = v => cy + (v - 12) * k, ep = 1.7 * k + 0.25;
   const poly = (pts, ferme) => p.poly(pts.map(([a, b]) => [X(a), Y(b)]), ferme, ep, c);
   const ell = (ex, ey, rx, ry) => poly(Array.from({ length: 28 }, (_, i) => [ex + rx * Math.cos(i / 28 * 2 * Math.PI), ey + ry * Math.sin(i / 28 * 2 * Math.PI)]), true);
-  if (massif) {
-    const demi = Array.from({ length: 13 }, (_, i) => { const t = -Math.PI / 2 + i / 12 * Math.PI; return [17.7 + 3.8 * Math.cos(t), 13.3 + 5.8 * Math.sin(t)]; });
-    poly([[6.5, 7.5], ...demi, [6.5, 19.1]], false);
-    ell(6.5, 13.3, 3.8, 5.8); ell(6.5, 13.3, 1.5, 2.5);
-    poly([[12, 11.2], [15.8, 11.2]]); poly([[12.8, 16.2], [17.4, 16.2]]); poly([[12.2, 7.5], [12.2, 4], [15.6, 4], [15.6, 7.5]]);
+  if (massif) {   // même bûche que l'icône de l'interface (repère 24,6 décalé de (1 ; -0,4), ramené à la grille 24)
+    const g = (x, y) => [(x - 1) * 24 / 24.6, (y + 0.4) * 24 / 24.6];
+    const bez = (p0, p1, p2, p3, m = 9) => Array.from({ length: m + 1 }, (_, i) => { const t = i / m, u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; });
+    const demi = Array.from({ length: 13 }, (_, i) => { const t = -Math.PI / 2 + i / 12 * Math.PI; return g(20.4 + 4.4 * Math.cos(t), 15.4 + 6.8 * Math.sin(t)); });
+    poly([g(6.2, 8.6), ...demi, g(6.2, 22.2)], false);
+    const ov = (rx, ry) => poly(Array.from({ length: 28 }, (_, i) => g(6.2 + rx * Math.cos(i / 28 * 2 * Math.PI), 15.4 + ry * Math.sin(i / 28 * 2 * Math.PI))), true);
+    ov(4.4, 6.8); ov(2.0, 3.2);
+    poly([g(13, 12.7), g(18.4, 12.7)]); poly([g(14.8, 18), g(20.2, 18)]);
+    poly([g(14.91, 8.6), g(16.78, 2.35), g(18.62, 2.81), g(17.49, 8.6)]);
+    const ang = -Math.PI / 4, k2 = 0.806, ox = 15.94, oy = 5.16;   // feuille : pivot (15,94 ; 5,16), tournée de −45°, échelle 0,806
+    const L = ([x, y]) => g(ox + k2 * (x * Math.cos(ang) - y * Math.sin(ang)), oy + k2 * (x * Math.sin(ang) + y * Math.cos(ang)));
+    poly([...bez([0, 0], [-2.7, -1.3], [-2.7, -5.3], [0, -7.2]), ...bez([0, -7.2], [2.7, -5.3], [2.7, -1.3], [0, 0]).slice(1)].map(L), true);
   } else {
     poly([[2.5, 9.5], [12, 4.5], [21.5, 9.5], [12, 14.5]], true); poly([[2.5, 9.5], [2.5, 12.7], [12, 17.7], [21.5, 12.7], [21.5, 9.5]]); poly([[12, 14.5], [12, 17.7]]);
   }
@@ -2345,7 +2404,7 @@ function pageGarde(pages) {
   const p = new Pg();
   p.logo(MG + 4, 34, 50, NOIR);
   p.ligne(MG + 48, 36, MG + 48, 84, 0.8, NOIR);
-  p.texte(MG + 62, 70, 26, true, NOIR, 'Tool');
+  p.texte(MG + 62, 70, 26, true, NOIR, 'Noko');
   p.droite(PW - MG, 52, 9, false, GRIS, datePDF());
   p.texte(MG, 128, 8, true, GRIS, 'FICHE DE DÉBIT ET CALEPINAGE', 1.6);
   p.texte(MG, 156, 30, true, NOIR, tronq(S.projet || 'Sans titre', 30, PW - 2 * MG - 230, true));
@@ -2687,6 +2746,7 @@ document.addEventListener('click', e => {
   if (b.dataset.delm !== undefined && S.fiche) { S.fiche.lignes.splice(+b.dataset.delm, 1); majRecap(); tout(); return; }
   if (b.id === 'btn-fichier' || b.dataset.act === 'ouvrir') choisirFichier();
   if (b.id === 'btn-refresh') actualiser();
+  if (b.dataset.act === 'retours') { window.open(URL_RETOURS, '_blank', 'noopener'); return; }
   if (b.dataset.typemat) { typerMatiere(b.dataset.nom, b.dataset.typemat); return; }
   if (b.dataset.addlib) { ajouterALaMatheque(b.dataset.addlib); return; }
   const fermerExport = () => { document.getElementById('menu-export').hidden = true; document.getElementById('menu-presta').hidden = true; document.getElementById('btn-export').setAttribute('aria-expanded', 'false'); document.getElementById('btn-xlsx').setAttribute('aria-expanded', 'false'); };
@@ -3608,5 +3668,38 @@ tout();
   });
   const fin = () => { type = null; valeur = null; };
   document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin);
+})();
+/* logo de l'accueil : la bûche se découpe en tranches (vue éclatée) puis se recompose ; rejoué au survol, et figé tranches écartées tant que la souris reste dans la zone (ou qu'un fichier est glissé sur la page) */
+(function () {
+  let enCours = false, dernierDrag = 0, dessus = false;
+  const dans = el => !!(el && el.closest && el.closest('svg.logo-b'));
+  function jouer() {
+    const sv = document.querySelector('svg.logo-b');
+    if (!sv || enCours || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    enCours = true; sv.classList.remove('joue'); void sv.getBoundingClientRect(); sv.classList.add('joue');
+    const anims = sv.getAnimations({ subtree: true }), ref = anims.find(a => a.effect && a.effect.target && a.effect.target.classList.contains('b-top'));
+    let fige = false, libreDepuis = 0;
+    // la souris est « dans la zone » si un événement l'a vue entrer (suivi par nos soins, indépendant de :hover qui peut vaciller pendant une animation) ou si :hover le confirme
+    const garder = () => dessus || sv.matches(':hover') || (dernierDrag > 0 && performance.now() - dernierDrag < 600);
+    (function pas() {
+      if (!sv.isConnected || !ref || ref.playState === 'finished' || ref.currentTime >= 2300) { sv.classList.remove('joue'); enCours = false; if (sv.isConnected && garder()) setTimeout(jouer, 30); return; }
+      const t = ref.currentTime || 0, g = garder();
+      if (!fige && t >= 850 && t < 1500 && g) { fige = true; libreDepuis = 0; sv.getAnimations({ subtree: true }).forEach(a => a.pause()); }
+      else if (fige) {
+        if (g) libreDepuis = 0;
+        else if (!libreDepuis) libreDepuis = performance.now();
+        else if (performance.now() - libreDepuis > 120) { fige = false; sv.getAnimations({ subtree: true }).forEach(a => { a.currentTime = 1500; a.play(); }); }   // la souris est partie : on saute directement au recollage
+      }
+      requestAnimationFrame(pas);
+    })();
+  }
+  document.addEventListener('pointerover', e => { if (dans(e.target)) { dessus = true; if (!dans(e.relatedTarget)) jouer(); } });
+  document.addEventListener('pointermove', e => { if (dans(e.target)) dessus = true; });
+  document.addEventListener('pointerout', e => { if (dans(e.target) && !dans(e.relatedTarget)) dessus = false; });
+  window.addEventListener('blur', () => { dessus = false; });
+  document.addEventListener('dragover', e => { dernierDrag = performance.now(); if (!enCours && document.querySelector('.welcome')) jouer(); });
+  document.addEventListener('drop', () => { dernierDrag = 0; });
+  document.addEventListener('dragend', () => { dernierDrag = 0; });
+  window.addEventListener('load', () => setTimeout(jouer, 400));
 })();
 </script>
