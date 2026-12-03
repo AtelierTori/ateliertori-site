@@ -766,6 +766,14 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .pied-app { text-align: center; font-size: 11px; line-height: 1.6; padding: 14px 12px 22px; color: var(--ink); }
 .pied-app a { color: inherit; text-decoration: none; opacity: .6; } .pied-app a:hover { opacity: 1; }
 body:has(#layout.vide) .pied-app { display: none; }
+.unites { display: flex; gap: 3px; padding: 3px; border-radius: 9px; background: var(--panel); height: 34px; }
+.unites button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 7px; padding: 0 6px; background: transparent; color: var(--muted); font: 600 12px/1 var(--font); cursor: pointer; }
+.unites button svg { width: 20px; height: 20px; flex: none; }
+.unites button:hover { color: var(--ink); background: transparent; }
+.unites button[data-unite="mm"][aria-pressed="true"] { background: #e9b44c; color: #1d3557; }
+.unites button[data-unite="in"][aria-pressed="true"] { background: #e2434d; color: #fff; }
+.unites button[aria-pressed="true"]:hover { color: inherit; }
+.pbloc .pg > .field > label { display: flex; align-items: center; min-height: 22px; }
 /* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
 .topbar { margin-top: -14px; }
 .brand { gap: 16px; }
@@ -797,6 +805,8 @@ body:has(#layout.vide) .pied-app { display: none; }
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-buche" viewBox="0.8 -3.34 24.6 29.94"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></symbol>
+    <symbol id="i-regle-mm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 7v4.6M8.5 7v2.6M11.5 7v4.6M14.5 7v2.6M17.5 7v4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-regle-in" viewBox="0 0 24 24"><path d="M4 3.5h5v11h11.5v5.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h-2.2M9 10h-1.4M9 13h-2.2M12.5 14.5v2.2M15.5 14.5v1.4M18.5 14.5v2.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
     <symbol id="i-xls" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 12h7M8.5 15h7M8.5 18h7M12 11.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 18.2v-4.6h1.2a1.2 1.2 0 0 1 0 2.4H7.4M10.6 13.6v4.6h.7a2.3 2.3 0 0 0 0-4.6zM14.2 18.2v-4.6h2.1M14.2 15.9h1.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -862,9 +872,10 @@ body:has(#layout.vide) .pied-app { display: none; }
       <h2>Paramètres</h2>
       <div class="pbloc"><h3>Informations générales</h3>
         <div class="pg">
-          <div class="field span2"><label for="projet">Projet</label><div class="inp"><input type="text" id="projet" placeholder="Nom du projet" autocomplete="off" style="padding-right:12px"></div></div>
+          <div class="field"><label for="projet">Projet</label><div class="inp"><input type="text" id="projet" placeholder="Nom du projet" autocomplete="off" style="padding-right:12px"></div></div>
           <div class="field"><label for="client">Client<i class="info" title="Affiché sur la page de garde du PDF." aria-label="Information">i</i></label><div class="inp"><input type="text" id="client" placeholder="Client" autocomplete="off" style="padding-right:12px"></div></div>
           <div class="field"><label for="date">Date</label><div class="inp"><input type="date" id="date" style="padding-right:8px; width:100%"></div></div>
+          <div class="field"><label id="lb-unites">Unités</label><div class="unites" role="group" aria-labelledby="lb-unites"><button type="button" data-unite="mm" aria-pressed="true" title="Système métrique (mm, m², m³)"><svg aria-hidden="true"><use href="#i-regle-mm"/></svg>mm</button><button type="button" data-unite="in" aria-pressed="false" title="Système impérial (pouces, pieds)"><svg aria-hidden="true"><use href="#i-regle-in"/></svg>in</button></div></div>
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-panneau"/></svg>Panneaux</h3>
@@ -3983,5 +3994,10 @@ tout();
   document.addEventListener('mouseout', e => { if (cible && !cible.contains(e.relatedTarget)) cacher(); });
   ['pointerdown', 'keydown', 'wheel'].forEach(t => document.addEventListener(t, cacher, true));
   window.addEventListener('scroll', cacher, true);
+})();
+
+(() => {   // choix du système d'unités (aperçu de l'interface : la conversion n'est pas encore branchée)
+  const g = document.querySelector('.unites'); if (!g) return;
+  g.addEventListener('click', e => { const b = e.target.closest('button[data-unite]'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 })();
 </script>
