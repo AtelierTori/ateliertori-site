@@ -12,7 +12,7 @@ Noko est un **logiciel open source** : son code est public dans [ce dépôt](htt
 
 Si tu l'utilises ou le réutilises, merci de **citer Atelier Tori comme auteur** (nom et lien vers <https://www.ateliertori.com>).
 
-> **Licence :** le choix de la licence précise (par exemple MIT, qui impose de conserver la mention des auteurs) reste à faire ; tant qu'un fichier `LICENSE` n'est pas ajouté au dépôt, c'est le droit d'auteur par défaut qui s'applique. Les photographies, textes et logo du site restent la propriété de SARL Atelier Tori (voir le [README](../README.md)).
+> **Licence :** le code de Noko est publié sous [licence MIT](../tool/noko/LICENSE) : usage, copie, modification et redistribution libres, y compris commerciaux, à condition de conserver la mention « SARL Atelier Tori » et le texte de la licence. Le logo, le nom « Atelier Tori », les photographies et les textes du site n'en font pas partie et restent la propriété de SARL Atelier Tori (voir le [README](../README.md)).
 
 > Ce guide est un travail en cours et il peut y avoir des écarts avec la dernière version de l'outil. Les corrections et les tutoriels sont les bienvenus (voir [Contribuer](#contribuer-à-la-documentation)).
 
