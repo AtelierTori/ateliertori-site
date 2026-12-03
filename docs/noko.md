@@ -1,0 +1,206 @@
+# Noko — guide d'utilisation
+
+**Noko** est l'outil gratuit d'[Atelier Tori](https://www.ateliertori.com) pour les menuisiers et ébénistes : à partir d'un projet 3D (SolidCraft, FBX…), il produit une **fiche de débit**, un **calepinage** des panneaux, un aperçu 3D, un **PDF** et des fiches pour les **prestataires de découpe**.
+
+- Ouvrir l'outil : <https://www.ateliertori.com/tool/noko/>
+- Signaler un bug ou proposer une idée : [issues GitHub](https://github.com/AtelierTori/ateliertori-site/issues)
+- Tout fonctionne **dans ton navigateur** : tes fichiers ne sont envoyés nulle part.
+
+> Ce guide est un travail en cours et il peut y avoir des écarts avec la dernière version de l'outil. Les corrections et les tutoriels sont les bienvenus (voir [Contribuer](#contribuer-à-la-documentation)).
+
+---
+
+## Sommaire
+
+1. [Vue d'ensemble](#vue-densemble)
+2. [Démarrer : l'écran d'accueil](#démarrer--lécran-daccueil)
+3. [La barre du haut](#la-barre-du-haut)
+4. [Fenêtre : Paramètres](#fenêtre--paramètres)
+5. [Fenêtre : Aperçu 3D](#fenêtre--aperçu-3d)
+6. [Fenêtre : Synthèse](#fenêtre--synthèse)
+7. [Fenêtre : Matières en stock](#fenêtre--matières-en-stock)
+8. [Fenêtre : Fiche de débit](#fenêtre--fiche-de-débit)
+9. [Fenêtre : Calepinage](#fenêtre--calepinage)
+10. [Fenêtre : Matériauthèque](#fenêtre--matériauthèque)
+11. [Exports : PDF et prestataires](#exports--pdf-et-prestataires)
+12. [Enregistrer et rouvrir un projet (.noko)](#enregistrer-et-rouvrir-un-projet-noko)
+13. [Sur téléphone](#sur-téléphone)
+14. [Questions fréquentes](#questions-fréquentes)
+15. [Contribuer à la documentation](#contribuer-à-la-documentation)
+
+---
+
+## Vue d'ensemble
+
+Le fonctionnement tient en quatre étapes :
+
+1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx`, `.csv` ou `.noko`).
+2. **Vérifie** la fiche de débit : pièces, matières, sens du fil, chants à plaquer, observations.
+3. **Renseigne** les panneaux dont tu disposes (ou que tu peux acheter) : le calepinage s'ajuste automatiquement.
+4. **Exporte** le PDF et/ou la fiche pour ton prestataire, puis **enregistre** le projet en `.noko`.
+
+L'écran se compose de fenêtres (cartes) : *Paramètres*, *Aperçu 3D*, *Synthèse*, *Matières en stock*, *Fiche de débit* et *Calepinage*. Chaque modification recalcule le reste immédiatement.
+
+## Démarrer : l'écran d'accueil
+
+Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet. Trois boutons sont aussi disponibles :
+
+| Bouton | Rôle |
+|---|---|
+| **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx`, `.csv` ou `.noko` (projet Noko). |
+| **Saisir les pièces à la main** | Démarrer sans modèle 3D et remplir la fiche de débit soi-même. |
+| **Matériauthèque** | Gérer ta liste de matériaux (voir [plus bas](#fenêtre--matériauthèque)). |
+
+Formats acceptés :
+
+- **SolidCraft (.sc)** : les pièces, sous-ensembles, matières et dimensions sont lus directement.
+- **FBX** : le modèle 3D est lu pour l'aperçu et les pièces.
+- **CSV** : liste de pièces au format tableur.
+- **.noko** : un projet déjà enregistré dans Noko (les anciens `.tori` restent lisibles).
+
+## La barre du haut
+
+| Élément | Rôle |
+|---|---|
+| **Actualiser** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
+| **Ouvrir un fichier** | Ouvre un autre fichier. |
+| **Enregistrer le projet** | Télécharge un fichier `.noko` qui contient tout le projet. |
+| **Exporter** | Menu : **Export PDF** ou **Export prestataire** (Dispano, Jean Hue & Socoda). |
+| **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
+| **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
+| **Effacer** | Vide le projet en cours. |
+| **Soleil / lune** | Bascule entre le mode clair et le mode sombre. |
+
+Tant qu'aucun projet n'est ouvert, les boutons qui n'ont pas de sens sont masqués ou grisés.
+
+## Fenêtre : Paramètres
+
+Réglages généraux du projet.
+
+**Informations générales**
+- **Projet** : nom du projet (il sert aussi de nom aux fichiers exportés).
+- **Client** : affiché sur la page de garde du PDF.
+- **Date** : date du document.
+
+**Panneaux**
+- **Ép. lame** : épaisseur du trait de scie, retirée entre deux pièces dans le calepinage.
+- **Rive** : bord de chaque panneau laissé inutilisé.
+- **Surcote** : majoration ajoutée à la longueur et à la largeur finies de chaque pièce en panneau pour obtenir les dimensions de débit.
+
+**Massif**
+- **Largeur** et **Longueur** : majorations ajoutées aux dimensions finies d'une pièce en bois massif.
+- **Épaisseur** : épaisseur finie + cette valeur, arrondie à l'épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54 mm…).
+
+## Fenêtre : Aperçu 3D
+
+Visualisation du projet, qui reprend les pièces et leurs couleurs.
+
+- **Tourner** : clic gauche (ou un doigt) et glisser.
+- **Déplacer** : clic droit (ou deux doigts).
+- **Zoomer** : molette (ou pincer).
+- **Recentrer** : double-clic.
+- **Isométrique / perspective** : bouton en bas à droite. La vue s'ouvre en perspective, avec une focale de 65 mm.
+- **Couleurs par sous-ensemble / par matière** : second bouton, pour changer la façon de colorer les pièces.
+- La **légende** indique la couleur de chaque sous-ensemble. Les pièces à fil montrent des filets pour indiquer le sens du fil.
+- Quand tu survoles ou sélectionnes une ligne de la fiche de débit, la pièce correspondante est mise en évidence dans la vue.
+
+## Fenêtre : Synthèse
+
+Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **matières**, puis, une fois le calepinage calculé, le nombre de **panneaux à acheter**, le **taux de matière utilisée** et, si tu as saisi des prix, le **total HT estimatif**.
+
+## Fenêtre : Matières en stock
+
+Liste des panneaux et du massif disponibles.
+
+- Une ligne par matière, épaisseur et format : **longueur**, **largeur**, **épaisseur**, **quantité** (vide = stock illimité), **sens du fil** et **prix HT** (au m² pour les panneaux, au m³ pour le massif).
+- **Sens du fil du panneau** : *aucun*, *long* ou *court*. Clique à nouveau sur l'option active pour revenir à « aucun ».
+- Plusieurs formats peuvent exister pour une même matière : Noko les utilise au mieux. Les formats saisis sont mémorisés dans ton navigateur.
+- **+ Ajouter un panneau** ajoute une ligne ; la croix retire une matière (ses lignes sont alors masquées dans la fiche de débit).
+- **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot à utiliser est modifiable et le prix se règle au m³.
+
+## Fenêtre : Fiche de débit
+
+Le cœur de l'outil : la liste de toutes les pièces, groupées par **sous-ensemble** (par exemple « 100 – Caisson 1 »).
+
+**Bandeau de sous-ensemble**
+- Numéro et nom du sous-ensemble, nombre de pièces.
+- **Œil** : affiche ou masque tout le sous-ensemble (un sous-ensemble masqué n'apparaît ni dans le PDF ni chez les prestataires, et n'entre plus dans le calepinage).
+- **Flèche** : plie ou déplie le sous-ensemble.
+
+**Une ligne de pièce**
+- **Rep** (repère), **Désignation**, **Qt** (quantité), **Matière** (l'icône indique panneau ou massif).
+- **Long / Larg / Ép** : dimensions finies.
+- **Long + / Larg + / Ép +** : dimensions de débit, avec les surcotes des paramètres.
+- Quantité de matière : m³ pour le massif, m² pour les panneaux, mètres linéaires pour les chants.
+- **Sens fil** : trois options — *libre* (rotation de 90° autorisée), *fil sens longueur*, *fil sens largeur*. Reclique sur l'option active pour revenir à « libre ».
+- **Chants** : quatre boutons **Av / Ar / G / D** à activer ou désactiver indépendamment. Av et Ar sont les deux côtés de la première cote, G et D les deux côtés de la seconde. Les chants sont repris tels quels sur les fiches prestataires.
+- **Observations** : texte libre, repris dans le PDF.
+- **Œil** : masque la pièce (elle disparaît du PDF, des exports et du calepinage).
+- Pour les **pièces en massif**, le sens du fil est *long* ou *court* ; il n'y a pas de chants.
+
+**Ajouts manuels**
+- **+ Ajouter une pièce** et **+ Ajouter du massif** permettent de compléter la fiche à la main.
+
+## Fenêtre : Calepinage
+
+Pour chaque matière en panneau, Noko calcule le **placement des pièces sur les panneaux** (coupes de type guillotine : bandes, puis tranches), en tenant compte de l'épaisseur de lame, de la rive, du sens du fil et de la rotation autorisée.
+
+- Chaque **panneau** est dessiné avec ses pièces numérotées, ses chutes et son taux d'utilisation. Les traits indiquent le sens du fil du panneau.
+- En-tête de panneau : dimensions, nombre de pièces, prix éventuel.
+- Survoler un panneau ou une pièce la met en évidence dans l'aperçu 3D.
+- Les pièces en **massif** n'entrent pas dans le calepinage : elles sont comptées en volume.
+
+## Fenêtre : Matériauthèque
+
+Ta bibliothèque de matériaux (nom, densité…), accessible depuis l'accueil ou la barre du haut.
+
+- Consulte et ajuste la liste des matériaux.
+- **Liste d'origine** : remet la liste fournie par défaut.
+- **Export .sc** : ajoute ces matériaux à un fichier SolidCraft, pour retrouver les mêmes noms dans ton logiciel de 3D. Les prix restent dans Noko.
+- La croix en haut à droite ferme la fenêtre.
+
+## Exports : PDF et prestataires
+
+Menu **Exporter** :
+
+- **Export PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse.
+- **Export prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier.
+
+Le nom des fichiers reprend le nom du projet.
+
+## Enregistrer et rouvrir un projet (.noko)
+
+**Enregistrer le projet** télécharge un fichier `nom-du-projet.noko`. Il contient tout : les pièces et leurs réglages (chants, sens du fil, lignes masquées), les panneaux en stock, les paramètres, la 3D et la position de la vue. Pour reprendre ton travail, glisse simplement ce fichier dans Noko.
+
+Les anciens fichiers `.tori` restent lisibles.
+
+## Sur téléphone
+
+Noko est utilisable sur mobile :
+
+- Le menu (trois traits) regroupe les boutons de la barre du haut ; le bouton soleil / lune reste accessible.
+- L'**aperçu 3D** s'affiche en premier.
+- Les listes sont **compactes** : chaque pièce tient sur une ligne (repère, nom, quantité, type de matière) ; touche la ligne pour la **déplier** et modifier tous ses réglages.
+- Le calepinage n'est pas encore optimisé pour le téléphone.
+
+## Questions fréquentes
+
+**Mes fichiers sont-ils envoyés quelque part ?** Non, tout est calculé dans ton navigateur.
+
+**Pourquoi mes formats de panneaux reviennent-ils tout seuls ?** Les formats saisis sont mémorisés dans ton navigateur ; vide les données du site pour les oublier.
+
+**Un bouton d'export ne fait rien.** Recharge la page en vidant le cache, puis réessaie. Si le problème persiste, [ouvre un ticket](https://github.com/AtelierTori/ateliertori-site/issues) en précisant ton navigateur.
+
+**Puis-je utiliser Noko pour un projet qui n'est pas en 3D ?** Oui, avec « Saisir les pièces à la main ».
+
+## Contribuer à la documentation
+
+Tu as écrit un tuto, une astuce, une capture annotée ou repéré une erreur ? Merci !
+
+- Ouvre un [ticket](https://github.com/AtelierTori/ateliertori-site/issues) pour proposer un sujet ou signaler une erreur.
+- Ou propose directement une modification de ce fichier (`docs/noko.md`) par *pull request* : modifie le fichier sur GitHub (icône crayon), puis « Propose changes ».
+- Les tutoriels (texte, images, vidéo) peuvent être rattachés à ce guide sous forme de lien dans une section « Tutoriels de la communauté ».
+
+### Tutoriels de la communauté
+
+*(à venir — ajoute le tien !)*

@@ -824,7 +824,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   <button type="button" class="theme" id="btn-theme" role="switch" aria-checked="false" aria-label="Mode sombre" title="Mode clair / sombre"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
   <button type="button" class="act icone" id="btn-menu" aria-haspopup="true" aria-expanded="false" aria-label="Menu" title="Menu"><svg><use href="#i-menu"/></svg></button>
   </div>
-  <input type="file" id="fichier" accept=".sc,.fbx,.csv,.tori" hidden>
+  <input type="file" id="fichier" accept=".sc,.fbx,.csv,.noko,.tori" hidden>
 </header>
 
 <main class="layout vide" id="layout">
@@ -960,7 +960,7 @@ async function ouvrir(f, reprise) {
   try {
     const ancien = reprise && S.fiche ? { fiche: S.fiche, pieces: S.pieces, stock: S.stock } : null;
     nextId = 1;
-    if (/\.tori$/i.test(f.name)) { restaurerProjet(JSON.parse(await f.text())); return; }
+    if (/\.(noko|tori)$/i.test(f.name)) { restaurerProjet(JSON.parse(await f.text())); return; }
     const r = /\.csv$/i.test(f.name) ? lireCSV(await f.text()) : /\.fbx$/i.test(f.name) ? await lireFBX(await f.arrayBuffer(), f.name) : await lireSC(await f.arrayBuffer(), f.name);
     importer(r);
     if (ancien) reporterReglages(ancien);
@@ -997,18 +997,18 @@ function importer(r) {
   tout();
 }
 
-/* ------------------------------------------------ sauvegarde / réouverture d'un projet (.tori) */
-/* Le fichier .tori garde tout : pièces et leurs réglages (chants, sens, inclusion), panneaux en stock, paramètres, 3D et vue. */
+/* ------------------------------------------------ sauvegarde / réouverture d'un projet (.noko ; les anciens .tori restent lisibles) */
+/* Le fichier .noko garde tout : pièces et leurs réglages (chants, sens, inclusion), panneaux en stock, paramètres, 3D et vue. */
 /* téléchargements : possibles en fichier local et sur le site (page de premier niveau) ; bloqués seulement dans un cadre isolé (aperçu intégré) */
 const TELECHARGEMENT_OK = location.protocol === 'file:' || (() => { try { return window.top === window.self; } catch (e) { return false; } })();
 function enregistrerProjet() {
   if (!TELECHARGEMENT_OK) {
-    alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Enregistrer le projet » y crée le fichier .tori.");
+    alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Enregistrer le projet » y crée le fichier .noko.");
     return;
   }
   const r3 = a => Array.from(a, x => Math.round(x * 1000) / 1000);
   const d = {
-    format: 'tori-projet', version: 1, enregistre: new Date().toISOString(),
+    format: 'noko-projet', version: 1, enregistre: new Date().toISOString(),
     projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, sur: S.sur,
     fiche: S.fiche, stock: S.stock, prix: PRIX,
     pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 })),
@@ -1016,13 +1016,13 @@ function enregistrerProjet() {
     camera: { yaw: VUE.yaw, pitch: VUE.pitch, zoom: VUE.zoom, pan: VUE.pan }
   };
   alerte('');
-  const nom = ((S.projet || 'projet') + '.tori').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w .()-]/g, '-');
+  const nom = ((S.projet || 'projet') + '.noko').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w .()-]/g, '-');
   const url = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })), a = document.createElement('a');
   a.href = url; a.download = nom; a.style.display = 'none'; document.body.appendChild(a); a.click();
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
 }
 function restaurerProjet(d) {
-  if (!d || d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
+  if (!d || d.format !== 'noko-projet' && d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
   S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; if (d.sur) Object.assign(S.sur, d.sur);
   S.fiche = d.fiche || null; S.stock = d.stock || [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
@@ -2941,7 +2941,7 @@ input.addEventListener('change', () => { lireFichier(input.files[0]); input.valu
 async function choisirFichier() {
   if (!window.showOpenFilePicker) { input.click(); return; }
   try {
-    const [h] = await showOpenFilePicker({ types: [{ description: 'Projets et modèles 3D', accept: { 'application/octet-stream': ['.sc', '.fbx', '.tori'], 'text/csv': ['.csv'] } }] });
+    const [h] = await showOpenFilePicker({ types: [{ description: 'Projets et modèles 3D', accept: { 'application/octet-stream': ['.sc', '.fbx', '.noko', '.tori'], 'text/csv': ['.csv'] } }] });
     lireFichier(await h.getFile(), h);
   } catch (e) { if (e && e.name !== 'AbortError') input.click(); }   // page publiée (cadre isolé) ou navigateur sans accès aux fichiers : fenêtre classique
 }
