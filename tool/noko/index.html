@@ -999,8 +999,10 @@ function importer(r) {
 
 /* ------------------------------------------------ sauvegarde / réouverture d'un projet (.tori) */
 /* Le fichier .tori garde tout : pièces et leurs réglages (chants, sens, inclusion), panneaux en stock, paramètres, 3D et vue. */
+/* téléchargements : possibles en fichier local et sur le site (page de premier niveau) ; bloqués seulement dans un cadre isolé (aperçu intégré) */
+const TELECHARGEMENT_OK = location.protocol === 'file:' || (() => { try { return window.top === window.self; } catch (e) { return false; } })();
 function enregistrerProjet() {
-  if (location.protocol !== 'file:') {
+  if (!TELECHARGEMENT_OK) {
     alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Enregistrer le projet » y crée le fichier .tori.");
     return;
   }
@@ -2738,7 +2740,7 @@ async function construireJeanHue() {
 }
 const PRESTATAIRES = { dispano: { nom: 'Dispano', fabriquer: construireXLSX }, jeanhue: { nom: 'Jean Hue & Socoda', fabriquer: construireJeanHue } };
 async function exporterXLSX(id) {
-  if (location.protocol !== 'file:') {
+  if (!TELECHARGEMENT_OK) {
     alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le menu « Fiche prestataire » y enregistre le fichier Excel directement.");
     return;
   }
@@ -2753,7 +2755,7 @@ async function exporterXLSX(id) {
 }
 
 async function exporterPDF() {
-  if (location.protocol !== 'file:') {
+  if (!TELECHARGEMENT_OK) {
     alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Exporter en PDF » y enregistre le PDF directement.");
     return;
   }
@@ -3698,7 +3700,7 @@ document.addEventListener('click', e => {
   const dup = e.target.closest('[data-mdup]'); if (dup) { const i = +dup.dataset.mdup, c = { ...MATS[i] }; delete c.ep; delete c.prix; if (!c.cat) c.cat = catMat(MATS[i]); MATS.splice(i + 1, 0, c); sauverMats(); afficherMats(); const nx = document.querySelector(`#mat-liste input[data-m="ep"][data-i="${i + 1}"]`); if (nx) nx.focus(); return; }
   const del = e.target.closest('[data-mdel]'); if (del) { MATS.splice(+del.dataset.mdel, 1); sauverMats(); afficherMats(); }
   if (e.target.closest('#mat-go')) {
-    if (location.protocol !== 'file:') { msgMat("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic).", 'err'); return; }
+    if (!TELECHARGEMENT_OK) { msgMat("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic).", 'err'); return; }
     document.getElementById('mat-fichier').click();
   }
 });
