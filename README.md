@@ -16,4 +16,4 @@ Site statique (HTML, CSS, JavaScript sans dépendance), publié avec GitHub Page
 - Styles : `assets/css/site.css` — scripts : `assets/js/site.js`
 - Photos : `assets/img/` (`nom.jpg` grand format, `nom-s.jpg` vignette)
 
-Les photographies, textes et le logo restent la propriété de SARL Atelier Tori et ne sont pas sous licence libre.
+Le code de **Noko** (`tool/noko/`) est sous [licence MIT](tool/noko/LICENSE). Les photographies, textes et le logo restent la propriété de SARL Atelier Tori et ne sont pas sous licence libre.
