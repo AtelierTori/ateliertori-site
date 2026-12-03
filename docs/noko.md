@@ -6,6 +6,14 @@
 - Signaler un bug ou proposer une idée : [issues GitHub](https://github.com/AtelierTori/ateliertori-site/issues)
 - Tout fonctionne **dans ton navigateur** : tes fichiers ne sont envoyés nulle part.
 
+## Logiciel libre
+
+Noko est un **logiciel open source** : son code est public dans [ce dépôt](https://github.com/AtelierTori/ateliertori-site/tree/main/tool/noko). Tu peux le lire, le tester, proposer des améliorations ou t'en inspirer.
+
+Si tu l'utilises ou le réutilises, merci de **citer Atelier Tori comme auteur** (nom et lien vers <https://www.ateliertori.com>).
+
+> **Licence :** le choix de la licence précise (par exemple MIT, qui impose de conserver la mention des auteurs) reste à faire ; tant qu'un fichier `LICENSE` n'est pas ajouté au dépôt, c'est le droit d'auteur par défaut qui s'applique. Les photographies, textes et logo du site restent la propriété de SARL Atelier Tori (voir le [README](../README.md)).
+
 > Ce guide est un travail en cours et il peut y avoir des écarts avec la dernière version de l'outil. Les corrections et les tutoriels sont les bienvenus (voir [Contribuer](#contribuer-à-la-documentation)).
 
 ---
@@ -34,10 +42,10 @@
 
 Le fonctionnement tient en quatre étapes :
 
-1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx`, `.csv` ou `.noko`).
+1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx` ou `.noko`).
 2. **Vérifie** la fiche de débit : pièces, matières, sens du fil, chants à plaquer, observations.
 3. **Renseigne** les panneaux dont tu disposes (ou que tu peux acheter) : le calepinage s'ajuste automatiquement.
-4. **Exporte** le PDF et/ou la fiche pour ton prestataire, puis **enregistre** le projet en `.noko`.
+4. **Exporte** le PDF et/ou la fiche pour ton prestataire. Si tu le souhaites, **enregistre** le projet en `.noko` pour le rouvrir plus tard avec tous les réglages que tu as modifiés dans Noko.
 
 L'écran se compose de fenêtres (cartes) : *Paramètres*, *Aperçu 3D*, *Synthèse*, *Matières en stock*, *Fiche de débit* et *Calepinage*. Chaque modification recalcule le reste immédiatement.
 
@@ -47,29 +55,40 @@ Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet.
 
 | Bouton | Rôle |
 |---|---|
-| **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx`, `.csv` ou `.noko` (projet Noko). |
-| **Saisir les pièces à la main** | Démarrer sans modèle 3D et remplir la fiche de débit soi-même. |
-| **Matériauthèque** | Gérer ta liste de matériaux (voir [plus bas](#fenêtre--matériauthèque)). |
+| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx` ou `.noko` (projet Noko). |
+| <img src="img/icones/crayon.svg" width="22" height="22" alt="" align="center"> **Saisir les pièces à la main** | Démarrer sans modèle 3D et remplir la fiche de débit soi-même. |
+| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Gérer ta liste de matériaux (voir [plus bas](#fenêtre--matériauthèque)). |
 
-Formats acceptés :
+### Formats acceptés
 
-- **SolidCraft (.sc)** : les pièces, sous-ensembles, matières et dimensions sont lus directement.
-- **FBX** : le modèle 3D est lu pour l'aperçu et les pièces.
-- **CSV** : liste de pièces au format tableur.
-- **.noko** : un projet déjà enregistré dans Noko (les anciens `.tori` restent lisibles).
+- **SolidCraft (`.sc`)** : c'est le format qui donne **les meilleurs résultats**. Les pièces, les matières et les **sous-ensembles** sont lus directement, tels que tu les as structurés dans SolidCraft.
+- **FBX (`.fbx`)** : le modèle 3D est lu pour l'aperçu et les pièces. Un FBX ne connaît pas la notion de sous-ensemble : voir ci-dessous comment les obtenir.
+- **Projet Noko (`.noko`)** : un projet déjà enregistré dans Noko (les anciens `.tori` restent lisibles).
+
+### Obtenir des sous-ensembles avec un FBX
+
+Noko les déduit de la façon dont tu nommes et ranges tes objets avant l'export :
+
+1. **Numérote tes pièces** avec la centaine du sous-ensemble : `101_Joue`, `102_Traverse`, `201_Plateau`… La centaine donne le sous-ensemble (100, 200…).
+2. **Ou range tes pièces dans des groupes (composants)** : un groupe « Caisson_1 » devient un sous-ensemble « Caisson 1 ». Ses copies (« Caisson_1 », « Caisson_2 ») forment chacune leur sous-ensemble.
+3. Les pièces qui n'ont **ni numéro ni groupe** sont rangées dans « **900 – Sans groupe** ».
+
+### Les matériaux
+
+Il est **préférable d'affecter les matériaux directement dans le modèle 3D** : Noko les reconnaît alors tout seul s'ils correspondent à ceux de ta liste (voir la [Matériauthèque](#fenêtre--matériauthèque)). Ce n'est pas obligatoire : **tout reste éditable dans Noko**, ligne par ligne, dans la fiche de débit. Pour un FBX, une simple apparence du modeleur (« Steel – Satin ») n'est pas un matériau : Noko signale alors les matières à renseigner.
 
 ## La barre du haut
 
 | Élément | Rôle |
 |---|---|
-| **Actualiser** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
-| **Ouvrir un fichier** | Ouvre un autre fichier. |
-| **Enregistrer le projet** | Télécharge un fichier `.noko` qui contient tout le projet. |
-| **Exporter** | Menu : **Export PDF** ou **Export prestataire** (Dispano, Jean Hue & Socoda). |
-| **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
-| **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
-| **Effacer** | Vide le projet en cours. |
-| **Soleil / lune** | Bascule entre le mode clair et le mode sombre. |
+| <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Actualiser** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
+| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Ouvre un autre fichier. |
+| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Enregistrer le projet** | Télécharge un fichier `.noko` qui contient tout le projet. |
+| <img src="img/icones/pdf.svg" width="22" height="22" alt="" align="center"> **Exporter** | Menu : **Export PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> ou **Export prestataire** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
+| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
+| <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
+| <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Effacer** | Vide le projet en cours. |
+| <img src="img/icones/sun.svg" width="22" height="22" alt="" align="center"> <img src="img/icones/moon.svg" width="22" height="22" alt="" align="center"> **Soleil / lune** | Bascule entre le mode clair et le mode sombre. |
 
 Tant qu'aucun projet n'est ouvert, les boutons qui n'ont pas de sens sont masqués ou grisés.
 
@@ -99,8 +118,8 @@ Visualisation du projet, qui reprend les pièces et leurs couleurs.
 - **Déplacer** : clic droit (ou deux doigts).
 - **Zoomer** : molette (ou pincer).
 - **Recentrer** : double-clic.
-- **Isométrique / perspective** : bouton en bas à droite. La vue s'ouvre en perspective, avec une focale de 65 mm.
-- **Couleurs par sous-ensemble / par matière** : second bouton, pour changer la façon de colorer les pièces.
+- **Isométrique / perspective** <img src="img/icones/cube-iso.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/persp.svg" width="18" height="18" alt="" align="center"> : bouton en bas à droite. La vue s'ouvre en perspective, avec une focale de 65 mm.
+- **Couleurs par sous-ensemble / par matière** <img src="img/icones/ensembles.svg" width="18" height="18" alt="" align="center"> : second bouton, pour changer la façon de colorer les pièces.
 - La **légende** indique la couleur de chaque sous-ensemble. Les pièces à fil montrent des filets pour indiquer le sens du fil.
 - Quand tu survoles ou sélectionnes une ligne de la fiche de débit, la pièce correspondante est mise en évidence dans la vue.
 
@@ -113,7 +132,7 @@ Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **
 Liste des panneaux et du massif disponibles.
 
 - Une ligne par matière, épaisseur et format : **longueur**, **largeur**, **épaisseur**, **quantité** (vide = stock illimité), **sens du fil** et **prix HT** (au m² pour les panneaux, au m³ pour le massif).
-- **Sens du fil du panneau** : *aucun*, *long* ou *court*. Clique à nouveau sur l'option active pour revenir à « aucun ».
+- **Sens du fil du panneau** : <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *aucun*, <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *long* ou <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *court*. Clique à nouveau sur l'option active pour revenir à « aucun ».
 - Plusieurs formats peuvent exister pour une même matière : Noko les utilise au mieux. Les formats saisis sont mémorisés dans ton navigateur.
 - **+ Ajouter un panneau** ajoute une ligne ; la croix retire une matière (ses lignes sont alors masquées dans la fiche de débit).
 - **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot à utiliser est modifiable et le prix se règle au m³.
@@ -124,16 +143,16 @@ Le cœur de l'outil : la liste de toutes les pièces, groupées par **sous-ensem
 
 **Bandeau de sous-ensemble**
 - Numéro et nom du sous-ensemble, nombre de pièces.
-- **Œil** : affiche ou masque tout le sous-ensemble (un sous-ensemble masqué n'apparaît ni dans le PDF ni chez les prestataires, et n'entre plus dans le calepinage).
-- **Flèche** : plie ou déplie le sous-ensemble.
+- **Œil** <img src="img/icones/eye.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/eye-off.svg" width="18" height="18" alt="" align="center"> : affiche ou masque tout le sous-ensemble (un sous-ensemble masqué n'apparaît ni dans le PDF ni chez les prestataires, et n'entre plus dans le calepinage).
+- **Flèche** <img src="img/icones/chev.svg" width="18" height="18" alt="" align="center"> : plie ou déplie le sous-ensemble.
 
 **Une ligne de pièce**
-- **Rep** (repère), **Désignation**, **Qt** (quantité), **Matière** (l'icône indique panneau ou massif).
+- **Rep** (repère), **Désignation**, **Qt** (quantité), **Matière** (l'icône indique panneau <img src="img/icones/panneau.svg" width="18" height="18" alt="" align="center"> ou massif <img src="img/icones/massif.svg" width="18" height="18" alt="" align="center">).
 - **Long / Larg / Ép** : dimensions finies.
 - **Long + / Larg + / Ép +** : dimensions de débit, avec les surcotes des paramètres.
 - Quantité de matière : m³ pour le massif, m² pour les panneaux, mètres linéaires pour les chants.
-- **Sens fil** : trois options — *libre* (rotation de 90° autorisée), *fil sens longueur*, *fil sens largeur*. Reclique sur l'option active pour revenir à « libre ».
-- **Chants** : quatre boutons **Av / Ar / G / D** à activer ou désactiver indépendamment. Av et Ar sont les deux côtés de la première cote, G et D les deux côtés de la seconde. Les chants sont repris tels quels sur les fiches prestataires.
+- **Sens fil** : trois options — <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *libre* (rotation de 90° autorisée), <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *fil sens longueur*, <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *fil sens largeur*. Reclique sur l'option active pour revenir à « libre ».
+- **Chants** : quatre boutons <img src="img/icones/ch-av.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-ar.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-g.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-d.svg" width="18" height="18" alt="" align="center"> **Av / Ar / G / D** à activer ou désactiver indépendamment. Av et Ar sont les deux côtés de la première cote, G et D les deux côtés de la seconde. Les chants sont repris tels quels sur les fiches prestataires.
 - **Observations** : texte libre, repris dans le PDF.
 - **Œil** : masque la pièce (elle disparaît du PDF, des exports et du calepinage).
 - Pour les **pièces en massif**, le sens du fil est *long* ou *court* ; il n'y a pas de chants.
