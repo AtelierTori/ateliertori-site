@@ -749,6 +749,9 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-pieces tr.se td.se-nom { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; } #t-pieces tr.se td.se-nom label { overflow: hidden; text-overflow: ellipsis; } #t-pieces tr.se td.se-n { flex: none; font: 500 11.5px var(--font); color: rgba(255,255,255,.88); padding-right: 2px; }
   #t-pieces tr.sous { margin: 0; padding: 4px 10px; font-size: 12px; }
 }
+/* ---- Infobulles à l'aspect du site (remplacent les bulles natives, plus rapides) */
+#bulle { position: fixed; z-index: 1000; left: 0; top: 0; max-width: min(280px, calc(100vw - 16px)); padding: 8px 12px; border-radius: 10px; background: var(--ink); color: var(--panel); font: 500 12.5px/1.4 var(--font); box-shadow: 0 8px 24px rgba(10,22,40,.35); pointer-events: none; opacity: 0; transform: translateY(3px); transition: opacity .12s ease, transform .12s ease; }
+#bulle.on { opacity: 1; transform: none; }
 /* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
 .topbar { margin-top: -14px; }
 .brand { gap: 16px; }
@@ -3931,5 +3934,35 @@ tout();
   document.addEventListener('drop', () => { dernierDrag = 0; });
   document.addEventListener('dragend', () => { dernierDrag = 0; });
   window.addEventListener('load', () => setTimeout(jouer, 400));
+})();
+
+/* Infobulles : remplace les bulles natives (title) par une bulle au style du site, avec un court délai */
+(() => {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const b = document.createElement('div'); b.id = 'bulle'; b.setAttribute('role', 'tooltip'); document.body.appendChild(b);
+  let cible = null, minuteur = 0;
+  const cacher = () => { clearTimeout(minuteur); minuteur = 0; b.classList.remove('on'); cible = null; };
+  const montrer = el => {
+    b.textContent = el.dataset.tip; b.style.left = '0px'; b.style.top = '0px';
+    const r = el.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
+    let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+    let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.classList.add('on');
+  };
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest && e.target.closest('[title], [data-tip]');
+    if (el === cible) return;
+    cacher();
+    if (!el) return;
+    if (el.hasAttribute('title')) {
+      const t = el.getAttribute('title'); el.removeAttribute('title');
+      if (t) { el.dataset.tip = t; if (!el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', t); }
+    }
+    if (!el.dataset.tip) return;
+    cible = el; minuteur = setTimeout(() => montrer(el), 120);
+  });
+  document.addEventListener('mouseout', e => { if (cible && !cible.contains(e.relatedTarget)) cacher(); });
+  ['pointerdown', 'keydown', 'wheel'].forEach(t => document.addEventListener(t, cacher, true));
+  window.addEventListener('scroll', cacher, true);
 })();
 </script>
