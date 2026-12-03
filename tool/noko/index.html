@@ -119,7 +119,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 20px; min-height: 40px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand > div { display: flex; flex-direction: column; justify-content: center; min-height: 34px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.75); }
-body:has(#layout.vide) .actions { display: none; }
+body:has(#layout.vide) .actions, body:has(#layout.vide) #btn-menu { display: none; }
 .brand h1, .brand .sub { text-shadow: 0 1px 10px rgba(29,53,87,.55); }
 :root[data-theme="light"] .brand h1, :root[data-theme="light"] .brand .sub { text-shadow: none; }   /* mode clair : pas d'ombrage sous le titre */
 .brand h1 { color: #fff; line-height: 1; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
@@ -172,13 +172,15 @@ button.act .chev { width: 14px; height: 14px; margin-left: -2px; }
 .theme svg { width: 28px; height: 28px; padding: 6px; border-radius: 50%; color: var(--muted); transition: background .15s, color .15s; }
 .theme .sun { background: var(--accent); color: var(--accent-ink); }
 :root[data-theme="dark"] .theme .sun { background: none; color: var(--muted); }
-:root[data-theme="dark"] .theme .moon { background: var(--accent); color: var(--accent-ink); }
+:root[data-theme="dark"] .theme .moon { background: #fff; color: #1d3557; }
 .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 40px; }
 button.act:disabled { opacity: 0.45; cursor: default; }
 
 button.act.primary svg { color: currentColor; }
 button.act.danger svg { color: var(--bad); }
 button.act.primary { background: var(--bad); color: #fff; }
+#btn-fichier.act.primary { background: #e63946; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
+#btn-menu { display: none; }
 button.act.save { background: #2a9d8f; color: #fff; }
 button.act.jaune, .welcome .act.jaune { background: #e9b44c; color: #1d3557; }
 button.act.github, .welcome .act.github { background: #24292f; color: #fff; }
@@ -568,30 +570,39 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 /* ------------------------------------------------------------ téléphone : tout est plus grand, les tableaux deviennent des fiches */
 @media (max-width: 700px) {
   body { font-size: 16px; padding-block: 14px 40px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-  .topbar { gap: 16px; margin-bottom: 16px; }
+  .topbar { gap: 12px; margin-bottom: 16px; flex-wrap: nowrap; align-items: flex-start; }
   .logo { width: 34px; height: 51px; }
   .brand h1 { font-size: 24px; } .brand .sub { font-size: 14px; margin-top: 6px; } .brand > div { min-height: 51px; }
-  .top-right { width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
-  .actions #btn-fichier { grid-column: 1 / -1; }
-  .actions #btn-refresh { display: none; }
-  .actions .menu-wrap, .actions .menu-wrap > button { width: 100%; }
-  .actions .menu { left: auto; right: 0; min-width: 240px; }
+  .top-right { position: relative; flex: none; flex-wrap: nowrap; gap: 8px; align-items: center; min-height: 51px; }
+  #btn-menu { display: inline-flex; width: 36px; height: 36px; min-height: 0; padding: 0; justify-content: center; }
+  #btn-menu svg { width: 20px; height: 20px; }
+  #btn-menu[aria-expanded="true"] { background: var(--accent); } #btn-menu[aria-expanded="true"] svg { color: var(--accent-ink); }
+  :root[data-theme="dark"] #btn-menu[aria-expanded="true"] { background: #fff; } :root[data-theme="dark"] #btn-menu[aria-expanded="true"] svg { color: #1d3557; }
+  .actions { display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; flex-direction: column; gap: 2px; width: min(290px, calc(100vw - 24px)); padding: 6px; border-radius: 14px; background: var(--panel); box-shadow: 0 10px 30px rgba(29,53,87,.3); }
+  .actions.ouvert { display: flex; }
+  .actions > button.act, .actions .menu-wrap > button.act { width: 100%; min-height: 46px; justify-content: flex-start; padding: 10px 14px; gap: 12px; border-radius: 10px; background: transparent !important; color: var(--ink) !important; font-size: 15px; font-weight: 500; }
+  .actions > button.act:hover:not(:disabled), .actions .menu-wrap > button.act:hover:not(:disabled) { background: var(--panel2) !important; transform: none; }
+  .actions > button.act svg, .actions .menu-wrap > button.act svg { width: 20px; height: 20px; }
+  .actions > .act.primary svg { color: #e63946; } .actions > .act.save svg { color: #2a9d8f; } .actions > .act.jaune svg { color: #e9b44c; } .actions > .act.github svg { color: var(--ink); }
+  .actions .menu-wrap { width: 100%; }
+  .actions .menu-wrap > button.act .lbl { display: inline-flex; align-items: center; justify-content: space-between; flex: 1; }
+  .actions .menu { position: static; min-width: 0; margin: 2px 0 4px 18px; padding: 0 0 0 8px; background: transparent; box-shadow: none; border-radius: 0; border-left: 2px solid var(--line); }
+  .actions .menu button { padding: 11px 12px; font-size: 15px; }
   .menu .submenu { position: static; margin: 2px 0 4px 12px; box-shadow: none; background: transparent; border-radius: 0; border-left: 2px solid var(--line); padding: 0 0 0 8px; } .menu .submenu::before { content: none; }
   .menu button .chev { transform: none; } .menu button[aria-expanded="true"] .chev { transform: rotate(180deg); }
-  button.act { min-height: 52px; justify-content: center; padding: 12px 14px; font-size: 16px; }
-  button.act svg { width: 22px; height: 22px; }
+  button.act { min-height: 46px; justify-content: center; padding: 10px 14px; font-size: 15px; }
+  button.act svg { width: 20px; height: 20px; }
   .welcome .cadre { padding: 24px 14px 28px; }
   .welcome { padding: 0 4px 12px; min-height: calc(100vh - 150px); }
   .welcome svg { width: 76px; height: 76px; }
   .welcome svg.logo-b { width: 76px; height: auto; padding: 14px 22px; margin: -14px auto 0; }
-  .welcome .nom { font-size: 40px; }
-  .welcome .titre { gap: 16px; } .welcome .slogan { font-size: 13px; }
+  .welcome .nom { font-size: 34px; }
+  .welcome .titre { gap: 14px; } .welcome .slogan { font-size: 12px; letter-spacing: .03em; white-space: nowrap; }
   .card.welcome h2 { font-size: 16px; margin: 26px 0 0; font-weight: 400; text-transform: none; letter-spacing: 0; }
   .welcome .sub { font-size: 17px; max-width: none; }
-  .welcome .acts { flex-direction: column; align-items: stretch; margin-top: 30px; gap: 14px; }
-  .welcome .act { min-height: 62px; font-size: 18px; }
-  .welcome .act svg { width: 26px; height: 26px; }
+  .welcome .acts { flex-direction: column; align-items: stretch; margin-top: 26px; gap: 10px; width: min(260px, 100%); margin-inline: auto; }
+  .welcome .act { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+  .welcome .act svg { width: 20px; height: 20px; }
   .card { padding: 20px 16px; border-radius: 22px; }
   .card h2 { font-size: 13px; }
   input, select { min-height: 48px; }
@@ -643,7 +654,6 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   button.ghost { min-width: 46px; min-height: 46px; font-size: 18px; }
   .info { width: 20px; height: 20px; }
   .matc svg { top: auto; bottom: 15px; transform: none; } button.plus { top: auto; bottom: 12px; transform: none; width: 28px; height: 28px; right: 10px; }
-  .top-right .theme { align-self: flex-start; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .kpi b { font-size: 22px; } .kpi span { font-size: 13px; }
   section.group { overflow-x: auto; } svg.plan { min-width: 720px; }
@@ -677,6 +687,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
     <symbol id="i-ch-g" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L3 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
     <symbol id="i-ch-d" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M13 3L13 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-xls" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 12h7M8.5 15h7M8.5 18h7M12 11.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
@@ -733,6 +744,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
     <button type="button" class="act danger" id="btn-effacer" disabled><svg><use href="#i-trash"/></svg><span class="lbl">Effacer</span></button>
   </nav>
   <button type="button" class="theme" id="btn-theme" role="switch" aria-checked="false" aria-label="Mode sombre" title="Mode clair / sombre"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
+  <button type="button" class="act icone" id="btn-menu" aria-haspopup="true" aria-expanded="false" aria-label="Menu" title="Menu"><svg><use href="#i-menu"/></svg></button>
   </div>
   <input type="file" id="fichier" accept=".sc,.fbx,.csv,.tori" hidden>
 </header>
@@ -2647,6 +2659,16 @@ async function exporterPDF() {
 let minuterie = null;
 function planifier() { clearTimeout(minuterie); minuterie = setTimeout(() => { synchroStock(); calculer(); sauver(); }, 120); }
 
+(function () {   /* téléphone : le menu déroulant regroupe les actions de l'en-tête */
+  const bm = document.getElementById('btn-menu'), nav = document.querySelector('.actions');
+  const fermer = () => { nav.classList.remove('ouvert'); bm.setAttribute('aria-expanded', 'false'); };
+  bm.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('ouvert'); bm.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', e => {
+    if (!nav.classList.contains('ouvert')) return;
+    const b = e.target.closest('button');
+    if (!e.target.closest('.top-right') || (b && nav.contains(b) && !b.matches('#btn-export, #btn-xlsx') && !b.closest('#btn-export, #btn-xlsx'))) fermer();
+  });
+})();
 document.addEventListener('click', e => { const m = document.getElementById('menu-export'); if (m && !m.hidden && !e.target.closest('.menu-wrap')) { m.hidden = true; document.getElementById('menu-presta').hidden = true; document.getElementById('btn-export').setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('click', e => {   // flèche : déplie sous la ligne les éléments qu'elle regroupe
   const bt = e.target.closest('button[data-autres], button[data-autresm]'); if (!bt) return;
