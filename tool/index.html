@@ -120,6 +120,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .brand > div { display: flex; flex-direction: column; justify-content: center; min-height: 34px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.75); }
 body:has(#layout.vide) .actions { display: none; }
 .brand h1, .brand .sub { text-shadow: 0 1px 10px rgba(29,53,87,.55); }
+:root[data-theme="light"] .brand h1, :root[data-theme="light"] .brand .sub { text-shadow: none; }   /* mode clair : pas d'ombrage sous le titre */
 .brand h1 { color: #fff; line-height: 1; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
 .brand h1 .ver { margin-left: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.5); text-shadow: none; vertical-align: 1px; }
 .brand .sub:empty { display: none; }
@@ -695,7 +696,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><a class="logo" href="../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Tori Noko<small class="ver" id="version"></small></h1></div></div>
+  <div class="brand"><a class="logo" href="../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Noko<small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
     <button type="button" class="act icone" id="btn-refresh" disabled title="Actualiser depuis le fichier d'origine" aria-label="Actualiser depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Actualiser</span></button>
