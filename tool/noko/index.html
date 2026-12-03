@@ -2606,12 +2606,12 @@ let IMG_PDF = null;
 function pageGarde(pages) {
   const NOIR = [0, 0, 0], GRIS = [0.4, 0.4, 0.4], FIN = [0.75, 0.75, 0.75];
   const p = new Pg();
-  p.texte(MG, 78, 30, true, NOIR, 'Fiche de débit et calepinage');
-  p.texte(MG, 114, 17, true, NOIR, tronq(S.projet || 'Sans titre', 17, PW - 2 * MG - 250, true));
-  p.texte(MG, 132, 9.5, false, GRIS, datePDF());
-  if (S.client && S.client.trim()) { p.droite(PW - MG, 100, 8, true, GRIS, 'CLIENT', 1.6); p.droite(PW - MG, 120, 15, true, NOIR, tronq(S.client.trim(), 15, 260, true)); }
-  p.ligne(MG, 150, PW - MG, 150, 0.6, FIN);
-  const haut = 166, bas = PH - 44, aw = PW - 2 * MG, ah = bas - haut;
+  p.texte(MG, 80, 30, true, NOIR, tronq(S.projet || 'Sans titre', 30, PW - 2 * MG - 230, true));
+  p.texte(MG, 106, 14, true, GRIS, 'Fiche de débit et calepinage');
+  p.texte(MG, 122, 8.5, false, GRIS, datePDF());
+  if (S.client && S.client.trim()) { p.droite(PW - MG, 62, 8, true, GRIS, 'CLIENT', 1.6); p.droite(PW - MG, 84, 16, true, NOIR, tronq(S.client.trim(), 16, 260, true)); }
+  p.ligne(MG, 138, PW - MG, 138, 0.6, FIN);
+  const haut = 154, bas = PH - 44, aw = PW - 2 * MG, ah = bas - haut;
   if (IMG_PDF) {
     const k = Math.min(aw / IMG_W, ah / IMG_H), w = IMG_W * k, h = IMG_H * k;
     p.o.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${(MG + (aw - w) / 2).toFixed(2)} ${(PH - haut - (ah - h) / 2 - h).toFixed(2)} cm /Im2 Do Q`);
