@@ -138,7 +138,7 @@ button.act.icone.tourne svg { animation: tourne .6s linear; }
 @media (hover: hover) and (min-width: 701px) {
   .actions { flex-wrap: nowrap; }
   .actions > button.act, .actions .menu-wrap > button.act { padding: 9px; gap: 0; flex: none; }
-  .actions button.act > .lbl { display: inline-flex; align-items: center; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transform: translateX(-6px); transition: max-width .4s cubic-bezier(.22, .8, .3, 1), opacity .2s, margin .4s cubic-bezier(.22, .8, .3, 1), transform .4s cubic-bezier(.22, .8, .3, 1); }
+  .actions button.act > .lbl { display: inline-flex; align-items: center; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transform: translateX(-6px); transition: max-width .75s cubic-bezier(.25, .6, .3, 1), opacity .45s .08s, margin .75s cubic-bezier(.25, .6, .3, 1), transform .75s cubic-bezier(.25, .6, .3, 1); }
   .actions button.act:hover > .lbl, .actions button.act:focus-visible > .lbl, .actions #btn-export[aria-expanded="true"] > .lbl { max-width: 220px; opacity: 1; margin: 0 8px 0 8px; transform: none; }
   .actions button.act:hover:not(:disabled) { transform: none; }
   .actions button.act .lbl .chev { margin-left: 6px; }
@@ -147,7 +147,7 @@ button.act.icone.tourne svg { animation: tourne .6s linear; }
   .welcome .acts { flex-wrap: nowrap; }
   .welcome .acts button.act { padding: 15px; gap: 0; flex: none; }
   .welcome .acts button.act svg { width: 24px; height: 24px; }
-  .welcome .acts button.act > .lbl { display: inline-flex; align-items: center; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transform: translateX(-6px); transition: max-width .4s cubic-bezier(.22, .8, .3, 1), opacity .2s, margin .4s cubic-bezier(.22, .8, .3, 1), transform .4s cubic-bezier(.22, .8, .3, 1); }
+  .welcome .acts button.act > .lbl { display: inline-flex; align-items: center; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transform: translateX(-6px); transition: max-width .75s cubic-bezier(.25, .6, .3, 1), opacity .45s .08s, margin .75s cubic-bezier(.25, .6, .3, 1), transform .75s cubic-bezier(.25, .6, .3, 1); }
   .welcome .acts button.act:hover > .lbl, .welcome .acts button.act:focus-visible > .lbl { max-width: 260px; opacity: 1; margin: 0 8px 0 10px; transform: none; }
   .welcome .acts button.act:hover { transform: none; }
 }
@@ -507,7 +507,9 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .empty { color: var(--muted); text-align: center; padding: 30px 10px; }
 .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .welcome { text-align: center; display: flex; flex-direction: column; min-height: calc(100vh - 130px); padding: 0 24px 14px; border: 0; background: none; color: #fff; }
-.welcome.over { outline: 3px dashed var(--accent); outline-offset: -12px; }
+.welcome .milieu { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0 40px; }
+.welcome .cadre { padding: 34px 64px 40px; border: 2.9px dashed transparent; border-radius: 3px; transition: border-color .15s; }   /* cadre de dépôt : même épaisseur et même blanc que le trait de la bûche */
+.welcome.over .cadre { border-color: #fff; }
 .welcome svg { width: 80px; height: 80px; color: #fff; }
 .welcome svg.logo-b { box-sizing: content-box; width: 84px; height: auto; padding: 18px 30px; display: block; margin: -18px auto 0; overflow: visible; position: relative; z-index: 1; }
 .logo-b .b-pieces { opacity: 0; }
@@ -552,8 +554,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome .site-footer p { margin: 0; } .welcome .site-footer a { color: inherit; text-decoration: none; opacity: .75; } .welcome .site-footer a:hover { opacity: 1; }
 .welcome h2 { font-size: 16px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.78); margin: 34px 0 0; font-weight: 400; }
 .welcome .sub { margin-top: 6px; opacity: .85; }
-.welcome .centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 20px 0 0; }
-.welcome .acts { flex: 1; align-items: flex-start; margin-top: 26px; }
+.welcome .centre { display: flex; flex-direction: column; align-items: center; }
 .welcome .beta { margin: 0 auto; font-size: 12.5px; color: rgba(255,255,255,.72); max-width: 520px; }
 .welcome .beta button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; color: inherit; }
 .welcome .beta button:hover, .welcome .beta button:focus-visible { color: #fff; }
@@ -580,6 +581,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .menu button .chev { transform: none; } .menu button[aria-expanded="true"] .chev { transform: rotate(180deg); }
   button.act { min-height: 52px; justify-content: center; padding: 12px 14px; font-size: 16px; }
   button.act svg { width: 22px; height: 22px; }
+  .welcome .cadre { padding: 24px 14px 28px; }
   .welcome { padding: 0 4px 12px; min-height: calc(100vh - 150px); }
   .welcome svg { width: 76px; height: 76px; }
   .welcome svg.logo-b { width: 76px; height: auto; padding: 14px 22px; margin: -14px auto 0; }
@@ -1817,7 +1819,7 @@ function planSVG(f, g, trim = 0) {
 }
 
 function accueil() {
-  return `<div class="card welcome" id="zone-depot"><div class="centre">
+  return `<div class="card welcome" id="zone-depot"><div class="milieu"><div class="cadre"><div class="centre">
     <svg class="logo-b" viewBox="0.8 -3.34 24.6 29.94" style="--d:3.6px" aria-hidden="true" focusable="false"><defs><clipPath id="bcT"><polygon points="-30.00,-30.00 60.00,-30.00 60.00,13.10 10.34,13.10 -19.66,8.24"/></clipPath><clipPath id="bcM"><polygon points="-19.66,8.24 10.34,13.10 60.00,13.10 60.00,17.70 10.34,17.70 -19.66,12.84"/></clipPath><clipPath id="bcB"><polygon points="-19.66,12.84 10.34,17.70 60.00,17.70 60.00,60.00 -30.00,60.00"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"><g class="b-full"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="b-onde" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><g class="b-cuts"><path class="b-dash" style="--i:0" d="M2.60 13.1h.85"/><path class="b-dash" style="--i:1" d="M4.20 13.1h.85"/><path class="b-dash" style="--i:2" d="M5.80 13.1h.85"/><path class="b-dash" style="--i:3" d="M7.40 13.1h.85"/><path class="b-dash" style="--i:4" d="M9.00 13.1h.85"/><path class="b-dash" style="--i:5" d="M10.60 13.1h.85"/><path class="b-dash" style="--i:6" d="M12.20 13.1h.85"/><path class="b-dash" style="--i:7" d="M13.80 13.1h.85"/><path class="b-dash" style="--i:8" d="M15.40 13.1h.85"/><path class="b-dash" style="--i:9" d="M17.00 13.1h.85"/><path class="b-dash" style="--i:10" d="M18.60 13.1h.85"/><path class="b-dash" style="--i:11" d="M20.20 13.1h.85"/><path class="b-dash" style="--i:12" d="M21.80 13.1h.85"/><path class="b-dash" style="--i:13" d="M23.40 13.1h.85"/><path class="b-dash" style="--i:0" d="M2.60 17.7h.85"/><path class="b-dash" style="--i:1" d="M4.20 17.7h.85"/><path class="b-dash" style="--i:2" d="M5.80 17.7h.85"/><path class="b-dash" style="--i:3" d="M7.40 17.7h.85"/><path class="b-dash" style="--i:4" d="M9.00 17.7h.85"/><path class="b-dash" style="--i:5" d="M10.60 17.7h.85"/><path class="b-dash" style="--i:6" d="M12.20 17.7h.85"/><path class="b-dash" style="--i:7" d="M13.80 17.7h.85"/><path class="b-dash" style="--i:8" d="M15.40 17.7h.85"/><path class="b-dash" style="--i:9" d="M17.00 17.7h.85"/><path class="b-dash" style="--i:10" d="M18.60 17.7h.85"/><path class="b-dash" style="--i:11" d="M20.20 17.7h.85"/><path class="b-dash" style="--i:12" d="M21.80 17.7h.85"/><path class="b-dash" style="--i:13" d="M23.40 17.7h.85"/></g><g class="b-pieces"><g class="b-top"><g clip-path="url(#bcT)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L10.34 13.10L24.54 13.10"/></g><g class="b-mid"><g clip-path="url(#bcM)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L16.54 12.14L24.54 13.10L10.34 13.10ZM1.88 16.68L10.34 17.70L24.54 17.70"/></g><g class="b-bot"><g clip-path="url(#bcB)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M1.88 16.68L16.08 16.68L24.54 17.70L10.34 17.70Z"/></g></g></g></svg>
     <div class="titre"><div class="nom">NOKO</div><span class="filet"></span><div class="slogan">Fiches de débit<br>et calepinage</div></div>
     <h2>Glisse, dépose ton projet.</h2></div>
@@ -1825,7 +1827,7 @@ function accueil() {
       <button type="button" class="act primary" data-act="ouvrir" aria-label="Ouvrir un fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
       <button type="button" class="act" data-act="manuel" aria-label="Saisir les pièces à la main"><svg><use href="#i-crayon"/></svg><span class="lbl">Saisir les pièces à la main</span></button>
       <button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
-    </div>
+    </div></div></div>
     <p class="beta">Formats acceptés : SolidCraft (.sc) et FBX. Outil en cours de développement : des bugs sont possibles. <button type="button" data-act="retours">Un retour&nbsp;? Dis-le-nous sur GitHub</button></p>
     <footer class="site-footer"><p>© 2026 Atelier Tori · SARL ATELIER TORI</p><p><a href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a> · <a href="https://www.ateliertori.com/" target="_blank" rel="noopener">Atelier Tori</a></p></footer></div>`;
 }
