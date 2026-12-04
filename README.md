@@ -10,7 +10,7 @@ Site statique (HTML, CSS, JavaScript sans dépendance), publié avec GitHub Page
 | `/collections` | `collections.html` |
 | `/galerie` | `galerie.html` |
 | `/mentions-legales` | `mentions-legales.html` |
-| `/tool/noko/` | `tool/noko/index.html` — **Noko**, outil de fiches de débit et de calepinage (`/tool/` redirige vers lui) · [guide d'utilisation](docs/noko.md) |
+| `/tool/noko/` | `tool/noko/index.html` — **Noko**, outil de fiches de débit et de calepinage (`/tool/` redirige vers lui) · [guide d'utilisation](docs/noko.md) · [user guide (EN)](docs/noko.en.md) |
 | `/design3d` | `design3d.html` — archivée : hors menu, non indexée |
 
 - Styles : `assets/css/site.css` — scripts : `assets/js/site.js`

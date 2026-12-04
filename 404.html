@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -56,6 +56,12 @@
 <footer class="site-footer">
   <p>© 2026 Atelier Tori · <a href="mentions-legales">Mentions légales</a> · <a href="tool/noko/">Noko</a></p>
 </footer>
-<script src="assets/js/site.js?v=5" defer></script>
+<script>/* page bilingue : français par défaut, anglais selon le choix mémorisé ou la langue du navigateur */
+(function () { try { var l = localStorage.getItem('tori-lang'); if (l !== 'fr' && l !== 'en') l = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'fr') ? 'fr' : 'en';
+  if (l !== 'en') return; document.documentElement.lang = 'en';
+  var m = { 'Page introuvable': 'Page not found', 'Cette page n’existe pas ou a été déplacée.': 'This page does not exist or has been moved.', 'Retour à l’accueil': 'Back to home', 'Accueil': 'Home', 'Galerie': 'Gallery', 'A propos': 'About', 'Mentions légales': 'Legal notice' };
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var t = n.data.trim(); if (m[t]) n.data = n.data.replace(t, m[t]); }
+  document.title = 'Atelier Tori | Page not found'; } catch (e) {} })();</script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>

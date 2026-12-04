@@ -286,3 +286,10 @@ main { padding-top: var(--header-h); }
 .legal p { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
 .legal a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .legal .updated { margin-top: 40px; font-size: 13px; opacity: .6; }
+
+/* ---------- Choix de la langue (FR / EN) ---------- */
+.lang-switch { display: inline-flex; align-items: center; margin-left: 20px; padding: 2px; border: 1px solid rgba(0,0,0,.28); border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: .06em; line-height: 1; flex: none; }
+.lang-switch span { padding: 6px 8px; border-radius: 999px; opacity: .55; transition: opacity .2s, background .2s, color .2s; }
+.lang-switch span.on { background: var(--ink); color: var(--paper); opacity: 1; }
+.lang-switch:hover span:not(.on) { opacity: 1; }
+@media (max-width: 760px) { .lang-switch { margin-left: auto; margin-right: 14px; } }
