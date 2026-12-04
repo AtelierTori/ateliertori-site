@@ -8,9 +8,9 @@
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
+<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <title>Atelier Tori | Noko</title>
 <link rel="canonical" href="https://www.ateliertori.com/tool/noko/">
-<link rel="icon" href="../../assets/favicon-tori.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Google+Sans:wght@400;500;600&display=swap">
@@ -224,9 +224,8 @@ dialog#dlg-export .mat-pied { margin-top: 20px; display: flex; align-items: cent
 #dlg-export button.presta-dispano { background: #0b5cab; color: #fff; } #dlg-export button.presta-socoda { background: #6d6e71; color: #fff; }
 #dlg-export button.act svg { color: currentColor; }
 .exp-titre { margin: 0 0 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); } .exp-titre + .coord-aide { margin-top: 0; } .coord-bas + .exp-titre { margin-top: 26px; } .exp-titre { margin-bottom: 12px; }
-.exp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .exp-actions .act { justify-content: flex-start; min-height: 44px; } @media (max-width: 560px) { .exp-actions { grid-template-columns: 1fr; } }
+.exp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .exp-actions .act { justify-content: flex-start; min-height: 44px; } @media (max-width: 560px) { dialog#dlg-export { width: 96vw; max-height: 90vh; } #dlg-export .mat-corps { padding: 14px 16px 18px; } .coord-grille { gap: 10px 10px; } .coord-grille .field { min-width: 0; } .coord-grille input { width: 100%; min-width: 0; box-sizing: border-box; } #dlg-export .mat-tete { padding: 14px 16px 0; } .coord-grille .field:nth-child(1), .coord-grille .field:nth-child(4) { grid-column: 1 / -1; } .exp-actions { gap: 8px; } .exp-actions .act { min-height: 42px; padding: 8px 10px; min-width: 0; font-size: 13px; gap: 8px; } .exp-actions .act svg { flex: none; width: 18px; height: 18px; } .coord-bas { font-size: 12px; margin-top: 10px; } .coord-bas + .exp-titre { margin-top: 18px; } }
 .menu hr.sep { border: 0; border-top: 1px solid rgba(255,255,255,.28); margin: 6px 4px; }
-@media (max-width: 560px) { .coord-grille { grid-template-columns: 1fr; } }
 dialog#dlg-mat { border: 0; border-radius: 22px; padding: 0; overflow: hidden; width: min(1320px, 96vw); max-height: 90vh; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
 dialog#dlg-mat::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-mat[open] { display: flex; flex-direction: column; }
