@@ -125,6 +125,8 @@ Visualisation du projet, qui reprend les pièces et leurs couleurs.
 
 ## Fenêtre : Synthèse
 
+Les fenêtres *Synthèse*, *Matières en stock* et *Fiche de débit* se replient avec la petite flèche en haut à droite.
+
 Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **matières**, puis, une fois le calepinage calculé, le nombre de **panneaux à acheter**, le **taux de matière utilisée** et, si tu as saisi des prix, le **total HT estimatif**.
 
 ## Fenêtre : Matières en stock
@@ -136,6 +138,14 @@ Liste des panneaux et du massif disponibles.
 - Plusieurs formats peuvent exister pour une même matière : Noko les utilise au mieux. Les formats saisis sont mémorisés dans ton navigateur.
 - **+ Ajouter un panneau** ajoute une ligne ; la croix retire une matière (ses lignes sont alors masquées dans la fiche de débit).
 - **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot à utiliser est modifiable et le prix se règle au m³.
+
+### Chants
+
+Dès qu'un chant est activé sur une pièce, un bloc **Chants** apparaît sous la liste des matières. Il définit les **types de chant** du projet, numérotés 1, 2, 3…
+
+- Chaque type a un **type** (ABS, PVC, Bois, Stratifié, Mélaminé…), une **épaisseur**, un **coloris / essence** et un **prix HT au mètre linéaire**. Les champs Type et Épaisseur ouvrent une liste déroulante ; l'épaisseur proposée dépend du type choisi.
+- Un type auquel il manque le type ou l'épaisseur est signalé en rouge, et sa pastille porte un liseré rouge dans la fiche de débit.
+- **Nouveau chant** ouvre la liste des types, crée la ligne puis propose les épaisseurs. Le projet repart d'une liste vide à chaque nouvel import ; un fichier `.noko` rouvre ses propres types.
 
 ## Fenêtre : Fiche de débit
 
@@ -152,7 +162,7 @@ Le cœur de l'outil : la liste de toutes les pièces, groupées par **sous-ensem
 - **Long + / Larg + / Ép +** : dimensions de débit, avec les surcotes des paramètres.
 - Quantité de matière : m³ pour le massif, m² pour les panneaux, mètres linéaires pour les chants.
 - **Sens fil** : trois options — <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *libre* (rotation de 90° autorisée), <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *fil sens longueur*, <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *fil sens largeur*. Reclique sur l'option active pour revenir à « libre ».
-- **Chants** : quatre boutons <img src="img/icones/ch-av.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-ar.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-g.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-d.svg" width="18" height="18" alt="" align="center"> **Av / Ar / G / D** à activer ou désactiver indépendamment. Av et Ar sont les deux côtés de la première cote, G et D les deux côtés de la seconde. Les chants sont repris tels quels sur les fiches prestataires.
+- **Chants** : quatre boutons <img src="img/icones/ch-av.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-ar.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-g.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-d.svg" width="18" height="18" alt="" align="center"> **Av / Ar / G / D** à activer ou désactiver indépendamment. Av et Ar sont les deux côtés de la première cote, G et D les deux côtés de la seconde. Une **pastille numérotée** à droite des quatre boutons indique le type de chant de la pièce (clic : changer de type, créer un nouveau type, ou renseigner un type « à définir » dans Matières en stock). Les chants sont repris tels quels sur les fiches prestataires.
 - **Observations** : texte libre, repris dans le PDF.
 - **Œil** : masque la pièce (elle disparaît du PDF, des exports et du calepinage).
 - Pour les **pièces en massif**, le sens du fil est *long* ou *court* ; il n'y a pas de chants.
@@ -178,6 +188,8 @@ Ta bibliothèque de matériaux (nom, densité…), accessible depuis l'accueil o
 - Consulte et ajuste la liste des matériaux.
 - **Liste d'origine** : remet la liste fournie par défaut.
 - **Export .sc** : ajoute ces matériaux à un fichier SolidCraft, pour retrouver les mêmes noms dans ton logiciel de 3D. Les prix restent dans Noko.
+- Une colonne **Chants** liste les chants courants (ABS 0,4 à 3 mm, PVC 1 et 2 mm, bois 0,6 à 2 mm, stratifié 0,55 à 3 mm, relevés chez les fabricants) avec leur prix HT au mètre linéaire ; ils servent de suggestions d'épaisseur dans le bloc Chants.
+- Quand une matière d'une pièce n'est pas encore définie, cliquer sur son champ propose les matières déjà présentes dans Matières en stock (matière et épaisseur d'un coup).
 - La croix en haut à droite ferme la fenêtre.
 
 ## Exports : projet, PDF et prestataires

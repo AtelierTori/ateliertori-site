@@ -133,6 +133,8 @@ Visualization of the project, using the parts and their colors.
 
 ## Window: Summary
 
+The *Summary*, *Stock materials* and *Cutting list* windows collapse with the small arrow at their top right.
+
 Key figures of the project: number of **parts**, **subassemblies** and **materials**, then, once the nesting is calculated, the number of **panels to buy**, the **share of material used** and, if you entered prices, the **estimated total excl. tax**.
 
 ## Window: Stock materials
@@ -144,6 +146,14 @@ List of available panels and solid wood.
 - Several formats can exist for the same material: Noko uses them as efficiently as possible. The formats you enter are remembered in your browser.
 - **+ Add a panel** adds a line; the cross removes a material (its lines are then hidden in the cutting list).
 - **Solid wood**: it is not part of the nesting; the plank thickness to use is editable and the price is set per m³.
+
+### Edges
+
+As soon as an edge is enabled on a part, an **Edges** block appears under the materials list. It defines the project's **edge types**, numbered 1, 2, 3…
+
+- Each type has a **type** (ABS, PVC, Wood, Laminate, Melamine…), a **thickness**, a **colour / species** and a **price excl. tax per linear metre**. The Type and Thickness fields open a dropdown; the suggested thicknesses depend on the chosen type.
+- A type missing its type or thickness is shown in red, and its badge gets a red ring in the cutting list.
+- **New edge** opens the list of types, creates the row, then offers the thicknesses. The project starts with an empty list on every new import; a `.noko` file reopens its own types.
 
 ## Window: Cutting list
 
@@ -160,7 +170,7 @@ The heart of the tool: the list of all parts, grouped by **subassembly** (for ex
 - **Len. + / Wid. + / Th. +**: cutting dimensions, with the oversize from the settings.
 - Material quantity: m³ for solid wood, m² for panels, linear meters for edging.
 - **Grain**: three options — <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *free* (90° rotation allowed), <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *grain along length*, <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *grain along width*. Click the active option again to go back to "free".
-- **Edges**: four buttons <img src="img/icones/ch-av.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-ar.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-g.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-d.svg" width="18" height="18" alt="" align="center"> **Fr / Bk / L / R** (front, back, left, right) to switch on or off independently. Front and back are the two sides of the first dimension, left and right the two sides of the second. Edges are copied as-is on supplier sheets.
+- **Edges**: four buttons <img src="img/icones/ch-av.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-ar.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-g.svg" width="18" height="18" alt="" align="center"> <img src="img/icones/ch-d.svg" width="18" height="18" alt="" align="center"> **Fr / Bk / L / R** (front, back, left, right) to switch on or off independently. Front and back are the two sides of the first dimension, left and right the two sides of the second. A **numbered badge** to the right of the four buttons shows the part's edge type (click: change type, create a new type, or fill in a type "to define" in Stock materials). Edges are copied as-is on supplier sheets.
 - **Notes**: free text, copied into the PDF.
 - **Eye**: hides the part (it disappears from the PDF, the exports and the nesting).
 - For **solid wood parts**, the grain direction is *long* or *short*; there are no edges.
@@ -186,6 +196,8 @@ Your library of materials (name, density…), available from the home screen or 
 - View and adjust the list of materials.
 - **Original list**: restores the default list.
 - **Export .sc**: adds these materials to a SolidCraft file, so you find the same names in your 3D software. Prices stay in Noko.
+- An **Edges** column lists common edges (ABS 0.4 to 3 mm, PVC 1 and 2 mm, wood 0.6 to 2 mm, laminate 0.55 to 3 mm, taken from manufacturers) with their price excl. tax per linear metre; they serve as thickness suggestions in the Edges block.
+- When a part's material is not defined yet, clicking its field suggests the materials already in Stock materials (material and thickness at once).
 - The cross at the top right closes the window.
 
 ## Exports: project, PDF and suppliers
