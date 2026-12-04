@@ -119,6 +119,7 @@ General settings of the project.
 **Solid wood**
 - **Width** and **Length**: allowances added to the finished dimensions of a solid wood part.
 - **Thickness**: finished thickness + this value, rounded up to the next standard thickness (18, 22, 27, 34, 41, 45, 54 mm…).
+- **Loss** (%, 25 by default): extra loss on solid wood (defects, knots, cutting offcuts), added to the purchased volume for the price estimate. It does not change the cutting list or the panels. Rule of thumb: 30–50% total waste between rough board and finished part is common in cabinetmaking.
 
 ## Window: 3D preview
 

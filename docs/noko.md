@@ -112,6 +112,7 @@ Réglages généraux du projet.
 **Massif**
 - **Largeur** et **Longueur** : majorations ajoutées aux dimensions finies d'une pièce en bois massif.
 - **Épaisseur** : épaisseur finie + cette valeur, arrondie à l'épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54 mm…).
+- **Perte** (en %, 25 par défaut) : perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), ajoutée au volume acheté pour l'estimation du prix. Elle ne modifie ni la fiche de débit ni les panneaux. Repère : 30 à 50 % de perte totale entre la planche brute et la pièce finie est courant en menuiserie.
 
 ## Fenêtre : Aperçu 3D
 
