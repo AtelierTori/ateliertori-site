@@ -83,7 +83,7 @@ Il est **préférable d'affecter les matériaux directement dans le modèle 3D**
 |---|---|
 | <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Recharger le projet** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Ouvre un autre fichier. |
-| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Exporter** | Bouton vert, menu déroulant : **Exporter le projet Noko** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (fichier `.noko` qui contient tout le projet), **Exporter en PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> ou **Exporter prestataire** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
+| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Exporter** | Bouton vert : ouvre une fenêtre où tu renseignes **tes coordonnées** (société, contact, téléphone, e-mail, adresse) puis où tu choisis l'export : **Projet Noko** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (fichier `.noko` qui contient tout le projet), **PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center">, **Dispano** ou **Jean Hue & Socoda** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (fiches Excel). |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
 | <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
 | <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Effacer** | Vide le projet en cours. |
@@ -182,7 +182,8 @@ Ta bibliothèque de matériaux (nom, densité…), accessible depuis l'accueil o
 
 ## Exports : projet, PDF et prestataires
 
-Menu **Exporter** :
+Fenêtre **Exporter** : tes coordonnées sont enregistrées uniquement dans ton navigateur ; elles sont reprises sur les fiches prestataires, et le nom de la société apparaît en haut à gauche de chaque page du PDF.
+
 
 - **Exporter le projet Noko** : voir la section suivante.
 - **Exporter en PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse.
