@@ -42,7 +42,7 @@ Si tu l'utilises ou le réutilises, merci de **citer Atelier Tori comme auteur**
 
 Le fonctionnement tient en quatre étapes :
 
-1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx` ou `.noko`).
+1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx`, `.skp` ou `.noko`).
 2. **Vérifie** la fiche de débit : pièces, matières, sens du fil, chants à plaquer, observations.
 3. **Renseigne** les panneaux dont tu disposes (ou que tu peux acheter) : le calepinage s'ajuste automatiquement.
 4. **Exporte** le PDF et/ou la fiche pour ton prestataire. Si tu le souhaites, **enregistre** le projet en `.noko` pour le rouvrir plus tard avec tous les réglages que tu as modifiés dans Noko.
@@ -55,7 +55,7 @@ Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet.
 
 | Bouton | Rôle |
 |---|---|
-| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx` ou `.noko` (projet Noko). |
+| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) ou `.noko` (projet Noko). |
 | <img src="img/icones/crayon.svg" width="22" height="22" alt="" align="center"> **Saisir les pièces à la main** | Démarrer sans modèle 3D et remplir la fiche de débit soi-même. |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Gérer ta liste de matériaux (voir [plus bas](#fenêtre--matériauthèque)). |
 
@@ -63,15 +63,18 @@ Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet.
 
 - **SolidCraft (`.sc`)** : c'est le format qui donne **les meilleurs résultats**. Les pièces, les matières et les **sous-ensembles** sont lus directement, tels que tu les as structurés dans SolidCraft.
 - **FBX (`.fbx`)** : le modèle 3D est lu pour l'aperçu et les pièces. Un FBX ne connaît pas la notion de sous-ensemble : voir ci-dessous comment les obtenir.
+- **SketchUp (`.skp`)** : Noko lit directement le fichier (tous les formats récents, de SketchUp 8 à 2026). **Chaque groupe ou composant posé dans le modèle devient une pièce**, et le premier groupe qui les contient devient un **sous-ensemble**. Les pièces posées à la racine, hors groupe, sont rangées en « 900 – Sans groupe ». Les matières sont celles que tu as appliquées dans SketchUp. Un fichier dont la géométrie est « à plat » (aucun groupe ni composant) ne peut pas être lu : Noko te le signale.
 - **Projet Noko (`.noko`)** : un projet déjà enregistré dans Noko (les anciens `.tori` restent lisibles).
 
 ### Obtenir des sous-ensembles avec un FBX
 
 Noko les déduit de la façon dont tu nommes et ranges tes objets avant l'export :
 
-1. **Numérote tes pièces** avec la centaine du sous-ensemble : `101_Joue`, `102_Traverse`, `201_Plateau`… La centaine donne le sous-ensemble (100, 200…).
-2. **Ou range tes pièces dans des groupes (composants)** : un groupe « Caisson_1 » devient un sous-ensemble « Caisson 1 ». Ses copies (« Caisson_1 », « Caisson_2 ») forment chacune leur sous-ensemble.
+1. **Range tes pièces dans des groupes (composants)** : un groupe « Caisson_1 » devient un sous-ensemble. Ses copies numérotées automatiquement (« Caisson_1 », « Caisson_2 ») n'en forment qu'un.
+2. **Ou numérote tes pièces** avec la centaine du sous-ensemble : `101_Joue`, `102_Traverse`, `201_Plateau`… La centaine donne le sous-ensemble (100, 200…).
 3. Les pièces qui n'ont **ni numéro ni groupe** sont rangées dans « **900 – Sans groupe** ».
+
+**Les noms de tes pièces ne sont jamais modifiés** (« Fond_3 », « charnière 80x45 » restent tels quels). Les pièces de mêmes dimensions et de même matière sont regroupées sur une seule ligne ; sans matière connue, elles ne se regroupent qu'une fois la matière renseignée dans Noko.
 
 ### Les matériaux
 

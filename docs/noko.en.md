@@ -45,7 +45,7 @@ If you use or reuse it, please **credit Atelier Tori as the author** (name and l
 
 It works in four steps:
 
-1. **Open** a project (drag and drop a `.sc`, `.fbx` or `.noko` file).
+1. **Open** a project (drag and drop a `.sc`, `.fbx`, `.skp` or `.noko` file).
 2. **Check** the cutting list: parts, materials, grain direction, edges to band, notes.
 3. **Enter** the panels you have (or can buy): the nesting adjusts automatically.
 4. **Export** the PDF and/or the sheet for your supplier. If you wish, **save** the project as `.noko` to reopen it later with all the settings you changed in Noko.
@@ -58,7 +58,7 @@ On launch, a dotted area invites you to **drag and drop** your project. Three bu
 
 | Button | Purpose |
 |---|---|
-| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** | Choose a `.sc` (SolidCraft), `.fbx` or `.noko` (Noko project) file. |
+| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** | Choose a `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) or `.noko` (Noko project) file. |
 | <img src="img/icones/crayon.svg" width="22" height="22" alt="" align="center"> **Enter parts by hand** | Start without a 3D model and fill in the cutting list yourself. |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Material library** | Manage your list of materials (see [below](#window-material-library)). |
 
@@ -66,6 +66,7 @@ On launch, a dotted area invites you to **drag and drop** your project. Three bu
 
 - **SolidCraft (`.sc`)**: this format gives the **best results**. Parts, materials and **subassemblies** are read directly, as you structured them in SolidCraft.
 - **FBX (`.fbx`)**: the 3D model is read for the preview and the parts. An FBX has no notion of subassembly: see below for how to get them.
+- **SketchUp (`.skp`)**: Noko reads the file directly (all recent formats, from SketchUp 8 to 2026). **Each group or component placed in the model becomes a part**, and the first group that contains them becomes a **subassembly**. Parts placed at the root, outside any group, are filed under "900 – No group". Materials are the ones you applied in SketchUp. A file whose geometry is "flat" (no group or component) cannot be read: Noko tells you.
 - **Noko project (`.noko`)**: a project already saved in Noko (older `.tori` files can still be opened).
 
 Units are read from the file (millimeters, centimeters, meters or inches) and converted automatically. If the declared unit gives an implausible size, Noko deduces it from the dimensions and tells you.
@@ -74,9 +75,11 @@ Units are read from the file (millimeters, centimeters, meters or inches) and co
 
 Noko deduces them from the way you name and organize your objects before exporting:
 
-1. **Number your parts** with the hundred of the subassembly: `101_Side`, `102_Rail`, `201_Top`… The hundred gives the subassembly (100, 200…).
-2. **Or put your parts in groups (components)**: a group "Cabinet_1" becomes a subassembly "Cabinet 1". Its copies ("Cabinet_1", "Cabinet_2") each form their own subassembly.
+1. **Put your parts in groups (components)**: a group "Cabinet_1" becomes a subassembly. Its automatically numbered copies ("Cabinet_1", "Cabinet_2") form only one.
+2. **Or number your parts** with the hundred of the subassembly: `101_Side`, `102_Rail`, `201_Top`… The hundred gives the subassembly (100, 200…).
 3. Parts that have **neither a number nor a group** are filed under "**900 – No group**".
+
+**Your part names are never modified** ("Fond_3", "hinge 80x45" stay as they are). Parts with the same dimensions and material are grouped on one line; without a known material, they only group once the material is set in Noko.
 
 ### Materials
 
