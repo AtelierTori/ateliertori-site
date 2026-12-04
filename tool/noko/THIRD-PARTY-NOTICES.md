@@ -4,6 +4,15 @@ Noko embeds, in compressed form, the following open-source components to read Sk
 
 SketchUp is a trademark of Trimble Inc. Noko is not affiliated with or endorsed by Trimble. OpenSKP is an independent, reverse-engineered reader. / SketchUp est une marque de Trimble Inc. Noko n'est ni affilié à Trimble ni approuvé par elle.
 
+## Google Sans et IBM Plex Mono — SIL Open Font License 1.1
+
+Polices intégrées (sous-ensembles latins) / Embedded fonts (Latin subsets):
+
+- Google Sans — Copyright 2025 The Google Sans Project Authors (https://github.com/google/fonts/tree/main/ofl/googlesans)
+- IBM Plex Mono — Copyright 2017 IBM Corp. (https://github.com/google/fonts/tree/main/ofl/ibmplexmono)
+
+Licence complète / Full licence text: `assets/fonts/OFL-GoogleSans.txt` and `assets/fonts/OFL-IBMPlexMono.txt` at https://github.com/AtelierTori/ateliertori-site. Les polices ne sont pas vendues seules / The fonts are not sold by themselves.
+
 ## OpenSKP — MIT
 https://github.com/iamahsanmehmood/openskp
 
