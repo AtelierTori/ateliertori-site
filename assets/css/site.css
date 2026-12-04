@@ -1,3 +1,4 @@
+@font-face { font-family: "Google Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/GoogleSans-latin.woff") format("woff"); }
 /* Atelier Tori — copie fidèle du site d'origine, typographie Google Sans */
 
 :root {
