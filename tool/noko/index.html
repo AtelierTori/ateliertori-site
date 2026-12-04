@@ -79,7 +79,10 @@ tr.se button.eye { color: #fff; opacity: .75; } tr.se button.eye:hover { backgro
 #t-pieces input.mat-vide::placeholder, #t-stock input.mat-vide::placeholder { color: var(--bad); opacity: 1; font-size: 12px; letter-spacing: -.01em; }
 #t-pieces input.mat-vide:focus::placeholder { color: transparent; }
 #t-stock td.matc:has(input.mat-vide) > svg { color: var(--bad); }
-#t-stock input.mat-inconnu { color: var(--bad); }
+small.mat-note-off { display: block; margin: 3px 0 0; font-size: 11px; line-height: 1.25; color: var(--bad); font-weight: 500; white-space: normal; }
+#t-stock tr.exclu td.matc > svg { pointer-events: none !important; cursor: default; } #t-stock tr.exclu input { cursor: default; } #t-pieces tr.exclu > td { color: var(--bad); } #t-pieces tr.exclu input, #t-pieces tr.exclu td.s-rep, #t-pieces tr.exclu .qte { color: var(--bad) !important; } #t-pieces tr.exclu button.eye { opacity: .9; }
+#t-stock input.ep-fixe { opacity: .62; pointer-events: none; background: transparent !important; box-shadow: none !important; }
+#t-stock input.mat-inconnu { color: var(--bad); } #t-stock tr.exclu input, #t-stock tr.exclu .px i { color: var(--bad) !important; opacity: .85; } #t-stock td.matc:has(input.mat-inconnu) > svg, #t-pieces td.matc:has(input.mat-inconnu) > svg { color: var(--bad); }
 #t-stock input.mat-inconnu:focus { color: var(--ink); }
 #t-stock td.matc:has(.libact) { display: flex; align-items: center; }
 #t-stock td.matc:has(.libact) > input { flex: 1 1 110px; min-width: 0; width: auto; }
@@ -87,8 +90,6 @@ tr.se button.eye { color: #fff; opacity: .75; } tr.se button.eye:hover { backgro
 .tmini { display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; background: var(--panel2); }
 .tmini button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; padding: 3px 9px; border-radius: 999px; cursor: pointer; width: auto; height: auto; }
 .tmini button.on { background: var(--accent); color: var(--accent-ink); }
-button.addlib { border: 0; background: var(--accent-soft); color: var(--ink); font: inherit; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-button.addlib:hover { background: var(--accent); color: var(--accent-ink); }
 #t-stock.verrou input.mat-vide[readonly] { opacity: 1; }
 #t-pieces input.mat-inconnu:focus { color: var(--ink); }
 #t-pieces td.matc:has(input.mat-vide) > svg { color: var(--bad); }
@@ -209,6 +210,17 @@ button.act.save svg { color: currentColor; }
 .kpi b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
 /* fenêtre matériaux */
 /* fenêtre matériauthèque : mêmes cartes, titres, champs, boutons et barres de défilement que le reste de l'outil */
+#t-stock td.matc > svg { cursor: pointer; border-radius: 6px; pointer-events: auto; z-index: 1; }
+#t-stock td.fin { white-space: nowrap; text-align: right; } #t-stock td.fin .addlib { margin-right: 4px; vertical-align: middle; }
+button.plus-mat { display: inline-flex; align-items: center; gap: 10px; padding: 4px 12px 4px 6px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; border-radius: 999px; } button.plus-mat:hover { background: transparent; color: var(--ink); }
+button.plus-mat .pl { font-size: 30px; font-weight: 300; line-height: 1; width: 26px; text-align: center; transform: translateY(-1px); }
+button.addlib { width: 28px; height: 28px; padding: 0; border-radius: 7px; background: #2a9d8f; color: #fff; display: inline-grid; place-items: center; } button.addlib:hover { background: #23857a; color: #fff; } button.addlib svg { width: 17px; height: 17px; } button.addlib:disabled { background: var(--panel2); color: var(--muted); cursor: not-allowed; opacity: .6; }
+#t-stock tr.stock-nv td { border-bottom: 1px solid var(--line); } #t-stock tr.stock-nv input.manque:not(:focus) { box-shadow: inset 0 0 0 1px var(--bad); } #t-stock tr.stock-nv input.manque::placeholder { color: var(--bad); opacity: 1; }
+#t-pieces input[data-k="mat"]:placeholder-shown:not(.mat-vide), #t-pieces input[data-k="ep"]:placeholder-shown { box-shadow: inset 0 0 0 1px var(--bad); } #t-pieces input[data-k="mat"]:placeholder-shown:not(.mat-vide)::placeholder, #t-pieces input[data-k="ep"]:placeholder-shown::placeholder { color: var(--bad); opacity: 1; }
+#menu-genre { position: fixed; z-index: 60; display: flex; flex-direction: column; min-width: 150px; padding: 5px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+#menu-genre button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+#menu-genre button svg { width: 20px; height: 20px; flex: none; color: var(--muted); } #menu-genre button:hover { background: var(--panel2); }
+#menu-genre button.on { background: var(--accent-soft); font-weight: 600; } #menu-genre button.on svg { color: var(--ink); } #t-stock td.matc > svg:hover { color: var(--accent); }
 dialog#dlg-fbx { border: 0; border-radius: 22px; padding: 0; width: min(520px, 94vw); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); } dialog#dlg-fbx::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-fbx .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; } dialog#dlg-fbx .mat-pied { margin-top: 16px; display: flex; justify-content: flex-end; }
 #fbx-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); } #fbx-close svg { width: 22px; height: 22px; } #fbx-close:hover { color: var(--bad); background: transparent; transform: none; }
@@ -382,7 +394,7 @@ td { padding: 2px 3px; vertical-align: middle; }
 #t-stock, #t-pieces { table-layout: fixed; }
 #t-stock td, #t-pieces td { padding: 2px 4px; }
 #t-stock td input.n, #t-stock td input.s, #t-pieces td input.n, #t-pieces td input.s, #t-pieces td input.rep { width: 100%; min-width: 0; }
-#t-stock th:nth-child(4) { width: 60px } #t-stock th:nth-child(2), #t-stock th:nth-child(3) { width: 80px } #t-stock th:nth-child(5) { width: 54px } #t-stock th:nth-child(6) { width: 120px } #t-stock th:nth-child(7) { width: 136px } #t-stock th:nth-child(8) { width: 36px }
+#t-stock th:nth-child(4) { width: 60px } #t-stock th:nth-child(2), #t-stock th:nth-child(3) { width: 80px } #t-stock th:nth-child(5) { width: 54px } #t-stock th:nth-child(6) { width: 120px } #t-stock th:nth-child(7) { width: 136px } #t-stock th:nth-child(8) { width: 124px }
 .px { position: relative; } .px input { text-align: center; padding-left: 38px !important; padding-right: 38px !important; min-width: 0; width: 100%; } .px i { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 11px; color: var(--muted); pointer-events: none; }
 #t-pieces { min-width: 1140px; }
 /* tableaux allégés : texte simple sur des lignes fines, sans pastilles */
@@ -646,6 +658,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome h2 { font-size: 16px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.78); margin: 34px 0 0; font-weight: 400; }
 .welcome .sub { margin-top: 6px; opacity: .85; }
 .welcome .centre { display: flex; flex-direction: column; align-items: center; }
+.welcome .conseil { margin: 0 auto 10px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.88); max-width: 560px; padding: 9px 14px; border-radius: 12px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); text-align: left; } .welcome .conseil b { color: #fff; }
 .welcome .beta { margin: 0 auto; font-size: 12.5px; color: rgba(255,255,255,.72); max-width: 520px; }
 .welcome .beta button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; color: inherit; }
 .welcome .beta button:hover, .welcome .beta button:focus-visible { color: #fff; }
@@ -782,6 +795,8 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #t-stock tr:not(.stock-massif):not(:has(th)) > td:nth-child(8), #t-stock tr.stock-massif > td:nth-child(6) { right: 2px; top: 9px; }
   #t-pieces tr[data-pi] > td:nth-child(17) button, #t-pieces tr[data-pi] > td:nth-child(18) button.ghost, #t-pieces tr[data-mk] > td:nth-child(16) button, #t-pieces tr[data-mk] > td:nth-child(17) button.ghost,
   #t-stock td:nth-child(8) button.ghost, #t-stock tr.stock-massif td:nth-child(6) button.ghost { min-width: 32px; min-height: 32px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; box-shadow: none; background: transparent; display: grid; place-items: center; font-size: 16px; }
+  #t-stock td.fin { display: flex !important; flex-direction: row !important; align-items: center; justify-content: flex-end; gap: 2px; width: auto !important; } #t-stock td.fin .addlib { margin: 0; }
+  #t-stock tr.stock-nv td:nth-child(5), #t-stock tr.stock-nv td:nth-child(6), #t-stock tr.stock-nv.mas td:nth-child(2), #t-stock tr.stock-nv.mas td:nth-child(3) { display: none !important; }
   #t-pieces tr[data-pi] > td:nth-child(17) svg, #t-pieces tr[data-mk] > td:nth-child(16) svg { width: 18px; height: 18px; }
   #t-pieces tr[data-pi].ouvert:not(.se):not(:has(th)), #t-pieces tr[data-mk].ouvert:not(.se):not(:has(th)), #t-stock tr.ouvert:not(:has(th)) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; padding-bottom: 10px; align-items: end; }
   :is(#t-stock, #t-pieces) td.resume { grid-column: 1 / -1; grid-row: 1; }
@@ -861,7 +876,10 @@ body:has(#layout.vide) .pied-app { display: none; }
 #t-pieces.verrou input.rep.grab { pointer-events: auto; cursor: grab; opacity: .9; touch-action: none; user-select: none; -webkit-user-select: none; } #t-pieces input.rep.grab:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
 #t-pieces.fbx tr.se button.ghost.sup { visibility: visible; } #t-pieces.fbx tr.se[data-sehead="X"] button.ghost.sup { visibility: hidden; }
 #t-pieces.fbx tr.sous td.s-rep { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } #t-pieces.fbx tr.sous td.s-rep:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
-#t-pieces input.se-nom-in { width: 100%; min-width: 120px; background: transparent !important; border: 0; border-bottom: 1px dashed transparent; color: #fff; font: inherit; font-weight: 700; padding: 2px 0; box-shadow: none !important; border-radius: 0; opacity: 1 !important; pointer-events: auto; } #t-pieces input.se-nom-in:hover, #t-pieces input.se-nom-in:focus { border-bottom-color: rgba(255,255,255,.75); outline: 0; } #t-pieces input.se-nom-in::placeholder { color: rgba(255,255,255,.6); }
+#t-pieces tr.neuf input[data-k="nom"]:placeholder-shown, #t-pieces tr.neuf input[data-k="qty"]:placeholder-shown, #t-pieces tr.neuf input[data-k="fL"]:placeholder-shown, #t-pieces tr.neuf input[data-k="fW"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="nom"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="qt"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="mat"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="L"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="W"]:placeholder-shown, #t-pieces tr.neuf input[data-mf="E"]:placeholder-shown { box-shadow: inset 0 0 0 1px var(--bad); } #t-pieces tr.neuf input:placeholder-shown::placeholder { color: var(--bad); opacity: 1; }
+#t-pieces input.se-nom-in:placeholder-shown { box-shadow: inset 0 0 0 1px var(--bad) !important; padding: 2px 6px; border-radius: 6px; } #t-pieces input.se-nom-in:placeholder-shown::placeholder { color: #ffc2c2; opacity: 1; font-weight: 400; }
+#t-pieces input.hors { box-shadow: inset 0 0 0 1px #e8a33d !important; }
+#t-pieces input.se-nom-in { width: 100%; min-width: 190px; background: transparent !important; border: 0; border-bottom: 1px dashed transparent; color: #fff; font: inherit; font-weight: 700; padding: 2px 0; box-shadow: none !important; border-radius: 0; opacity: 1 !important; pointer-events: auto; } #t-pieces input.se-nom-in:hover, #t-pieces input.se-nom-in:focus { border-bottom-color: rgba(255,255,255,.75); outline: 0; } #t-pieces input.se-nom-in::placeholder { color: rgba(255,255,255,.6); }
 #t-pieces tr.se.depose td { outline: 2px dashed #fff; outline-offset: -3px; filter: brightness(1.15); }
 body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
 .glisse-fant { position: fixed; z-index: 9999; pointer-events: none; background: var(--ink, #12213a); color: #fff; font: 700 13px var(--mono, monospace); padding: 4px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
@@ -936,7 +954,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <button type="button" class="act icone" id="btn-refresh" disabled title="Recharger le projet depuis le fichier d'origine" aria-label="Recharger le projet depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Recharger le projet</span></button>
     <button type="button" class="act primary" id="btn-fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
     <button type="button" class="act save" id="btn-export" disabled aria-haspopup="dialog"><svg><use href="#i-save"/></svg><span class="lbl">Exporter</span></button>
-    <button type="button" class="act jaune" data-act="materiaux"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
+    <button type="button" class="act jaune" data-act="materiaux" hidden style="display:none"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
     <button type="button" class="act github" data-act="retours" aria-label="Retours et bugs sur GitHub"><svg><use href="#i-github"/></svg><span class="lbl">Retours &amp; bugs</span></button>
     <button type="button" class="act danger" id="btn-effacer" disabled><svg><use href="#i-trash"/></svg><span class="lbl">Effacer</span></button>
   </nav>
@@ -988,7 +1006,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <section class="card" id="card-stock">
       <h2>Matières en stock</h2><button type="button" class="plier" data-plier="stock" aria-expanded="true" title="Replier" aria-label="Replier"><svg><use href="#i-chev"/></svg></button>
       <div class="scroll"><table id="t-stock"></table></div>
-      <div style="margin-top:8px"><button type="button" id="add-stock" class="nouv-chant"><span class="chpast plus">+</span><span>Ajouter un panneau</span></button></div>
+      <div style="margin-top:6px"><button type="button" id="add-mat" class="plus-mat" aria-haspopup="menu"><span class="pl" aria-hidden="true">+</span><span>Ajouter une matière</span></button></div>
       <div id="chants-bloc" hidden><h3 class="stock-sous">Chants</h3><div class="scroll"><table id="t-chants"></table></div><div style="margin-top:8px"><button type="button" id="add-chant" class="nouv-chant"><span class="chpast plus">+</span><span>Nouveau chant</span></button></div><datalist id="dl-chants"><option value="ABS"><option value="PVC"><option value="Bois"><option value="Stratifié"><option value="Mélaminé"></datalist></div>
     </section>
 
@@ -996,21 +1014,13 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
       <h2>Fiche de débit</h2><button type="button" class="plier" data-plier="pieces" aria-expanded="true" title="Replier" aria-label="Replier"><svg><use href="#i-chev"/></svg></button>
       <div id="se-barre" class="se-barre" hidden><button type="button" id="add-se" class="nouv-chant"><span class="chpast plus">+</span><span>Nouveau sous-ensemble</span></button><span class="se-aide">Glisse le numéro d'une pièce (ex. 101) dans un sous-ensemble pour l'y déplacer.</span></div>
       <div class="scroll"><table id="t-pieces"></table></div>
-      <div style="margin-top:8px"><button type="button" id="add-piece" class="nouv-chant"><span class="chpast plus">+</span><span>Ajouter une pièce</span></button> <button type="button" id="add-massif" class="nouv-chant"><span class="chpast plus">+</span><span>Ajouter du massif</span></button></div>
+      <div style="margin-top:8px"><button type="button" id="add-piece" class="nouv-chant"><span class="chpast plus">+</span><span>Ajouter une pièce</span></button></div>
     </section>
     <div class="col" id="resultats"></div>
   </div>
 </main>
 <footer class="site-footer pied-app"><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></footer>
 </div>
-<dialog id="dlg-fbx">
-  <header class="mat-tete"><h2>Matériaux absents du fichier</h2><button type="button" id="fbx-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="mat-corps">
-    <p class="coord-aide">Aucune pièce de ce fichier n'a de matériau. Pour gagner du temps, attribue un matériau à chaque pièce directement dans ton logiciel de modélisation avant l'export : Noko le reprendra tel quel et regroupera automatiquement les pièces identiques.</p>
-    <p class="coord-aide">Sinon, tu peux les renseigner ligne par ligne dans la fiche de débit : les pièces identiques se regrouperont au fur et à mesure.</p>
-    <div class="mat-pied"><button type="button" class="act primary" id="fbx-ok">Compris</button></div>
-  </div>
-</dialog>
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
@@ -1060,7 +1070,7 @@ const AVEC_FIL = /contreplaqu|\bcp\b|trois.?plis|3.?plis|replaqu|placage/i;
 const modeDefaut = mat => AVEC_FIL.test(mat) ? 'longueur' : 'libre';
 const filDefaut = mat => AVEC_FIL.test(mat) ? 'long' : 'aucun';
 const FILS = [['aucun', 'Pas de sens de fil'], ['long', 'Fil long : traits dans le sens de la longueur du panneau'], ['court', 'Fil court : traits dans le sens de la largeur du panneau']];
-const norm = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/-/g, ' ').replace(/\bcp\b/g, 'contreplaque').trim()
+const norm = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[-_]/g, ' ').replace(/\bcp\b/g, 'contreplaque').trim()
 const abrCP = t => typeof t === 'string' ? t.replace(/contreplaqu[ée]s?/gi, 'CP') : t;   // « Contreplaqué plaqué chêne » → « CP plaqué chêne »
 function formatDefaut(mat) {
   const m = ' ' + norm(mat);   // début de mot : « replaqué » ne doit pas se reconnaître dans « contreplaqué »
@@ -1069,7 +1079,7 @@ function formatDefaut(mat) {
 }
 const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
-const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [] };
+const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
 
 /* ------------------------------------------------------------ stockage local */
@@ -1146,12 +1156,22 @@ function reporterReglages(ancien) {
   if (ancien.stock && ancien.stock.length) S.stock = ancien.stock;
   majRecap(); tout();
 }
+/** Matériau étranger au bois (verre, couleur, inconnu…) : la ligne n'est pas prise en compte (masquée), sans pouvoir être réactivée tant que le matériau reste inconnu. */
+function marquerExclus(fiche) {
+  for (const l of (fiche ? fiche.lignes : [])) { l.exclu = (l.kind === 'massif' || l.kind === 'panneau') && !!(l.mat || '').trim() && norm(l.mat) !== 'non defini' && !matReconnue(l.mat); if (l.exclu) l.off = true; }
+}
 function importer(r) {
   if (!r.pieces.length && !(r.fiche && r.fiche.lignes.length)) { alerte('Aucune pièce trouvée dans ce fichier.'); return; }
-  S.projet = r.projet; S.pieces = r.pieces; S.fiche = r.fiche; S.stock = []; S.chants = []; S.chantDernier = 0; S.fbx = !!r.fbx; S.ses = []; S.vue = r.vue || null; initVue();
+  const sans = (r.fiche ? r.fiche.lignes : []).filter(l => l.kind !== 'chant' && (!(l.mat || '').trim() || norm(l.mat) === 'non defini'));
+  if (sans.length) {   // des pièces sans matériau : Noko ne fonctionne pas, on le dit clairement et on n'importe pas
+    const noms = [...new Set(sans.map(l => [l.rep, l.nom].filter(Boolean).join(' ') || 'pièce sans nom'))];
+    alerte(`Import impossible : ${noms.length} pièce${noms.length > 1 ? 's' : ''} sans matériau (${noms.slice(0, 6).join(', ')}${noms.length > 6 ? '…' : ''}). Noko ne fonctionne pas sans matériaux : ajoute-en un à chaque pièce dans ton projet 3D, même provisoire (chaque pièce doit correspondre à un type de matière), puis réimporte le fichier. Noko est en version bêta : la saisie libre pourra arriver plus tard, selon les contributions et les retours.${S.fiche ? ' Le projet actuellement ouvert est conservé.' : ''}`);
+    return;
+  }
+  marquerExclus(r.fiche);
+  S.projet = r.projet; S.pieces = r.pieces; S.fiche = r.fiche; S.stock = []; S.nouvelles = []; S.massifs = []; S.manuel = false; S.chants = []; S.chantDernier = 0; S.fbx = !!r.fbx; S.ses = []; S.vue = r.vue || null; initVue();
   alerte('');
   tout();
-  if (r.sansMat) { const d = document.getElementById('dlg-fbx'); if (d && !d.open) d.showModal(); }   // FBX sans aucun matériau : on prévient une fois
 }
 
 /* ------------------------------------------------ sauvegarde / réouverture d'un projet (.noko ; les anciens .tori restent lisibles) */
@@ -1167,7 +1187,7 @@ function enregistrerProjet() {
   const d = {
     format: 'noko-projet', version: 1, enregistre: new Date().toISOString(),
     projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, sur: S.sur,
-    fiche: S.fiche, stock: S.stock, chants: S.chants, prix: PRIX, fbx: S.fbx === true, ses: S.ses || [],
+    fiche: S.fiche, stock: S.stock, massifs: S.massifs, manuel: S.manuel, chants: S.chants, prix: PRIX, fbx: S.fbx === true, ses: S.ses || [],
     pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 })),
     vue: (S.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: r3(b.P), idx: Array.from(b.idx) })),
     camera: { yaw: VUE.yaw, pitch: VUE.pitch, zoom: VUE.zoom, pan: VUE.pan }
@@ -1181,7 +1201,8 @@ function enregistrerProjet() {
 function restaurerProjet(d) {
   if (!d || d.format !== 'noko-projet' && d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
   S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.chants = []; S.chantDernier = d.chantDernier || 0; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur) Object.assign(S.sur, d.sur);
-  S.fiche = d.fiche || null; S.stock = d.stock || []; S.fbx = d.fbx === true; S.ses = Array.isArray(d.ses) ? d.ses : [];
+  S.fiche = d.fiche || null; marquerExclus(S.fiche); for (const l of S.fiche ? S.fiche.lignes : []) if (l.matLibre && l.mat && !matReconnue(l.mat) && (l.kind === 'panneau' || l.kind === 'massif')) TYPE_LIBRE[norm(l.mat)] = l.kind === 'massif' ? 'e' : 'p';   // matières créées à la main : leur genre est conservé
+  S.stock = d.stock || []; S.massifs = Array.isArray(d.massifs) ? d.massifs : []; S.manuel = d.manuel === true; S.nouvelles = []; S.fbx = d.fbx === true; S.ses = Array.isArray(d.ses) ? d.ses : [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
   S.pieces = (d.pieces || []).map(({ ligIdx, ...p }) => ({ ...p, lig: S.fiche && ligIdx >= 0 ? S.fiche.lignes[ligIdx] : undefined }));
   if (S.fiche) for (const l of S.fiche.lignes) if (l.noms && l.noms.length > 1 && !l.autres) { l.nom = l.noms[0]; l.autres = l.noms.slice(1); }   // anciens projets : « Joue gauche / droite » devient « Joue gauche » + autres
@@ -1300,7 +1321,7 @@ function deplacerLig(l, se, sansMaj) {   // une ligne de la fiche (panneau ou ma
 })();
 let msgAlerte = '';
 let DERNIER = null;
-function alerte(m) { msgAlerte = m; calculer(); }
+function alerte(m) { msgAlerte = m; calculer(); if (m) setTimeout(() => { const w = document.querySelector('.warn'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
 
 
 /* ------------------------------------------- lecture directe d'un fichier SolidCraft (.sc) */
@@ -1394,13 +1415,31 @@ function dimsOBB(P, N) {
 const CHANTS = ['chants', 'chant'], PLACAGES = ['placage'];
 const PANNEAUX = ['MDF', 'MDF Hydrofuge', 'Aggloméré', 'Aggloméré replaqué', 'Mélaminé', 'CP peuplier', 'CP bouleau', 'CP okoumé', 'CP replaqué', 'OSB', 'Trois-plis chêne', '3 plis', 'CP', 'Panneau', 'Stratifié', 'Multiplis', 'HDF', 'Médium'];
 const MASSIFS = ['Chêne', 'Chêne blanc', 'Chêne bleu', 'Chêne rouge', 'Hêtre', 'Frêne', 'Châtaignier', 'Noyer', 'Merisier', 'Érable', 'Peuplier', 'Tilleul', 'Bouleau', 'Sapin', 'Épicéa', 'Pin sylvestre', 'Pin maritime', 'Douglas', 'Mélèze', 'Sipo', 'Sapelli', 'Moabi', 'Movingui', 'Ipé', 'Cumaru', 'Teck'];
+/** Interprétation des matériaux (mots français, anglais, abréviations) : base d'avance pour reconnaître le genre d'un matériau, quelle que soit la façon dont il est écrit dans le modèle 3D (« CP_Peuplier », « Birch plywood », « Glass_Basic_01 »…). Les mots sont comparés sans accents ni majuscules ; « cp » est déjà lu « contreplaque ». */
+const INTERP = {
+  chant: ['chant', 'chants', 'edge', 'edgeband', 'edgebanding', 'banding'],
+  placage: ['placage', 'placages', 'veneer', 'veneers'],
+  panneau: ['contreplaque', 'contreplaques', 'multiplis', 'multipli', 'plywood', 'ply', 'plis', 'mdf', 'medium', 'hdf', 'osb', 'agglo', 'agglomere', 'agglomeres', 'particle', 'particleboard', 'chipboard', 'melamine', 'melamines', 'melamina', 'stratifie', 'stratifies', 'laminate', 'laminated', 'hpl', 'compact', 'panneau', 'panneaux', 'panel', 'panels', 'board', 'contrecolle', 'replaque', 'replaques', 'lamelle', 'lamibois', 'lvl', 'isorel'],
+  autre: ['verre', 'vitre', 'vitrage', 'glace', 'glass', 'miroir', 'mirror', 'plexi', 'plexiglas', 'acrylique', 'acrylic', 'dibond', 'metal', 'acier', 'steel', 'inox', 'alu', 'aluminium', 'aluminum', 'laiton', 'brass', 'cuivre', 'copper', 'fer', 'iron', 'tissu', 'tissus', 'fabric', 'cuir', 'leather', 'mousse', 'foam', 'plastique', 'plastic', 'pvc', 'pierre', 'stone', 'marbre', 'marble', 'granit', 'beton', 'concrete', 'ceramique', 'carrelage', 'tile', 'papier', 'carton', 'peinture', 'paint', 'noir', 'blanc', 'black', 'white', 'rouge', 'red', 'bleu', 'blue', 'vert', 'green', 'jaune', 'yellow', 'gris', 'grey', 'gray'],
+  massif: ['chene', 'oak', 'hetre', 'beech', 'frene', 'ash', 'chataignier', 'chestnut', 'noyer', 'walnut', 'merisier', 'cerisier', 'cherry', 'erable', 'maple', 'peuplier', 'poplar', 'tilleul', 'linden', 'basswood', 'bouleau', 'birch', 'sapin', 'fir', 'epicea', 'spruce', 'pin', 'pine', 'douglas', 'meleze', 'larch', 'cedre', 'cedar', 'sipo', 'sapelli', 'moabi', 'movingui', 'ipe', 'cumaru', 'teck', 'teak', 'acajou', 'mahogany', 'okoume', 'poirier', 'pear', 'pommier', 'orme', 'elm', 'charme', 'hornbeam', 'aulne', 'alder', 'robinier', 'acacia', 'platane', 'olivier', 'olive', 'wenge', 'iroko', 'padouk', 'ebene', 'ebony', 'palissandre', 'rosewood', 'bambou', 'bamboo', 'massif', 'solid', 'lumber', 'timber'],
+};
+const INTERP_SETS = Object.fromEntries(Object.entries(INTERP).map(([k, v]) => [k, new Set(v)]));
+/** 'chant' | 'placage' | 'panneau' | 'massif' d'après les mots du nom (un panneau l'emporte sur l'essence : « CP chêne » est un panneau) ; null si rien ne se reconnaît. */
+function interpreter(nom) {
+  const mots = norm(String(nom || '').replace(/([a-zà-ÿ])([A-Z])/g, '$1 $2')).split(/[^a-z0-9]+/).filter(Boolean);
+  // un mot de bois ou de panneau l'emporte : « Mélaminé blanc », « Chêne teinté noir » restent du bois
+  for (const g of ['chant', 'placage', 'panneau', 'massif', 'autre']) if (mots.some(m => INTERP_SETS[g].has(m))) return g;
+  return null;
+}
 const EP_COMMERCIALES = [18, 22, 27, 34, 41, 45, 54, 65, 80, 100];
 const SE_DEFAUT = 900, TOL = 0.05;
 const SE_TEMP = '900', LIB_TEMP = 'Sans groupe';   // FBX : tout arrive en 900, pièces non regroupées (elles ne se regroupent qu'à la saisie des matières)
+const MATHEQUE_ACTIVE = false;   // matériauthèque, enregistrement et suppression de matières en stock : gelés (code en sommeil)
+const EDITION_LIBRE = false;   // saisie à la main de pièces / matières et fiche de débit éditable : mise de côté (le code reste en sommeil) ; on importe un modèle 3D et la fiche sort telle quelle
 const FBX_SE_ACTIF = false;   // sous-ensembles à la main + glisser-déposer : en sommeil pour l'instant
 const numSE = se => /^\d+$/.test(String(se)) ? +se : 1e9;
 const repSE = (se, n) => String((+se || 0) + n);
-const libDefautSE = se => String(se) === SE_TEMP || String(se) === '900' ? 'Sans groupe' : '';
+const libDefautSE = se => String(se) === SE_TEMP || String(se) === '900' ? 'Sans groupe' : (S.manuel && /^\d+$/.test(String(se)) && +se >= 100 && +se % 100 === 0 ? 'Sous-ensemble ' + String(+se / 100).padStart(2, '0') : '');   // saisie à la main : nom vide = « Sous-ensemble 01 » dans les exports
 const fmtc = (x, nd) => { if (Math.abs(x) < 0.5 * Math.pow(10, -nd)) x = 0; return x.toFixed(nd).replace('.', ','); };
 const r2 = x => Math.round(x * 100) / 100;
 const nonDefini = l => !!(l && l.matLibre && (!(l.mat || '').trim() || norm(l.mat) === 'non defini'));   // matière absente du fichier
@@ -1408,15 +1447,17 @@ const dansBiblio = mat => { const n = norm(mat || ''); return n ? MATS.find(m =>
 /** Matière connue de l'atelier : dans la matériauthèque ou dans les listes de matières. Même règle pour SolidCraft et FBX. */
 function matReconnue(mat) {
   const m = norm(mat || ''); if (!m || m === 'non defini') return false;
-  return !!dansBiblio(mat) || [CHANTS, PLACAGES, PANNEAUX, MASSIFS].some(l => l.some(k => m.includes(norm(k))));
+  if (TYPE_LIBRE[m]) return true;
+  const it0 = interpreter(mat); if (it0 === 'autre' && !dansBiblio(mat)) return false;   // verre, métal, couleur… : rien à voir avec le bois
+  return !!dansBiblio(mat) || !!it0 || [CHANTS, PLACAGES, PANNEAUX, MASSIFS].some(l => l.some(k => m.includes(norm(k))));
 }
 function classer(mat, avert) {
   const m = norm(mat), a = l => l.some(k => m.includes(norm(k)));
   if (a(CHANTS)) return 'chant'; if (a(PLACAGES)) return 'placage';
   const lib = dansBiblio(mat); if (lib) return catMat(lib) === 'p' ? 'panneau' : 'massif';
+  const it = interpreter(mat); if (it === 'panneau' || it === 'massif') return it;
   if (a(PANNEAUX)) return 'panneau'; if (a(MASSIFS)) return 'massif';
-  if (m !== 'non defini') avert.push(`Matériau « ${mat} » absent de la matériauthèque : classé « massif » en attendant.`);
-  return 'massif';
+  return 'massif';   // matériau inconnu : classé « massif » pour mémoire, mais exclu de la fiche de débit et du calepinage (voir majLigne)
 }
 function prefixe(nom) {
   const m = /^\s*(\d+)[ _\-.]+(.+)$/.exec(nom); if (!m || !m[2].trim()) return null;
@@ -1501,10 +1542,14 @@ function recapDe(lignes) {
 /** Recalcule une ligne de la fiche (dimensions de débit, quantité) depuis ses dimensions finies et les majorations en vigueur ; les valeurs de débit saisies à la main (l.ov) priment. */
 function majLigne(l) {
   if (!l.kind) return;
+  l.exclu = (l.kind === 'massif' || l.kind === 'panneau') && !!(l.mat || '').trim() && norm(l.mat) !== 'non defini' && !matReconnue(l.mat);   // matériau étranger au bois : pas pris en compte
+  if (l.exclu) l.off = true;
+  l.incomplet = !!l.neuf && !(String(l.nom || '').trim() && +l.qt > 0 && String(l.mat || '').trim() && norm(l.mat) !== 'non defini' && +l.L > 0 && +l.W > 0 && +l.E > 0);   // pièce créée à la main : tant que tout n'est pas renseigné, elle n'est comptée nulle part
   const [a, b, c] = majorer(l.nom, l.kind, [l.L, l.W, l.E], []), ov = l.ov || {};
   const mL = ov.mL ?? a, mW = b === null ? null : (ov.mW ?? b), mE = c === null ? null : (ov.mE ?? c), q = quantite(l.kind, +l.qt || 1, mL, mW, mE);
   Object.assign(l, { mL: r2(mL), mW: mW === null ? null : r2(mW), mE: mE === null ? null : r2(mE), _q: q,
     m3: l.kind === 'massif' ? fmtc(q, 5) : '', m2: l.kind === 'panneau' || l.kind === 'placage' ? fmtc(q, 4) : '', ml: l.kind === 'chant' ? fmtc(q, 2) : '' });
+  if (l.incomplet) Object.assign(l, { mL: 0, mW: l.mW === null ? null : 0, _q: 0, m3: '', m2: '', ml: '' });
 }
 const majRecap = () => { if (S.fiche && S.fiche.lignes.every(l => l.kind)) S.fiche.recap = recapDe(S.fiche.lignes); };
 const surPiece = p => /placage/i.test(p.mat) ? 10 : S.sur.pan;
@@ -1543,7 +1588,24 @@ function resynchroPieces() {
 function changerMatiere(l, nom) {
   nom = (nom || '').trim();
   if (!nom || norm(nom) === 'non defini') { l.mat = 'Non défini'; majLigne(l); resynchroPieces(); majRecap(); tout(); return; }
-  appliquerMatiere(l, nom); if (S.fbx) fusionnerSE(SE_TEMP); resynchroPieces(); majRecap(); tout();
+  appliquerMatiere(l, nom);
+  if (l.kind === 'massif') fixerPlotStock(l, true);
+  else if (!(+l.E > 0)) { const st = S.stock.find(x => norm(x.mat) === norm(nom) && +x.ep > 0); if (st) { l.E = +st.ep; majLigne(l); } }   // épaisseur vide : on reprend celle de la matière en stock
+  if (S.fbx) fusionnerSE(SE_TEMP); resynchroPieces(); majRecap(); tout();
+}
+/** Massif présent dans « Matières en stock » : son épaisseur est celle du plot (épaisseur de débit) ; seule l'épaisseur finie se règle sur la pièce, sans créer de nouvelle matière. */
+function fixerPlotStock(l, init) {
+  const k = norm(l.mat || ''), cand = [...massifsStock().values()].filter(m => norm(m.mat) === k && +m.ep > 0 && (m.stock || S.massifs.some(x => norm(x.mat) === k && r2(+x.ep) === r2(m.ep)))).map(m => +m.ep).sort((a, b) => a - b), avantHors = l.hors;
+  l.ovStock = false; l.hors = false;
+  if (l.ov) delete l.ov.mE;
+  if (!cand.length || !(+l.E > 0)) { majLigne(l); return; }
+  const ep = cand.find(x => x >= +l.E + S.sur.me - 1e-9);
+  if (ep === undefined) {   // aucun plot assez épais en stock : une nouvelle épaisseur de plot est créée, on le signale
+    l.hors = true; majLigne(l);
+    if (!avantHors || !init) toast(`Épaisseur finie ${fr(l.E, 1)} mm : plus épais que le plot « ${l.mat} » en stock (${fr(cand.at(-1), 1)} mm). Une nouvelle ligne ${fr(l.mE, 1)} mm est ajoutée à Matières en stock.`);
+    return;
+  }
+  l.ov = l.ov || {}; l.ov.mE = ep; l.ovStock = true; majLigne(l);
 }
 function appliquerMatiere(l, nom) {
   const avant = l.kind, k = classeDeMat(nom) || avant; l.mat = nom;
@@ -1571,6 +1633,190 @@ function ajouterALaMatheque(nom) {
     MATS.push({ nom, d: 0.6, cat: 'e', ep: m ? m.ep : undefined, prix: prixMassif(nom, m && m.ep) || undefined });
   }
   delete TYPE_LIBRE[k]; sauverMats(); tout(); toast('« ' + nom + ' » ajouté à la matériauthèque');
+}
+/* ------------------------------------------- « Matières en stock » : éditer une matière directement sur sa ligne
+   Une ligne de stock = un groupe de pièces (panneau : matière + épaisseur ; massif : essence + plot). Changer son nom rebascule toutes ses pièces ;
+   l'icône ouvre un petit menu pour choisir le genre (panneau / massif) ; un bouton en fin de ligne enregistre la matière dans la matériauthèque. */
+function refStock(t) {
+  if (t.dataset.mnom !== undefined) {
+    const cle = t.dataset.mnom, m = massifsStock().get(cle); if (!m) return null;
+    return { genre: 'e', cle, nom: m.mat, ep: m.ep, lignes: () => lignesMassif(true).filter(l => norm(l.mat || '') + '|' + r2(l.mE) === cle) };
+  }
+  const s = S.stock[+t.dataset.i]; if (!s) return null;
+  const k = cleGroupe(s.mat, s.ep);
+  return { genre: 'p', s, nom: s.mat, ep: s.ep, L: s.L, W: s.W, lignes: () => S.pieces.filter(p => cleGroupe(p.mat, p.ep) === k).map(ligDe) };
+}
+let stockEnCours = false;
+function appliquerStock(ref, nom, genre) {
+  stockEnCours = true; try { appliquerStock1(ref, nom, genre); } finally { stockEnCours = false; }
+}
+function appliquerStock1(ref, nom, genre) {
+  const ligs = ref.lignes(), k = norm(nom);
+  if (genre) TYPE_LIBRE[k] = genre;   // genre choisi à la main : il prime sur la matériauthèque pour ce projet
+  for (const l of ligs) { l.matLibre = true; appliquerMatiere(l, nom); }
+  if (S.fbx) fusionnerSE(SE_TEMP);
+  resynchroPieces(); majRecap();
+  const nouveauGenre = classeDeMat(nom) === 'panneau' ? 'p' : 'e';
+  const mi = ref.genre === 'e' ? S.massifs.findIndex(o => norm(o.mat || '') + '|' + r2(+o.ep || 0) === ref.cle) : -1;   // massif créé à la main (sans pièce)
+  if (ref.genre === 'e' && mi >= 0) {
+    const o = S.massifs[mi];
+    if (nouveauGenre === 'e') o.mat = nom;
+    else {   // devenu panneau : il passe dans les panneaux du stock
+      S.massifs.splice(mi, 1);
+      const lb = libPanneau(nom, o.ep), [dL, dW] = formatDefaut(nom);
+      if (!S.stock.some(x => cleGroupe(x.mat, x.ep) === cleGroupe(nom, o.ep))) S.stock.push({ mat: nom, ep: +o.ep, L: lb && +lb.L > 0 ? +lb.L : dL, W: lb && +lb.W > 0 ? +lb.W : dW, qty: null, fil: filDefaut(nom) });
+    }
+  }
+  if (ref.s) {
+    const s = ref.s, i = S.stock.indexOf(s);
+    if (nouveauGenre !== 'p') {   // devenue massif : elle n'a plus de ligne de panneau
+      S.stock.splice(i, 1);
+      if (!ligs.length && !S.massifs.some(o => norm(o.mat) === k && r2(+o.ep) === r2(+s.ep))) S.massifs.push({ mat: nom, ep: +s.ep });   // aucune pièce : on garde la ligne dans le stock
+    } else {
+      s.mat = nom;
+      const lb = libPanneau(nom, s.ep);
+      if (lb && +lb.L > 0 && +lb.W > 0) { s.L = +lb.L; s.W = +lb.W; }
+      if (S.stock.some(x => x !== s && cleGroupe(x.mat, x.ep) === cleGroupe(nom, s.ep))) S.stock.splice(S.stock.indexOf(s), 1);   // même matière que la ligne d'à côté : les deux fusionnent
+      else memoFormat(s);
+      const ep = S.pieces.filter(p => norm(p.mat) === k).map(p => +p.ep);
+      const eps = MATS.filter(m => catMat(m) === 'p' && nomM(m) === k && +m.ep > 0).map(m => +m.ep);
+      if (!genre && eps.length && ep.length && !eps.some(e => Math.abs(e - ep[0]) < 0.5)) toast(LANG === 'en' ? '“' + nom + '” exists in the library in ' + eps.map(fmtEp).join(' / ') + ' mm; the parts are ' + fmtEp(ep[0]) + ' mm.' : '« ' + nom + ' » existe en ' + eps.map(fmtEp).join(' / ') + ' mm dans la matériauthèque ; les pièces font ' + fmtEp(ep[0]) + ' mm.');
+    }
+  }
+  synchroStock(); tout(); planifier();
+}
+/** Nom de matière validé dans « Matières en stock » : connue de l'atelier = on rebascule telle quelle ; inconnue = elle reste une matière du projet, dans le genre de la ligne. */
+function changerNomStock(t) {
+  if (!t.isConnected || stockEnCours) return;   // le tableau vient d'être redessiné : le champ détaché renvoie un « change » en perdant le focus
+  const ref = refStock(t); if (!ref) return;
+  const nom = t.value.trim();
+  if (norm(nom) === norm(ref.nom)) return;
+  if (!nom || norm(nom) === 'non defini') { tableaux(); return; }
+  appliquerStock(ref, nom, matReconnue(nom) || TYPE_LIBRE[norm(nom)] ? null : ref.genre);
+}
+/** Menu de l'icône : genre de la matière (panneau / massif). */
+/** Menu flottant sous l'élément, ou au-dessus s'il n'y a pas la place. */
+function placerMenu(m, ancre) {
+  const r = ancre.getBoundingClientRect(), h = m.offsetHeight, w = m.offsetWidth;
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+  m.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+}
+function menuGenre(ic) {
+  const inp = ic.parentElement.querySelector('input');
+  if (inp && inp.dataset.nv !== undefined) {   // ligne vierge : on change simplement le genre
+    const o = S.nouvelles[+inp.dataset.nv]; if (!o) return;
+    let m0 = document.getElementById('menu-genre'); if (m0) { const meme = m0._ic === ic; m0.remove(); if (meme) return; }
+    const m = document.createElement('div'); m.id = 'menu-genre'; m._ic = ic; m.setAttribute('role', 'menu');
+    m.innerHTML = [['p', 'Panneau', 'i-panneau'], ['e', 'Massif', 'i-massif']].map(([g, t, i]) => `<button type="button" role="menuitemradio" aria-checked="${g === o.genre}" data-genre="${g}" class="${g === o.genre ? 'on' : ''}"><svg aria-hidden="true"><use href="#${i}"/></svg><span>${tr(t)}</span></button>`).join('');
+    document.body.appendChild(m); placerMenu(m, ic);
+    m.addEventListener('click', e => { const b = e.target.closest('button[data-genre]'); if (!b) return; m.remove(); o.genre = b.dataset.genre; tableaux(); });
+    return;
+  }
+  const ref = inp && refStock(inp); if (!ref || !ref.nom) return;
+  let m = document.getElementById('menu-genre'); if (m) { const meme = m._ic === ic; m.remove(); if (meme) return; }
+  m = document.createElement('div'); m.id = 'menu-genre'; m._ic = ic; m.setAttribute('role', 'menu');
+  m.innerHTML = [['p', 'Panneau', 'i-panneau'], ['e', 'Massif', 'i-massif']].map(([g, t, i]) => `<button type="button" role="menuitemradio" aria-checked="${g === ref.genre}" data-genre="${g}" class="${g === ref.genre ? 'on' : ''}"><svg aria-hidden="true"><use href="#${i}"/></svg><span>${tr(t)}</span></button>`).join('');
+  document.body.appendChild(m);
+  placerMenu(m, ic);
+  m.addEventListener('click', e => { const b = e.target.closest('button[data-genre]'); if (!b) return; m.remove(); if (b.dataset.genre !== ref.genre) appliquerStock(ref, ref.nom, b.dataset.genre); });
+}
+document.addEventListener('click', e => {
+  const ic = e.target.closest('#t-stock td.matc > svg'); if (ic) { menuGenre(ic); return; }
+  if (!e.target.closest('#menu-genre, #add-mat')) { const m = document.getElementById('menu-genre'); if (m) m.remove(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('menu-genre'); if (m) m.remove(); } });
+/** Bouton de fin de ligne : « Enregistrer » (matière absente de la matériauthèque) ou « Mettre à jour » (valeurs de la ligne différentes de l'entrée) ; rien si la ligne est identique. */
+function boutonLib(genre, cle) {
+  let etat = '', nom = '';
+  if (genre === 'p') {
+    const s = S.stock[cle]; if (!s || !(s.mat || '').trim() || norm(s.mat) === 'non defini') return '';
+    nom = s.mat; const lb = libPanneau(s.mat, s.ep), px = posPrix(PRIX[norm(s.mat) + '|' + (+s.ep || REF_EP)]);
+    etat = !lb ? 'nouveau' : (Math.abs(+lb.L - s.L) > 0.5 || Math.abs(+lb.W - s.W) > 0.5 || (px && px !== posPrix(lb.prix))) ? 'maj' : '';
+  } else {
+    const m = massifsStock().get(cle); if (!m || !(m.mat || '').trim() || norm(m.mat) === 'non defini') return '';
+    nom = m.mat; const e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat)), px = posPrix(PRIX[norm(m.mat)]);
+    etat = !e ? 'nouveau' : (px && px !== posPrix(e.prix)) ? 'maj' : '';
+  }
+  if (!etat) return '';
+  const ti = etat === 'maj' ? 'Mettre à jour la matériauthèque avec les valeurs de cette ligne' : 'Enregistrer « ' + nom + ' » dans la matériauthèque avec les valeurs de cette ligne';
+  return `<button type="button" class="addlib" data-savelib="${genre}" data-sl="${esc(String(cle))}" title="${esc(ti)}" aria-label="${esc(ti)}"><svg aria-hidden="true"><use href="#${etat === 'maj' ? 'i-refresh' : 'i-save'}"/></svg></button>`;
+}
+/* ------------------------------------------- « Ajouter une matière » : ligne vide à remplir, puis enregistrement dans la matériauthèque */
+const nvManque = o => ({ mat: !(o.mat || '').trim(), ep: !(+o.ep > 0), L: o.genre === 'p' && !(+o.L > 0), W: o.genre === 'p' && !(+o.W > 0) });
+const nvComplet = o => !Object.values(nvManque(o)).some(Boolean);
+function htmlNouvelles() {
+  return S.nouvelles.map((o, i) => {
+    const m = nvManque(o), p = o.genre === 'p', c = k => m[k] ? ' manque' : '';
+    const ico = p ? 'i-panneau' : 'i-massif';
+    return `<tr class="stock-nv ouvert${p ? '' : ' mas'}" data-nv="${i}"><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#${ico}"/></svg><input type="text" class="${c('mat').trim()}" data-nv="${i}" data-nk="mat" value="${esc(o.mat)}" placeholder="Nom de la matière" aria-label="Nom de la matière" autocomplete="off"></td>`
+      + (p ? `<td><input type="number" class="n${c('L')}" step="any" min="0" data-nv="${i}" data-nk="L" value="${o.L || ''}" placeholder="Long" aria-label="Longueur"></td><td><input type="number" class="n${c('W')}" step="any" min="0" data-nv="${i}" data-nk="W" value="${o.W || ''}" placeholder="Larg" aria-label="Largeur"></td>` : '<td></td><td></td>')
+      + `<td><input type="number" class="s${c('ep')}" step="any" min="0" data-nv="${i}" data-nk="ep" value="${o.ep || ''}" placeholder="Ep" aria-label="${p ? 'Épaisseur' : 'Épaisseur du plot'}"></td><td></td><td></td>`
+      + `<td class="px"><input type="number" min="0" step="0.01" data-nv="${i}" data-nk="prix" value="${o.prix || ''}" placeholder="—" aria-label="Prix HT (facultatif)" title="Prix HT, facultatif"><i>${p ? '€/m²' : '€/m³'}</i></td>`
+      + `<td class="fin"><button type="button" class="addlib" data-nvsave="${i}" ${nvComplet(o) ? '' : 'disabled'} title="Enregistrer dans la matériauthèque" aria-label="Enregistrer dans la matériauthèque"><svg aria-hidden="true"><use href="#i-save"/></svg></button><button type="button" class="ghost" data-nvdel="${i}" aria-label="Annuler cette matière" title="Annuler">✕</button></td></tr>`;
+  }).join('');
+}
+function menuAjout(btn) {
+  let m = document.getElementById('menu-genre'); if (m) { const meme = m._ic === btn; m.remove(); if (meme) return; }
+  m = document.createElement('div'); m.id = 'menu-genre'; m._ic = btn; m.setAttribute('role', 'menu');
+  m.innerHTML = [['p', 'Panneau', 'i-panneau'], ['e', 'Massif', 'i-massif']].map(([g, t, i]) => `<button type="button" role="menuitem" data-genre="${g}"><svg aria-hidden="true"><use href="#${i}"/></svg><span>${tr(t)}</span></button>`).join('');
+  document.body.appendChild(m);
+  placerMenu(m, btn);
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button[data-genre]'); if (!b) return; m.remove();
+    S.nouvelles.push({ genre: b.dataset.genre, mat: '', ep: 0, L: 0, W: 0, prix: 0 }); tableaux();
+    const i = document.querySelector(`#t-stock input[data-nv="${S.nouvelles.length - 1}"][data-nk="mat"]`); if (i) i.focus();
+  });
+}
+function enregistrerNouvelle(i) {
+  const o = S.nouvelles[i]; if (!o || !nvComplet(o)) return;
+  const nom = o.mat.trim(), prix = posPrix(o.prix) || undefined;
+  if (o.genre === 'p') {
+    const lb = libPanneau(nom, o.ep);
+    if (lb) Object.assign(lb, { L: +o.L, W: +o.W, prix }); else MATS.push({ nom, d: 0.7, cat: 'p', L: +o.L, W: +o.W, ep: +o.ep, prix });
+  } else {
+    const e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(nom));
+    if (e) Object.assign(e, { ep: +o.ep, prix }); else MATS.push({ nom, d: 0.6, cat: 'e', ep: +o.ep, prix });
+  }
+  delete TYPE_LIBRE[norm(nom)]; sauverMats(); S.nouvelles.splice(i, 1);
+  if (o.genre === 'p') { if (!S.stock.some(x => cleGroupe(x.mat, x.ep) === cleGroupe(nom, o.ep))) S.stock.push({ mat: nom, ep: +o.ep, L: +o.L, W: +o.W, qty: null, fil: filDefaut(nom) }); }   // la matière reste visible dans le stock
+  else if (!massifsStock().has(norm(nom) + '|' + r2(+o.ep))) S.massifs.push({ mat: nom, ep: +o.ep });
+  S.manuel = true; tableaux(); calculer(); sauver();
+  toast(LANG === 'en' ? '“' + nom + '” saved in your library' : '« ' + nom + ' » enregistré dans la matériauthèque');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('#add-mat'); if (a) { menuAjout(a); return; }
+  const sv = e.target.closest('[data-nvsave]'); if (sv) { enregistrerNouvelle(+sv.dataset.nvsave); return; }
+  const dl = e.target.closest('[data-nvdel]'); if (dl) { S.nouvelles.splice(+dl.dataset.nvdel, 1); tableaux(); return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (t.dataset.nv === undefined || !t.dataset.nk) return;
+  const o = S.nouvelles[+t.dataset.nv]; if (!o) return;
+  o[t.dataset.nk] = t.dataset.nk === 'mat' ? t.value : (t.value === '' ? 0 : +t.value);
+  const m = nvManque(o), tr_ = t.closest('tr');
+  tr_.querySelectorAll('input[data-nk]').forEach(i => { const k = i.dataset.nk; if (k !== 'prix') i.classList.toggle('manque', !!m[k]); });
+  const b = tr_.querySelector('[data-nvsave]'); if (b) b.disabled = !nvComplet(o);
+});
+function majBoutonsLib() {   // met à jour « Enregistrer / Mettre à jour » sans redessiner le tableau (le champ en cours de saisie garde le focus)
+  document.querySelectorAll('#t-stock td.fin').forEach(td => {
+    const d = td.querySelector('[data-del="stock"]'), m = td.querySelector('[data-delmg]');
+    const h = d ? boutonLib('p', +d.dataset.i) : m ? boutonLib('e', m.dataset.delmg) : null; if (h === null) return;
+    const old = td.querySelector('.addlib'); if (old) old.remove();
+    if (h) td.insertAdjacentHTML('afterbegin', h);
+  });
+}
+function enregistrerLigne(genre, cle) {
+  if (genre === 'p') {
+    const s = S.stock[+cle]; if (!s) return;
+    const prix = prixPanneau(s.mat, s.ep) || undefined, lb = libPanneau(s.mat, s.ep);
+    if (lb) Object.assign(lb, { L: +s.L, W: +s.W, prix }); else MATS.push({ nom: s.mat, d: 0.7, cat: 'p', L: +s.L, W: +s.W, ep: +s.ep, prix });
+    delete TYPE_LIBRE[norm(s.mat)]; toast(LANG === 'en' ? '“' + s.mat + '” saved in your library' : '« ' + s.mat + ' » enregistré dans la matériauthèque');
+  } else {
+    const m = massifsStock().get(cle); if (!m) return;
+    const prix = prixMassif(m.mat, m.ep) || undefined, e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat));
+    if (e) Object.assign(e, { ep: m.ep, prix }); else MATS.push({ nom: m.mat, d: 0.6, cat: 'e', ep: m.ep, prix });
+    delete TYPE_LIBRE[norm(m.mat)]; toast(LANG === 'en' ? '“' + m.mat + '” saved in your library' : '« ' + m.mat + ' » enregistré dans la matériauthèque');
+  }
+  sauverMats(); tout();
 }
 function recalculerFiche() {
   if (S.fiche) { S.fiche.lignes.forEach(majLigne); majRecap(); }
@@ -1609,11 +1855,12 @@ const REPARATIONS = [[/Etag_re/gi, 'Étagère'], [/Biblioth_que/gi, 'Bibliothèq
 const reparerNom = n => REPARATIONS.reduce((a, [re, r]) => a.replace(re, r), n || '');
 function reparerMat(nom) {
   let r = reparerNom(nom); if (!r.includes('_')) return r;
-  const q = norm(r).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, '.');
+  const nU = x => norm(String(x).replace(/_/g, '§')).replace(/§/g, '_');   // le souligné marque ici une lettre accentuée perdue : on le garde
+  const q = nU(r).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, '.');
   const noms = [...CHANTS, ...PLACAGES, ...PANNEAUX, ...MASSIFS, ...MATS.map(m => m.nom || '')].filter(Boolean);
   const exact = noms.find(c => new RegExp('^' + q + '$').test(norm(c)));
   if (exact) return exact;
-  if (norm(r).replace(/_/g, '').length >= 3) { const pref = noms.filter(c => new RegExp('^' + q).test(norm(c))).sort((a, b) => a.length - b.length)[0]; if (pref) return pref; }
+  if (nU(r).replace(/_/g, '').length >= 3) { const pref = noms.filter(c => new RegExp('^' + q).test(norm(c))).sort((a, b) => a.length - b.length)[0]; if (pref) return pref; }
   return r;
 }
 async function lireFBX(buf, nomFichier) {
@@ -1751,7 +1998,7 @@ async function lireFBX(buf, nomFichier) {
   for (const [a, b] of reparesMat) avert.push(`Matériau « ${a} » lu comme « ${b} » (accents perdus à l'export).`);
   const fiche = construireFiche(brutes, avert);   // mêmes règles de matière que SolidCraft
   for (let i = avert.length - 1; i >= 0; i--) if (/n'a pas de matériau\.$/.test(avert[i])) avert.splice(i, 1);
-  if (brutes.some(b => !b.mat)) avert.push('Matériaux non définis dans le FBX : à renseigner ligne par ligne dans la fiche de débit.');
+  if (brutes.some(b => !b.mat)) avert.push('Matériaux non définis : ajoute un matériau à chaque pièce dans ton projet 3D (même provisoire, un type de matière par pièce), puis réimporte-le. En attendant, tu peux les renseigner dans la fiche de débit.');
   vue.forEach((v, i) => { v.vid = brutes[i].vid; });
   return { projet, fiche, vue, pieces: piecesDepuisFiche(fiche), fbx: true, sansMat: brutes.every(b => !b.mat) };
 }
@@ -1817,7 +2064,7 @@ async function lireSKP(buf, nomFichier) {
   if (sansNum.length) avert.push(`${sansNum.length} pièce${sansNum.length > 1 ? 's' : ''} hors groupe (ex. « ${sansNum[0]} ») : classée${sansNum.length > 1 ? 's' : ''} en 900 - Sans groupe.`);
   const fiche = construireFiche(brutes, avert);
   for (let i = avert.length - 1; i >= 0; i--) if (/n'a pas de matériau\.$/.test(avert[i])) avert.splice(i, 1);
-  if (brutes.some(b => !b.mat)) avert.push('Matériaux non définis dans le fichier SketchUp : à renseigner ligne par ligne dans la fiche de débit.');
+  if (brutes.some(b => !b.mat)) avert.push('Matériaux non définis : ajoute un matériau à chaque pièce dans ton projet 3D (même provisoire, un type de matière par pièce), puis réimporte-le. En attendant, tu peux les renseigner dans la fiche de débit.');
   vue.forEach((v, i) => { v.vid = brutes[i].vid; });
   const projet = reparerNom((nomFichier || '').replace(/\.skp$/i, '')).replace(/_/g, ' ').trim() || 'Projet SketchUp';
   return { projet, fiche, vue, pieces: piecesDepuisFiche(fiche), fbx: true, sansMat: brutes.every(b => !b.mat) };
@@ -1875,7 +2122,7 @@ const cleGroupe = (m, e) => norm(m) + '|' + (+e).toFixed(2);
 function groupes() {
   const g = new Map();
   for (const p of S.pieces) {
-    if (!actif(p) || !(p.L > 0) || !(p.W > 0) || !(p.qty > 0)) continue;
+    if (!actif(p) || !(p.L > 0) || !(p.W > 0) || !(p.qty > 0) || !String(p.mat ?? '').trim() || !(+p.ep > 0)) continue;   // pièce sans matière ni épaisseur : pas encore comptée
     const k = cleGroupe(p.mat, p.ep);
     if (!g.has(k)) g.set(k, { k, mat: p.mat, ep: p.ep, pieces: [] });
     g.get(k).pieces.push(p);
@@ -2088,7 +2335,7 @@ const fleche = (attr, v, l) => depliable(l) ? `<button type="button" class="plus
 const oeil = (attr, v, masque, titre) => `<button type="button" class="eye${masque ? ' ferme' : ''}" ${attr}="${esc(String(v))}" title="${titre}" aria-label="${titre}" aria-pressed="${!masque}">${ico(masque ? 'eye-off' : 'eye')}</button>`;
 const teteSE = (se, label, n, tousMasques) => {
   const bg = `style="background:${se ? couleurSE(se) : 'var(--muted)'}"`, m = String(label).match(/^(\S+?)\s+-\s+(.*)$/), num = m ? m[1] : label, nom = m ? m[2] : '';
-  return `<tr class="se" data-sehead="${esc(String(se || ''))}"><td ${bg} class="se-num"><label>${esc(num)}</label><span class="tiret">–</span></td><td ${bg} class="se-nom">${S.fbx && FBX_SE_ACTIF ? `<input type="text" class="se-nom-in" data-senom="${esc(String(se || ''))}" value="${esc(nom)}" placeholder="Nom du sous-ensemble" aria-label="Nom du sous-ensemble">` : `<label>${esc(nom)}</label>`}</td><td colspan="11" ${bg}></td><td colspan="3" class="se-n" ${bg}>${n} pièce${n > 1 ? 's' : ''}</td><td ${bg}>${oeil('data-eyese', se || '', tousMasques, tousMasques ? 'Afficher ce sous-ensemble' : 'Masquer ce sous-ensemble')}</td><td ${bg}><button type="button" class="ghost sup" data-delse="${esc(String(se || ''))}" aria-label="Supprimer ce sous-ensemble" title="Supprimer ce sous-ensemble">✕</button></td><td ${bg}><button type="button" class="eye plie${PLIES.has(String(se || '')) ? ' ferme' : ''}" data-pliese="${esc(String(se || ''))}" aria-label="Plier / déplier ce sous-ensemble" title="Plier / déplier ce sous-ensemble" aria-expanded="${!PLIES.has(String(se || ''))}">${ico('chev')}</button></td></tr>`;
+  return `<tr class="se" data-sehead="${esc(String(se || ''))}"><td ${bg} class="se-num"><label>${esc(num)}</label><span class="tiret">–</span></td><td ${bg} class="se-nom">${(S.fbx && FBX_SE_ACTIF) || (S.manuel && !S.fbx && !(S.vue && S.vue.length)) ? `<input type="text" class="se-nom-in" data-senom="${esc(String(se || ''))}" value="${esc(((S.fiche ? S.fiche.lignes : []).find(x => String(x.se) === String(se)) || {}).selabel || ((S.ses || []).find(x => String(x.se) === String(se)) || {}).label || '')}" placeholder="Nom du sous-ensemble" aria-label="Nom du sous-ensemble">` : `<label>${esc(nom)}</label>`}</td><td colspan="11" ${bg}></td><td colspan="3" class="se-n" ${bg}>${n} pièce${n > 1 ? 's' : ''}</td><td ${bg}>${oeil('data-eyese', se || '', tousMasques, tousMasques ? 'Afficher ce sous-ensemble' : 'Masquer ce sous-ensemble')}</td><td ${bg}><button type="button" class="ghost sup" data-delse="${esc(String(se || ''))}" aria-label="Supprimer ce sous-ensemble" title="Supprimer ce sous-ensemble">✕</button></td><td ${bg}><button type="button" class="eye plie${PLIES.has(String(se || '')) ? ' ferme' : ''}" data-pliese="${esc(String(se || ''))}" aria-label="Plier / déplier ce sous-ensemble" title="Plier / déplier ce sous-ensemble" aria-expanded="${!PLIES.has(String(se || ''))}">${ico('chev')}</button></td></tr>`;
 };
 const masquesSE = se => { const L = (S.fiche ? S.fiche.lignes : []).filter(l => String(l.se || '') === String(se || '')); return L.length > 0 && L.every(l => l.off); };
 function seTete(i) {
@@ -2102,22 +2349,27 @@ const lignesMassif = (tout = false) => (S.fiche ? S.fiche.lignes : []).filter(l 
 const FILS_MASSIF = [['long', 'Fil long : dans le sens de la longueur de la pièce'], ['court', 'Fil court : dans le sens de la largeur de la pièce']];
 function ligneMassif(l) {   // modifiable comme les autres pièces ; ne figure ni dans le calepinage ni dans les fiches prestataires
   const idx = S.fiche.lignes.indexOf(l);
-  const t = (k, v, cl, lab, type = 'text') => `<td><input type="${type}" ${type === 'number' ? 'step="any" ' : ''}class="${cl}" data-ml="${idx}" data-mf="${k}" value="${esc(v ?? '')}" aria-label="${lab}"></td>`;
-  const deb = (k, ok, cl, v) => `<td><input type="number" step="any" class="${cl} deb${l.ov?.[ok] != null ? ' ov' : ''}" data-ml="${idx}" data-deb="${k}" data-ovk="${ok}" value="${v ?? ''}" aria-label="${{ L: 'Longueur', W: 'Largeur', E: 'Épaisseur' }[k]} de débit"></td>`;
+  const t = (k, v, cl, lab, type = 'text') => `<td><input type="${type}" ${type === 'number' ? 'step="any" ' : ''}class="${cl}${k === 'E' && l.hors ? ' hors' : ''}" data-ml="${idx}" data-mf="${k}" value="${esc(l.neuf && (v === 0 || v === '0') ? '' : v ?? '')}"${l.neuf ? ` placeholder="${{ nom: 'Nom', qt: 'Qt', mat: 'Matière', L: 'Long', W: 'Larg', E: 'Ep' }[k] || ''}"` : ''}${k === 'E' && l.hors ? ` title="${esc('Épaisseur finie plus épaisse que le plot en stock : une nouvelle épaisseur de plot est comptée dans Matières en stock')}"` : ''} aria-label="${lab}"></td>`;
+  const deb = (k, ok, cl, v) => `<td><input type="number" step="any" ${k === 'E' && l.ovStock ? 'readonly tabindex="-1" ' : ''}class="${cl} deb${l.ov?.[ok] != null && !(k === 'E' && l.ovStock) ? ' ov' : ''}" data-ml="${idx}" data-deb="${k}" data-ovk="${ok}" value="${l.incomplet ? '' : v ?? ''}" aria-label="${{ L: 'Longueur', W: 'Largeur', E: 'Épaisseur' }[k]} de débit"></td>`;
   const q = k => k === 'm3' ? `<td class="qte" data-q="all" colspan="3">${qtxt(l)}</td>` : `<td class="qte qx"></td>`;
   const fil = l.fil === 'court' ? 'court' : 'long';
-  return `<tr class="massif${l.off ? ' off' : ''}" data-mk="${idx}">${t('rep', l.rep, 'rep', 'Repère')}${t('nom', l.nom, '', 'Désignation').replace('</td>', fleche('data-autresm', idx, l) + '</td>').replace('<td>', '<td class="nomc">')}${t('qt', l.qt, 's', 'Quantité', 'number')}${t('mat', l.mat, '', 'Matière').replace('<td>', '<td class="matc"><svg aria-hidden="true"><use href="#i-massif"/></svg>')}${t('L', l.L, 'n', 'Longueur finie', 'number')}${t('W', l.W, 'n', 'Largeur finie', 'number')}${t('E', l.E, 's', 'Épaisseur finie', 'number')}${deb('L', 'mL', 'n', l.mL)}${deb('W', 'mW', 'n', l.mW)}${deb('E', 'mE', 's', l.mE)}${q('m3')}${q('m2')}${q('ml')}<td colspan="2"><div class="seg" role="group" aria-label="Sens du fil">${FILS_MASSIF.map(([v, tt]) => `<button type="button" data-mfil="${idx}" data-v="${v}" class="${fil === v ? 'on' : ''}" title="${tt}" aria-label="${tt}" aria-pressed="${fil === v}">${ico('fil-' + v)}</button>`).join('')}</div></td>${t('obs', l.obs, 'obs', 'Observations')}<td>${oeil('data-eyem', idx, !!l.off, l.off ? 'Afficher cette ligne' : 'Masquer cette ligne')}</td><td><button type="button" class="ghost" data-delm="${idx}" aria-label="Supprimer cette ligne" title="Supprimer cette ligne">✕</button></td><td class="vide"></td></tr>` + sousLignes(l);
+  return `<tr class="massif${l.off ? ' off' : ''}${l.neuf ? ' neuf' : ''}" data-mk="${idx}">${t('rep', l.rep, 'rep', 'Repère')}${t('nom', l.nom, '', 'Désignation').replace('</td>', fleche('data-autresm', idx, l) + '</td>').replace('<td>', '<td class="nomc">')}${t('qt', l.qt, 's', 'Quantité', 'number')}${t('mat', l.mat, '', 'Matière').replace('<td>', '<td class="matc"><svg aria-hidden="true"><use href="#i-massif"/></svg>')}${t('L', l.L, 'n', 'Longueur finie', 'number')}${t('W', l.W, 'n', 'Largeur finie', 'number')}${t('E', l.E, 's', 'Épaisseur finie', 'number')}${deb('L', 'mL', 'n', l.mL)}${deb('W', 'mW', 'n', l.mW)}${deb('E', 'mE', 's', l.mE)}${q('m3')}${q('m2')}${q('ml')}<td colspan="2"><div class="seg" role="group" aria-label="Sens du fil">${FILS_MASSIF.map(([v, tt]) => `<button type="button" data-mfil="${idx}" data-v="${v}" class="${fil === v ? 'on' : ''}" title="${tt}" aria-label="${tt}" aria-pressed="${fil === v}">${ico('fil-' + v)}</button>`).join('')}</div></td>${t('obs', l.obs, 'obs', 'Observations')}<td>${oeil('data-eyem', idx, !!l.off, l.off ? 'Afficher cette ligne' : 'Masquer cette ligne')}</td><td><button type="button" class="ghost" data-delm="${idx}" aria-label="Supprimer cette ligne" title="Supprimer cette ligne">✕</button></td><td class="vide"></td></tr>` + sousLignes(l);
 }
 function teteMassif(l, n) { return teteSE(l.se || '', libelleSE({ se: l.se, selabel: l.selabel }), n, masquesSE(l.se)); }
-function lignesAvecMassif(rows) {   // rangs des pièces, puis le massif de chaque sous-ensemble juste après ses pièces
-  const mass = lignesMassif(true), out = rows.map(r => r.html), dernier = {};
-  rows.forEach((r, k) => { dernier[r.se] = k; });
-  const parSE = new Map(); for (const l of mass) { if (!parSE.has(l.se)) parSE.set(l.se, []); parSE.get(l.se).push(l); }
+function lignesAvecMassif(rows) {   // rangs des pièces ; chaque ligne massif prend sa place dans l'ordre de la fiche (repères 101, 102… de haut en bas)
+  const mass = lignesMassif(true), av = rows.map(() => ''), ap = rows.map(() => ''), rowDe = new Map(), premier = {};
+  rows.forEach((r, k) => { if (r.lig) rowDe.set(r.lig, k); if (premier[r.se] === undefined) premier[r.se] = k; });
+  const parSE = new Map(); for (const l of mass) { const se = String(l.se || ''); if (!parSE.has(se)) parSE.set(se, []); parSE.get(se).push(l); }
   const orphelins = [];
   for (const [se, ls] of parSE) {
-    if (dernier[se] !== undefined) out[dernier[se]] += ls.map(ligneMassif).join('');
-    else orphelins.push([se, ls]);
+    if (premier[se] === undefined) { orphelins.push([se, ls]); continue; }
+    const ordre = S.fiche.lignes.filter(x => String(x.se || '') === se);
+    for (const m of ls) {
+      let k = -1; for (let j = ordre.indexOf(m) - 1; j >= 0; j--) if (rowDe.has(ordre[j])) { k = rowDe.get(ordre[j]); break; }
+      if (k >= 0) ap[k] += ligneMassif(m); else av[premier[se]] += ligneMassif(m);
+    }
   }
+  const out = rows.map((r, k) => r.head + av[k] + r.html + ap[k]);
   orphelins.sort((a, b) => numSE(a[0]) - numSE(b[0]));
   for (const [se, ls] of orphelins) {   // sous-ensemble en massif uniquement : inséré avant le premier sous-ensemble de numéro supérieur
     const h = teteMassif(ls[0], ls.reduce((s, l) => s + (+l.qt || 0), 0)) + ls.map(ligneMassif).join('');
@@ -2125,20 +2377,20 @@ function lignesAvecMassif(rows) {   // rangs des pièces, puis le massif de chaq
     if (k >= 0) out[k] = h + out[k]; else out.push(h);
   }
   if (S.fbx && FBX_SE_ACTIF) for (const e of [...(S.ses || [])].sort((a, b) => numSE(b.se) - numSE(a.se))) {   // sous-ensembles créés à la main et encore vides : leur en-tête reste visible pour y déposer des pièces
-    if (dernier[e.se] !== undefined || parSE.has(e.se)) continue;
+    if (premier[e.se] !== undefined || parSE.has(e.se)) continue;
     const h = teteSE(e.se, libelleSE({ se: e.se, selabel: e.label }), 0, false), k = rows.findIndex(r => numSE(r.se) > numSE(e.se));
     if (k >= 0) out[k] = h + out[k]; else out.push(h);
   }
   return out;
 }
 function htmlStockMassif() {
-  return [...massifsDuProjet().values()].map(m => `<tr class="stock-massif" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc"><svg aria-hidden="true"><use href="#i-massif"/></svg><input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive">${actionsLib(m.mat)}</td><td colspan="2" class="mvol"></td><td><input type="number" class="s" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.mat)}" value="${prixMassif(m.mat, m.ep) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td><button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button></td></tr>`).join('');
+  return [...massifsStock().values()].map(m => `<tr class="stock-massif" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-massif"/></svg><input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive"></td><td colspan="2" class="mvol"></td><td><input type="number" class="s ep-fixe" readonly tabindex="-1" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.mat)}" value="${prixMassif(m.mat, m.ep) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('e', m.cle)}<button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button>` : ''}</td></tr>`).join('');
 }
 function majDebits(tr, l, piece = false, force = false) {   // recopie les dimensions de débit d'une ligne dans sa rangée, sans toucher au champ en cours de saisie
   if (!tr || !l) return;
   for (const [d, x, ok] of [['L', l.mL, 'mL'], ['W', l.mW, 'mW'], ['E', piece && l.kind !== 'massif' ? l.E : l.mE, 'mE']]) {
     const el = tr.querySelector(`[data-deb="${d}"]`); if (!el || (!force && el === document.activeElement)) continue;
-    el.value = el.disabled ? f1(x) : (x ?? ''); el.classList.toggle('ov', l.ov?.[ok] != null);
+    el.value = l.incomplet ? '' : el.disabled ? f1(x) : (x ?? ''); el.classList.toggle('ov', l.ov?.[ok] != null);
   }
   { const el = tr.querySelector('[data-q="all"]'); if (el) el.textContent = qtxt(l); }
   majResume(tr);
@@ -2151,7 +2403,7 @@ function majMassifStock() {
 const OUVERTS = new Set();
 function cleRangee(tr) { return tr.dataset.pi !== undefined ? 'p' + tr.dataset.pi : tr.dataset.mk !== undefined ? 'm' + tr.dataset.mk : (tr.classList.contains('stock-massif') ? 'sm' : 's') + [...tr.parentNode.children].indexOf(tr); }
 function majResume(tr) {
-  if (!tr || tr.querySelector('th') || tr.classList.contains('se') || tr.classList.contains('sous') || tr.classList.contains('esp')) return;
+  if (!tr || tr.querySelector('th') || tr.classList.contains('se') || tr.classList.contains('sous') || tr.classList.contains('esp') || tr.classList.contains('stock-nv')) return;   // les lignes vierges restent en saisie
   const v = q => { const e = tr.querySelector(q); return e ? String(e.value ?? '').trim() : ''; };
   const n = x => x === '' ? '—' : x;
   let html = '', un = false;
@@ -2207,6 +2459,17 @@ const EN_EXACT = {
   'Fiches de débit': 'Cutting lists',
   'et calepinage': 'and nesting',
   'Saisir les pièces à la main': 'Enter parts by hand',
+  "Avant d'importer : ajoute un matériau à chaque pièce de ton projet 3D. Même s'il n'est pas définitif, chaque pièce doit correspondre à un type de matière (panneau, massif…) pour que la fiche de débit et le calepinage sortent tout de suite.": "Before importing: assign a material to every part in your 3D project. Even if it isn't final, each part must match a material type (panel, solid wood…) so the cutting list and nesting come out right away.",
+  'Matériaux non définis : ajoute un matériau à chaque pièce dans ton projet 3D (même provisoire, un type de matière par pièce), puis réimporte-le. En attendant, tu peux les renseigner dans la fiche de débit.': 'Undefined materials: assign a material to every part in your 3D project (even a provisional one, one material type per part), then import it again. Meanwhile, you can fill them in the cutting list.',
+  'Importe un fichier .sc, .fbx ou .skp pour lancer le calepinage.': 'Import a .sc, .fbx or .skp file to start nesting.',
+  'Noko est en version bêta : la saisie libre des pièces et des matériaux pourra arriver plus tard, selon les contributions et les retours sur le projet.': 'Noko is in beta: free entry of parts and materials may come later, depending on contributions and feedback on the project.',
+  'Matériau non pris en compte dans la fiche de débit et le calepinage': 'Material not included in the cutting list and nesting',
+  "Pièce non prise en compte : son matériau n'est pas pris en charge": 'Part not included: its material is not supported',
+  'Matériaux manquants : Noko ne peut pas fonctionner': 'Missing materials: Noko cannot work',
+  "Import impossible : des pièces n'ont pas de matériau. Ajoute un matériau à chaque pièce dans ton projet 3D, puis réimporte le fichier.": 'Import impossible: some parts have no material. Assign a material to every part in your 3D project, then import the file again.',
+  "Noko ne fonctionne pas tant que des pièces n'ont pas de matériau.": 'Noko does not work while parts have no material.',
+  " Ajoute un matériau à chaque pièce dans ton projet 3D, puis réimporte le fichier. Même s'il n'est pas définitif, chaque pièce doit correspondre à un type de matière (panneau, massif…).": " Assign a material to every part in your 3D project, then import the file again. Even if it isn't final, each part must match a material type (panel, solid wood…).",
+  "Quand tous les matériaux sont présents, ils sont listés dans « Matières en stock », modifiables au besoin : toute modification est reportée automatiquement sur les pièces concernées.": 'Once every material is present, they are listed in “Stock materials”, editable if needed: any change is automatically applied to the parts concerned.',
   'Outil en cours de développement : des bugs sont possibles.': 'Work in progress: bugs are possible.',
   'Un retour ? Dis-le-nous sur GitHub': 'Feedback? Tell us on GitHub',
   'Mentions légales': 'Legal notice',
@@ -2338,6 +2601,9 @@ const EN_EXACT = {
   'Supprimer ce panneau': 'Delete this panel',
   'Bois massif : n\'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT.': 'Solid wood: not part of the nesting. The plank thickness to use is editable; the price per m³ is set in the Price column.',
   'Épaisseur du plot (mm)': 'Plank thickness (mm)',
+  'Ajouter une matière': 'Add a material', 'Ajoute une pièce pour lancer le calepinage.': 'Add a part to start nesting.', 'Nom de la matière': 'Material name', 'Annuler cette matière': 'Discard this material', 'Enregistrer dans la matériauthèque': 'Save to my library', 'Prix HT, facultatif': 'Price excl. tax, optional', 'Prix HT (facultatif)': 'Price excl. tax (optional)',
+  'Modifier la matière': 'Edit material', 'Enregistrer': 'Save', 'Mettre à jour': 'Update',
+  'Mettre à jour la matériauthèque avec les valeurs de cette ligne': 'Update the library with this line\'s values',
   'Épaisseur du plot pour Chêne blanc': 'Plank thickness for Chêne blanc',
   'Retirer': 'Remove',
   'Retirer cette matière': 'Remove this material',
@@ -2631,6 +2897,19 @@ const VERSION = 'bêta';   // version du projet, affichée à côté du titre et
     img.src = m[1];
   } catch (e) { /* favicon facultatif */ }
 })();
+/** Matériau inconnu ou étranger au bois : rien à modifier, la mention passe en infobulle (stock) et la ligne entière est encadrée en rouge (fiche de débit). */
+function noteExclu(inp, oui) {
+  const tr_ = inp.closest('tr'); if (!tr_) return;
+  const stock = !!inp.closest('#t-stock');
+  if (!oui) return;
+  if (stock) {
+    tr_.title = tr('Matériau non pris en compte dans la fiche de débit et le calepinage');
+    tr_.classList.add('exclu'); tr_.querySelectorAll('input, button.addlib').forEach(i => { i.readOnly = true; i.tabIndex = -1; });
+  } else {
+    tr_.title = tr('Pièce non prise en compte : son matériau n\'est pas pris en charge');
+    tr_.classList.add('exclu');
+  }
+}
 function tableaux() {
   normaliserChants(); rendreTableChants();
   document.getElementById('version').textContent = VERSION;
@@ -2642,29 +2921,29 @@ function tableaux() {
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
     S.stock.map((s, i) => `<tr>
-      <td class="matc"><svg aria-hidden="true"><use href="#i-panneau"/></svg><input type="text" data-t="stock" data-i="${i}" data-k="mat" value="${esc(s.mat)}" aria-label="Matière">${actionsLib(s.mat)}</td>
+      <td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-panneau"/></svg><input type="text" data-t="stock" data-i="${i}" data-k="mat" value="${esc(s.mat)}" aria-label="Matière"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="L" value="${s.L}" aria-label="Longueur"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="W" value="${s.W}" aria-label="Largeur"></td>
-      <td><input type="number" class="s" step="any" data-t="stock" data-i="${i}" data-k="ep" value="${s.ep}" aria-label="Épaisseur"></td>
+      <td><input type="number" class="s ep-fixe" readonly tabindex="-1" step="any" data-t="stock" data-i="${i}" data-k="ep" value="${s.ep}" aria-label="Épaisseur" title="Épaisseur induite par les pièces du projet : non modifiable"></td>
       <td><input type="number" class="s" min="0" step="1" placeholder="∞" data-t="stock" data-i="${i}" data-k="qty" value="${s.qty ?? ''}" aria-label="Quantité"></td>
       <td><div class="seg" role="group" aria-label="Sens du fil">${FILS.map(([v, t]) => `<button type="button" data-i="${i}" data-fil="${v}" class="${(s.fil || 'aucun') === v ? 'on' : ''}" title="${t}" aria-label="${t}" aria-pressed="${(s.fil || 'aucun') === v}">${ico('fil-' + v)}</button>`).join('')}</div></td>
       <td class="px"><input type="number" min="0" step="0.01" data-pxs="${i}" value="${prixPanneau(s.mat, s.ep) ?? ''}" placeholder="—" aria-label="Prix HT au m² de ${esc(s.mat)}" title="Prix HT au m², modifiable"><i>€/m²</i></td>
-      <td><button type="button" class="ghost" data-del="stock" data-i="${i}" aria-label="Supprimer ce panneau">✕</button></td></tr>`).join('') +
-    htmlStockMassif();
+      <td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('p', i)}<button type="button" class="ghost" data-del="stock" data-i="${i}" aria-label="Supprimer ce panneau">✕</button>` : ''}</td></tr>`).join('') +
+    htmlStockMassif() + htmlNouvelles();
   document.getElementById('t-pieces').innerHTML =
     '<colgroup><col style="width:50px"><col style="width:calc(140px + clamp(0px, (100vw - 1460px) / 2, 165px))"><col style="width:40px"><col style="width:calc(130px + clamp(0px, (100vw - 1460px) / 3, 110px))"><col style="width:60px"><col style="width:60px"><col style="width:42px"><col style="width:94px"><col style="width:62px"><col style="width:56px"><col style="width:60px"><col style="width:54px"><col style="width:52px"><col style="width:108px"><col style="width:150px"><col><col style="width:36px"><col style="width:36px"><col style="width:34px"></colgroup><tr class="grp"><th>Rep</th><th class="tg">Désignation</th><th>Qt</th><th class="tg tgm">Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th class="deb c8" title="Longueur de débit : longueur finie + majoration réglée dans les paramètres">Long +</th><th class="deb" title="Largeur de débit : largeur finie + majoration réglée dans les paramètres">Larg +</th><th class="deb" title="Épaisseur de débit : épaisseur commerciale supérieure la plus proche">Ep +</th><th colspan="3" class="qh" title="Quantités : m³ pour le massif, m² pour les panneaux, ml pour les chants">m³ / m² / ml</th><th>Sens fil</th><th>Chants<i class="info" title="Côtés à plaquer, repris tels quels sur les fiches prestataires : Av et Ar = les deux côtés de la première cote (L1 / L2), G et D = les deux côtés de la seconde cote (l1 / l2).">i</i></th><th class="tg" title="Observations : reprises telles quelles dans la fiche de débit du PDF">Observations</th><th colspan="3" title="Afficher ou masquer la ligne (une ligne masquée n\'apparaît ni dans le PDF ni chez les prestataires) · supprimer la ligne"></th></tr>' +
     '<tr class="esp"><td colspan="19"></td></tr>' +
-    lignesAvecMassif(S.pieces.map((p, i) => { const l = p.lig || {}, off = !!l.off; return { se: p.se || '', html: seTete(i) + `<tr class="${off ? 'off' : ''}" data-pi="${i}">
+    lignesAvecMassif(S.pieces.map((p, i) => { const l = p.lig || {}, off = !!l.off; return { se: String(p.se || ''), lig: p.lig, head: seTete(i), html: `<tr class="${off ? 'off' : ''}${l.neuf ? ' neuf' : ''}" data-pi="${i}">
       <td><input type="text" class="rep" data-t="pieces" data-i="${i}" data-k="rep" value="${esc(p.rep)}" aria-label="Repère"></td>
-      <td class="nomc"><input type="text" data-t="pieces" data-i="${i}" data-k="nom" value="${esc(p.nom)}" aria-label="Désignation" >${fleche('data-autres', i, p.lig)}</td>
-      <td><input type="number" class="s" min="1" step="1" data-t="pieces" data-i="${i}" data-k="qty" value="${p.qty}" aria-label="Quantité"></td>
-      <td class="matc"><svg aria-hidden="true"><use href="#i-panneau"/></svg><input type="text" data-t="pieces" data-i="${i}" data-k="mat" value="${esc(p.mat)}" aria-label="Matière" ></td>
-      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fL" value="${p.fL ?? p.L}" aria-label="Longueur finie"></td>
-      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fW" value="${p.fW ?? p.W}" aria-label="Largeur finie"></td>
-      <td><input type="number" class="s" step="any" data-t="pieces" data-i="${i}" data-k="ep" value="${p.ep}" aria-label="Épaisseur"></td>
-      <td><input type="number" class="n deb${p.lig?.ov?.mL != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="L" data-ovk="mL" value="${p.L}" aria-label="Longueur de débit"></td>
-      <td><input type="number" class="n deb${p.lig?.ov?.mW != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="W" data-ovk="mW" value="${p.W}" aria-label="Largeur de débit"></td>
-      <td><input type="text" class="s deb" disabled tabindex="-1" data-deb="E" value="${f1(p.ep)}" aria-label="Épaisseur de débit"></td>
+      <td class="nomc"><input type="text" data-t="pieces" data-i="${i}" data-k="nom" value="${esc(p.nom)}" placeholder="Nom" aria-label="Désignation" >${fleche('data-autres', i, p.lig)}</td>
+      <td><input type="number" class="s" min="1" step="1" data-t="pieces" data-i="${i}" data-k="qty" value="${p.qty || ''}" placeholder="Qt" aria-label="Quantité"></td>
+      <td class="matc"><svg aria-hidden="true"><use href="#i-panneau"/></svg><input type="text" data-t="pieces" data-i="${i}" data-k="mat" value="${esc(p.mat)}" placeholder="Matière" aria-label="Matière" ></td>
+      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fL" value="${l.neuf && !p.fL ? '' : p.fL ?? p.L}" placeholder="Long" aria-label="Longueur finie"></td>
+      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fW" value="${l.neuf && !p.fW ? '' : p.fW ?? p.W}" placeholder="Larg" aria-label="Largeur finie"></td>
+      <td><input type="number" class="s" step="any" data-t="pieces" data-i="${i}" data-k="ep" value="${p.ep || ''}" placeholder="Ep" aria-label="Épaisseur"></td>
+      <td><input type="number" class="n deb${p.lig?.ov?.mL != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="L" data-ovk="mL" value="${l.incomplet ? '' : p.L}" aria-label="Longueur de débit"></td>
+      <td><input type="number" class="n deb${p.lig?.ov?.mW != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="W" data-ovk="mW" value="${l.incomplet ? '' : p.W}" aria-label="Largeur de débit"></td>
+      <td><input type="text" class="s deb" disabled tabindex="-1" data-deb="E" value="${p.ep ? f1(p.ep) : ''}" aria-label="Épaisseur de débit"></td>
       <td class="qte" data-q="all" colspan="3">${qtxt(l)}</td><td class="qte qx"></td><td class="qte qx"></td>
       <td><div class="seg" role="group" aria-label="Sens de la pièce">${MODES.map(([m, t]) =>
         `<button type="button" data-i="${i}" data-mode="${m}" class="${p.mode === m ? 'on' : ''}" title="${t}" aria-label="${t}" aria-pressed="${p.mode === m}">${ico({ libre: 'fil-aucun', longueur: 'fil-long', largeur: 'fil-court' }[m] || m)}</button>`).join('')}</div></td>
@@ -2680,24 +2959,29 @@ function tableaux() {
   majChants();
   document.getElementById('t-pieces').classList.toggle('fbx', !!S.fbx && FBX_SE_ACTIF);
   { const bar = document.getElementById('se-barre'); if (bar) bar.hidden = !(S.fbx && FBX_SE_ACTIF); }
-  const depuisSC = !!(S.vue && S.vue.length);   // pièces issues d'un fichier SolidCraft : la 3D fait foi, on n'ajoute pas de pièces à la main
-  for (const id of ['add-piece', 'add-massif', 'add-stock']) { const el = document.getElementById(id); if (el) el.parentElement.hidden = depuisSC; }
+  const depuisSC = !!(S.vue && S.vue.length) || !EDITION_LIBRE;   // pièces issues d'un fichier SolidCraft : la 3D fait foi, on n'ajoute pas de pièces à la main
+  for (const id of ['add-piece', 'add-mat']) { const el = document.getElementById(id); if (el) el.parentElement.hidden = depuisSC; }
   // mode SolidCraft : la 3D fait foi. Fiche de débit verrouillée (sauf cases, observations, sens et chants) ; en stock, seules les matières sont verrouillées
-  for (const t of ['t-pieces', 't-stock']) document.getElementById(t).classList.toggle('verrou', depuisSC);
+  document.getElementById('t-pieces').classList.toggle('verrou', depuisSC); document.getElementById('t-stock').classList.toggle('verrou', !!(S.vue && S.vue.length));
   if (depuisSC) {
     const ligDe = i => i.dataset.t === 'pieces' ? (S.pieces[+i.dataset.i] || {}).lig : i.dataset.ml !== undefined ? S.fiche && S.fiche.lignes[+i.dataset.ml] : null;
-    const libre = i => { const l = ligDe(i); return !!(l && l.matLibre) && (['mat', 'ep'].includes(i.dataset.k) || ['mat', 'E'].includes(i.dataset.mf)); };   // matière non définie ou absente de la matériauthèque : à renseigner à la main
+    const libre = i => { const l = ligDe(i); return EDITION_LIBRE && !!(l && l.matLibre) && (['mat', 'ep'].includes(i.dataset.k) || ['mat', 'E'].includes(i.dataset.mf)); };   // matière non définie ou absente de la matériauthèque : à renseigner à la main
     document.querySelectorAll('#t-pieces input[data-k="mat"], #t-pieces input[data-mf="mat"]').forEach(i => {
-      const l = ligDe(i), mauvais = !!(l && l.matLibre) && !matReconnue(l.mat), vide = nonDefini(l);
+      const l = ligDe(i), mauvais = !!(l && (l.mat || '').trim()) && !matReconnue(l.mat) && norm(l.mat) !== 'non defini', vide = nonDefini(l);
       i.classList.toggle('mat-inconnu', mauvais); i.classList.toggle('mat-vide', vide);
+      if (mauvais) { const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome'); }
+      noteExclu(i, mauvais);
       if (vide) { i.value = ''; i.placeholder = 'Matériau non défini'; const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome'); }
       i.title = mauvais ? (vide ? 'Matériau non défini : tape les premières lettres pour le choisir dans la matériauthèque' : 'Matériau absent de la matériauthèque : à choisir dans la liste') : '';
     });
-    document.querySelectorAll('#t-pieces input:not([type=checkbox]):not(.obs):not(.se-nom-in), #t-stock input[data-k="mat"], #t-stock input[data-mnom]').forEach(i => { if (libre(i)) return; i.readOnly = true; i.tabIndex = -1; });
+    document.querySelectorAll('#t-pieces input:not([type=checkbox]):not(.obs):not(.se-nom-in)').forEach(i => { if (libre(i)) return; i.readOnly = true; i.tabIndex = -1; });
   }
   if (S.fbx && FBX_SE_ACTIF) document.querySelectorAll('#t-pieces input.rep[data-t="pieces"], #t-pieces input.rep[data-mf="rep"]').forEach(i => { i.classList.add('grab'); i.title = 'Glisser ce numéro vers un sous-ensemble'; });
   document.querySelectorAll('#t-stock input[data-k="mat"], #t-stock input[data-mnom]').forEach(i => {   // matière en stock non définie : même fantôme rouge que dans la fiche
-    i.classList.toggle('mat-inconnu', !!i.value.trim() && !matReconnue(i.value) && norm(i.value) !== 'non defini');
+    const inconnu = !!i.value.trim() && !matReconnue(i.value) && norm(i.value) !== 'non defini';
+    i.classList.toggle('mat-inconnu', inconnu); i.title = inconnu ? "Matériau non reconnu : renomme-le, ou choisis son genre (panneau / massif) avec l'icône" : '';
+    if (inconnu) { const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome'); }
+    noteExclu(i, inconnu);
     if (norm(i.value) !== 'non defini') return;
     i.classList.add('mat-vide'); i.value = ''; i.placeholder = 'Matériau non défini'; const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome');
   });
@@ -2760,15 +3044,16 @@ function planSVG(f, g, trim = 0) {
 }
 
 function accueil() {
+  const msg = msgAlerte ? `<div class="warn" style="max-width:560px;margin:14px auto 0">${esc(msgAlerte)}</div>` : '';
   return `<div class="card welcome" id="zone-depot"><div class="milieu"><div class="cadre"><div class="centre">
     <svg class="logo-b" viewBox="0.8 -3.34 24.6 29.94" style="--d:3.6px" aria-hidden="true" focusable="false"><defs><clipPath id="bcT"><polygon points="-30.00,-30.00 60.00,-30.00 60.00,13.10 10.34,13.10 -19.66,8.24"/></clipPath><clipPath id="bcM"><polygon points="-19.66,8.24 10.34,13.10 60.00,13.10 60.00,17.70 10.34,17.70 -19.66,12.84"/></clipPath><clipPath id="bcB"><polygon points="-19.66,12.84 10.34,17.70 60.00,17.70 60.00,60.00 -30.00,60.00"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"><g class="b-full"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="b-onde" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><g class="b-cuts"><path class="b-dash" style="--i:0" d="M2.60 13.1h.85"/><path class="b-dash" style="--i:1" d="M4.20 13.1h.85"/><path class="b-dash" style="--i:2" d="M5.80 13.1h.85"/><path class="b-dash" style="--i:3" d="M7.40 13.1h.85"/><path class="b-dash" style="--i:4" d="M9.00 13.1h.85"/><path class="b-dash" style="--i:5" d="M10.60 13.1h.85"/><path class="b-dash" style="--i:6" d="M12.20 13.1h.85"/><path class="b-dash" style="--i:7" d="M13.80 13.1h.85"/><path class="b-dash" style="--i:8" d="M15.40 13.1h.85"/><path class="b-dash" style="--i:9" d="M17.00 13.1h.85"/><path class="b-dash" style="--i:10" d="M18.60 13.1h.85"/><path class="b-dash" style="--i:11" d="M20.20 13.1h.85"/><path class="b-dash" style="--i:12" d="M21.80 13.1h.85"/><path class="b-dash" style="--i:13" d="M23.40 13.1h.85"/><path class="b-dash" style="--i:0" d="M2.60 17.7h.85"/><path class="b-dash" style="--i:1" d="M4.20 17.7h.85"/><path class="b-dash" style="--i:2" d="M5.80 17.7h.85"/><path class="b-dash" style="--i:3" d="M7.40 17.7h.85"/><path class="b-dash" style="--i:4" d="M9.00 17.7h.85"/><path class="b-dash" style="--i:5" d="M10.60 17.7h.85"/><path class="b-dash" style="--i:6" d="M12.20 17.7h.85"/><path class="b-dash" style="--i:7" d="M13.80 17.7h.85"/><path class="b-dash" style="--i:8" d="M15.40 17.7h.85"/><path class="b-dash" style="--i:9" d="M17.00 17.7h.85"/><path class="b-dash" style="--i:10" d="M18.60 17.7h.85"/><path class="b-dash" style="--i:11" d="M20.20 17.7h.85"/><path class="b-dash" style="--i:12" d="M21.80 17.7h.85"/><path class="b-dash" style="--i:13" d="M23.40 17.7h.85"/></g><g class="b-pieces"><g class="b-top"><g clip-path="url(#bcT)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L10.34 13.10L24.54 13.10"/></g><g class="b-mid"><g clip-path="url(#bcM)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L16.54 12.14L24.54 13.10L10.34 13.10ZM1.88 16.68L10.34 17.70L24.54 17.70"/></g><g class="b-bot"><g clip-path="url(#bcB)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M1.88 16.68L16.08 16.68L24.54 17.70L10.34 17.70Z"/></g></g></g></svg>
     <div class="titre"><div class="nom">NOKO<span class="vbeta" aria-label="bêta">bêta</span></div><span class="filet"></span><div class="slogan">Fiches de débit<br>et calepinage</div></div>
     <h2>Glisse, dépose ton projet <span class="fmt">(.sc, .fbx ou .skp)</span></h2></div>
     <div class="acts">
       <button type="button" class="act primary" data-act="ouvrir" aria-label="Ouvrir un fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
-      <button type="button" class="act" data-act="manuel" aria-label="Saisir les pièces à la main"><svg><use href="#i-crayon"/></svg><span class="lbl">Saisir les pièces à la main</span></button>
-      <button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
-    </div></div></div>
+      ${EDITION_LIBRE ? '<button type="button" class="act" data-act="manuel" aria-label="Saisir les pièces à la main"><svg><use href="#i-crayon"/></svg><span class="lbl">Saisir les pièces à la main</span></button>' : ''}
+      ${MATHEQUE_ACTIVE ? '<button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>' : ''}
+    </div>${msg}</div></div>
     <p class="beta">Outil en cours de développement : des bugs sont possibles.<br><button type="button" data-act="retours">Un retour&nbsp;? Dis-le-nous sur GitHub</button></p>
     <footer class="site-footer"><p><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></p></footer></div>`;
 }
@@ -2781,11 +3066,12 @@ function calculer() {
   const out = [];
   document.getElementById('synthese').innerHTML = '';
   const gs = groupes();
-  if (msgAlerte) out.push(`<div class="warn">${esc(msgAlerte)}</div>`);
+  const enAccueil = !gs.length && !S.pieces.length && !S.stock.length && !S.massifs.length && !S.manuel && !(S.massifs.length === 0 && massifsDuProjet().size);
+  if (msgAlerte && !enAccueil) out.push(`<div class="warn">${esc(msgAlerte)}</div>`);
   if (!gs.length) {
     if (!S.pieces.length && massifsDuProjet().size) { /* projet tout en massif : pas de calepinage, mais la synthèse reste utile */ }
     else {
-    out.push(S.pieces.length || S.stock.length ? '<div class="card empty">Aucune pièce active : coche au moins une pièce.</div>' : accueil());
+    out.push(S.pieces.length || S.stock.length || S.manuel || S.massifs.length ? '<div class="card empty">' + (S.pieces.length ? 'Aucune pièce active : coche au moins une pièce.' : (EDITION_LIBRE ? 'Ajoute une pièce pour lancer le calepinage.' : 'Importe un fichier .sc, .fbx ou .skp pour lancer le calepinage.')) + '</div>' : accueil());
     document.getElementById('resultats').innerHTML = out.join('');
     return;
     }
@@ -2804,7 +3090,7 @@ function calculer() {
     res.push({ g, r, stocks });
     if (S.bande > 0) for (const f of r.feuilles) {   // bande plus large que la course du guide parallèle : à couper autrement (retournement, ou scie plongeante)
       const trop = new Set(f.bandes.filter(b => b.h > S.bande + EPS).flatMap(b => f.placees.filter(q => Math.abs(q.y - trim - b.y) < 0.5).map(q => q.it.rep)));
-      if (trop.size) problemes.push(`${g.mat} ${fr(g.ep, 1)} mm : bande de plus de ${fr(S.bande)} mm (guide parallèle) pour ${[...trop].slice(0, 6).join(', ')}${trop.size > 6 ? '…' : ''} : à couper autrement.`);
+      if (false && trop.size) problemes.push(`${g.mat} ${fr(g.ep, 1)} mm : bande de plus de ${fr(S.bande)} mm (guide parallèle) pour ${[...trop].slice(0, 6).join(', ')}${trop.size > 6 ? '…' : ''} : à couper autrement.`);
     }
     for (const n of r.non) problemes.push(`${n.it.rep} ${n.it.nom} (${fr(n.it.w)} × ${fr(n.it.h)}) : ${n.raison} (${g.mat} ${fr(g.ep, 1)} mm).`);
     for (const f of r.feuilles) {
@@ -2950,13 +3236,13 @@ const surbrillance3D = (p, pastilles) => p ? survL(p.lig || null, null, pastille
   zone.addEventListener('pointerleave', () => { zone.querySelectorAll('.hover-info').forEach(cache); surbrillance3D(null); });
 })();
 function majVisibilite() {
-  const a = S.pieces.length > 0 || S.stock.length > 0 || !!(S.fiche && S.fiche.lignes.length);
+  const a = S.pieces.length > 0 || S.stock.length > 0 || S.massifs.length > 0 || S.nouvelles.length > 0 || S.manuel || !!(S.fiche && S.fiche.lignes.length);
   document.getElementById('layout').classList.toggle('vide', !a);
   document.getElementById('btn-export').disabled = !a;
   document.getElementById('btn-refresh').disabled = !a;
   document.getElementById('btn-effacer').disabled = !a;
 }
-function tout() { synchroStock(); tableaux(); calculer(); dessinerVue(); sauver(); }
+function tout() { marquerExclus(S.fiche); synchroStock(); tableaux(); calculer(); dessinerVue(); sauver(); }
 
 /* ------------------------------------------------ PDF direct (écrit à la main, sans bibliothèque) */
 const PW = 842, PH = 595, MG = 30;                    // A4 paysage en points
@@ -3679,11 +3965,7 @@ document.addEventListener('focusout', e => {   // champ matière vidé sur une l
 document.addEventListener('change', e => {
   { const t = e.target, l = t.dataset.mf === 'mat' ? S.fiche && S.fiche.lignes[+t.dataset.ml] : t.dataset.t === 'pieces' && t.dataset.k === 'mat' ? (S.pieces[+t.dataset.i] || {}).lig : null;
     if (l && l.matLibre) { changerMatiere(l, t.value); return; } }
-  if (e.target.dataset.mnom !== undefined) {   // essence modifiée dans « Matières en stock » : toutes les pièces de ce groupe changent d'essence
-    const nom = e.target.value.trim(), cle = e.target.dataset.mnom; if (!nom) { majMassifStock(); return; }
-    for (const l of lignesMassif(true)) if (norm(l.mat || '') + '|' + r2(l.mE) === cle) l.mat = nom;
-    majRecap(); tout(); return;
-  }
+  if (e.target.dataset.mnom !== undefined) { changerNomStock(e.target); return; }   // essence modifiée dans « Matières en stock » : toutes les pièces de ce groupe changent d'essence
   if (e.target.dataset.ovk !== undefined) { const t = e.target, l = t.dataset.i !== undefined ? S.pieces[+t.dataset.i]?.lig : S.fiche?.lignes[+t.dataset.ml]; majDebits(t.closest('tr'), l, t.dataset.i !== undefined, true); return; }
   const k = { 'sur-pan': 'pan', 'sur-mw': 'mw', 'sur-mll': 'mll', 'sur-me': 'me' }[e.target.id]; if (!k) return;
   const v = +e.target.value; S.sur[k] = isFinite(v) && v >= 0 && e.target.value !== '' ? v : SUR_DEFAUT[k];
@@ -3697,7 +3979,7 @@ document.addEventListener('input', e => {
   if (t.id === 'kerf') { S.kerf = +t.value || 0; planifier(); return; }
   if (t.id === 'trim') { S.trim = +t.value || 0; planifier(); return; }
   if (t.id === 'bande') { S.bande = Math.max(0, +t.value || 0); planifier(); return; }
-  if (t.dataset.epm !== undefined) { const v = posPrix(t.value); if (v) PRIX[t.dataset.epm + '|ep'] = v; else delete PRIX[t.dataset.epm + '|ep']; sauverPrix(); planifier(); return; }
+  if (t.dataset.epm !== undefined) { const v = posPrix(t.value); if (v) PRIX[t.dataset.epm + '|ep'] = v; else delete PRIX[t.dataset.epm + '|ep']; sauverPrix(); planifier(); majBoutonsLib(); return; }
   if (t.dataset.mpm !== undefined) return;
   if (t.dataset.ovk !== undefined) {   // dimension de débit saisie à la main (champ vidé : retour au calcul)
     const tr = t.closest('tr'); let l, p;
@@ -3710,11 +3992,12 @@ document.addEventListener('input', e => {
   }
   if (t.dataset.mf !== undefined) {   // pièce en massif : toute la ligne de la fiche est modifiable
     const l = S.fiche && S.fiche.lignes[+t.dataset.ml], k = t.dataset.mf; if (!l) return;
-    if (['E', 'L', 'W', 'qt'].includes(k)) { const v = +t.value; if (!(v > 0)) return; l[k] = k === 'qt' ? String(v) : v; majLigne(l); majDebits(t.closest('tr'), l); }
-    else { if (k === 'nom' && !l.noms) l.noms = [l.nom]; l[k] = t.value; if (k === 'mat') majLigne(l); }
+    if (['E', 'L', 'W', 'qt'].includes(k)) { const v = +t.value; if (!(v > 0)) return; l[k] = k === 'qt' ? String(v) : v; if (k === 'E' && l.kind === 'massif' && (l.ovStock || l.neuf || l.hors)) fixerPlotStock(l); else majLigne(l); majDebits(t.closest('tr'), l); if (k === 'E') { t.classList.toggle('hors', !!l.hors); t.title = l.hors ? 'Épaisseur finie plus épaisse que le plot en stock : une nouvelle épaisseur de plot est comptée dans Matières en stock' : ''; } }
+    else { if (k === 'nom' && !l.noms) l.noms = [l.nom]; l[k] = t.value; if (k === 'mat') { if (l.kind === 'massif' && (l.ovStock || l.neuf || l.hors)) fixerPlotStock(l); else majLigne(l); } }
     majRecap(); majMassifStock(); planifier(); return;
   }
   const tab = t.dataset.t; if (!tab) return;
+  if (tab === 'stock' && t.dataset.k === 'mat') return;   // le nom d'une matière en stock s'applique à la validation (change) : il rebascule les pièces concernées
   const o = S[tab][+t.dataset.i], k = t.dataset.k; if (!o) return;
   if (tab === 'pieces' && k === 'nom' && !o.noms) { o.noms = [(o.nom || '').trim()]; if (o.lig) o.lig.noms = o.noms; }   // le lien avec le corps 3D garde le nom d'origine
   if (t.type === 'checkbox') {
@@ -3730,7 +4013,7 @@ document.addEventListener('input', e => {
   if (tab === 'pieces' && ['fL', 'fW', 'ep', 'qty', 'mat', 'rep', 'nom', 'obs'].includes(k)) {   // la ligne de la fiche (PDF) suit la pièce ; les dimensions de débit sont recalculées
     syncLig(o); majDebits(t.closest('tr'), o.lig, true);
   }
-  if (tab === 'stock') memoFormat(o); // mémorise le format
+  if (tab === 'stock') { memoFormat(o); majBoutonsLib(); } // mémorise le format
   if (tab === 'chants') { if (k === 'nom') o.nom = canonType(t.value); majChants(); }
   planifier();
 });
@@ -3858,6 +4141,7 @@ function ouvrirPopMat(inp) {
   fermerPopMat();
   const vus = new Set(), items = [];
   for (const s of S.stock) { const m = (s.mat || '').trim(); if (!m || norm(m) === 'non defini') continue; const k = norm(m) + '|' + s.ep; if (vus.has(k)) continue; vus.add(k); items.push({ mat: m, ep: +s.ep || 0, L: s.L, W: s.W }); }
+  for (const m of massifsStock().values()) { const mm = (m.mat || '').trim(); if (!mm || norm(mm) === 'non defini') continue; const k = norm(mm) + '|' + m.ep; if (vus.has(k)) continue; vus.add(k); items.push({ mat: mm, ep: +m.ep || 0 }); }
   const q = norm(inp.value || ''), liste = items.filter(x => !q || norm(x.mat).includes(q));
   if (!liste.length) return;
   const d = document.createElement('div'); d.className = 'pop-chant pop-mat'; d.setAttribute('role', 'listbox');
@@ -3871,7 +4155,7 @@ function ouvrirPopMat(inp) {
     const bt = e.target.closest('button[data-pm]'); if (!bt) return; const x = liste[+bt.dataset.pm]; fermerPopMat();
     const i = +inp.dataset.i, p = S.pieces[i]; if (!p) return;
     if (p.lig && p.lig.matLibre) { inp.value = x.mat; changerMatiere(p.lig, x.mat); } else { inp.value = x.mat; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
-    const e2 = document.querySelector(`#t-pieces tr[data-pi="${i}"] input[data-k="ep"]`);
+    const e2 = S.pieces.includes(p) && p.lig && p.lig.kind !== 'massif' ? document.querySelector(`#t-pieces tr[data-pi="${S.pieces.indexOf(p)}"] input[data-k="ep"]`) : null;   // massif : la pièce passe en ligne massif, l'épaisseur du plot est déjà reprise
     if (e2 && x.ep > 0) { e2.value = x.ep; e2.dispatchEvent(new Event('input', { bubbles: true })); }
   });
 }
@@ -3970,13 +4254,14 @@ document.addEventListener('click', e => {
   if (b.dataset.eyem !== undefined) { const l = S.fiche && S.fiche.lignes[+b.dataset.eyem]; if (l) { l.off = !l.off; if (!l.off) viderSous(l); majRecap(); tout(); } return; }
   if (b.dataset.eyes !== undefined) { const [li, k] = b.dataset.eyes.split(':').map(Number), l = S.fiche && S.fiche.lignes[li]; if (l) basculerSous(l, k); return; }
   if (b.dataset.eyese !== undefined && S.fiche) { const se = String(b.dataset.eyese), L = S.fiche.lignes.filter(l => String(l.se || '') === se), cacher = !L.every(l => l.off); L.forEach(l => { l.off = cacher; if (!cacher) viderSous(l); }); majRecap(); tout(); return; }
+  if (b.dataset.delmg !== undefined) { S.massifs = S.massifs.filter(o => norm(o.mat || '') + '|' + r2(+o.ep || 0) !== b.dataset.delmg); }
   if (b.dataset.delmg !== undefined && S.fiche) { lignesMassif(true).forEach(l => { if (norm(l.mat || '') + '|' + r2(l.mE) === b.dataset.delmg) l.off = true; }); majRecap(); tout(); return; }
   if (b.dataset.delm !== undefined && S.fiche) { S.fiche.lignes.splice(+b.dataset.delm, 1); majRecap(); tout(); return; }
   if (b.id === 'btn-fichier' || b.dataset.act === 'ouvrir') choisirFichier();
   if (b.id === 'btn-refresh') actualiser();
   if (b.dataset.act === 'retours') { window.open(URL_RETOURS, '_blank', 'noopener'); return; }
   if (b.dataset.typemat) { typerMatiere(b.dataset.nom, b.dataset.typemat); return; }
-  if (b.dataset.addlib) { ajouterALaMatheque(b.dataset.addlib); return; }
+  if (b.dataset.savelib) { enregistrerLigne(b.dataset.savelib, b.dataset.sl); return; }
   const fermerExport = () => { const d = document.getElementById('dlg-export'); if (d.open) d.close(); };
   if (b.id === 'btn-export' || b.closest('#btn-export')) { ouvrirExport(); return; }
   if (b.dataset.plier) { const k = b.dataset.plier; PLIS.has(k) ? PLIS.delete(k) : PLIS.add(k); try { localStorage.setItem(CLE_PLIS, JSON.stringify([...PLIS])); } catch (e) {} appliquerPlisCartes(); return; }
@@ -3984,8 +4269,8 @@ document.addEventListener('click', e => {
   if (b.id === 'btn-pdf') { fermerExport(); exporterPDF(); return; }
   if (b.id === 'btn-save') { fermerExport(); enregistrerProjet(); return; }
   if (b.dataset.presta) { fermerExport(); exporterXLSX(b.dataset.presta); return; }
-  if (b.id === 'btn-effacer') { S.client = ''; S.date = aujourdhui(); document.getElementById('client').value = ''; S.projet = ''; S.pieces = []; S.stock = []; S.fiche = null; S.chants = []; S.chantDernier = 0; S.vue = null; S.vueBox = null; S.fbx = false; S.ses = []; msgAlerte = ''; nextId = 1; tout(); }
-  if (b.dataset.act === 'manuel') { { const np = { id: nextId++, on: true, rep: '', nom: '', mat: 'MDF', ep: 19, fL: 600, fW: 400, qty: 1, mode: 'libre' }; S.pieces.push(np); syncLig(np); } tout(); }
+  if (b.id === 'btn-effacer') { S.client = ''; S.date = aujourdhui(); document.getElementById('client').value = ''; S.projet = ''; S.pieces = []; S.stock = []; S.nouvelles = []; S.massifs = []; S.manuel = false; S.fiche = null; S.chants = []; S.chantDernier = 0; S.vue = null; S.vueBox = null; S.fbx = false; S.ses = []; msgAlerte = ''; nextId = 1; tout(); }
+  if (b.dataset.act === 'manuel') { S.manuel = true; tout(); }
   if (b.id === 'add-massif') {
     if (!S.fiche) S.fiche = { lignes: [], recap: [], avert: [] };
     const ref = S.fiche.lignes.at(-1) || S.pieces.at(-1) || {};
@@ -3996,14 +4281,10 @@ document.addEventListener('click', e => {
   }
   if (b.id === 'add-se') { nouveauSE(); return; }
   if (b.id === 'add-piece') {
-    const m = S.pieces.at(-1);
-    const np = { id: nextId++, on: true, rep: '', nom: '', mat: m?.mat || 'MDF', ep: m?.ep || 19, fL: 600, fW: 400, qty: 1, mode: modeDefaut(m?.mat || 'MDF') }; S.pieces.push(np); syncLig(np);
-    tout();
-  }
-  if (b.id === 'add-stock') {
-    const m = S.stock.at(-1);
-    S.stock.push({ mat: m?.mat || 'MDF', ep: m?.ep || 19, L: m?.L || 2800, W: m?.W || 2070, qty: null, fil: m ? m.fil : 'aucun' });
-    tableaux(); calculer(); sauver();
+    const der = S.pieces.at(-1), se = der && der.se ? String(der.se) : '100', lb = der ? (der.selabel || '') : '';   // première pièce : sous-ensemble 100 créé automatiquement ; ensuite, la pièce rejoint le dernier sous-ensemble
+    const np = { id: nextId++, on: true, se, selabel: lb, rep: '', nom: '', mat: '', ep: 0, fL: 0, fW: 0, qty: 0, mode: 'libre' }; S.pieces.push(np); ligDe(np).neuf = true; syncLig(np); np.lig.matLibre = true;
+    S.manuel = true; renumeroterSE(); tout();
+    const i = document.querySelector(`#t-pieces tr[data-pi="${S.pieces.indexOf(np)}"] input[data-k="nom"]`); if (i) { i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus(); }   // on commence par nommer la pièce ; la matière se choisit ensuite
   }
 });
 const input = document.getElementById('fichier');
@@ -4476,8 +4757,8 @@ const classeDeMat = nom => {   // 'panneau' | 'placage' | 'massif' : la matéria
   const n = norm(nom || ''); if (!n) return null;
   const lib = MATS.find(m => [n, n + ' standard'].includes(norm(m.nom || '')));
   if (/placage/.test(n)) return 'placage';
+  if (TYPE_LIBRE[n]) return TYPE_LIBRE[n] === 'p' ? 'panneau' : 'massif';   // le genre choisi à la main dans le projet prime sur la matériauthèque
   if (lib) return catMat(lib) === 'p' ? 'panneau' : 'massif';
-  if (TYPE_LIBRE[n]) return TYPE_LIBRE[n] === 'p' ? 'panneau' : 'massif';
   const k = classer(nom, []); return k === 'chant' ? null : k;
 };
 /** Ressemblance d'un nom avec ce qui est tapé : 0 = aucune. Tous les mots tapés doivent se retrouver (début de mot > dans un mot > faute d'une lettre). */
@@ -4506,7 +4787,8 @@ function matieresProposees(saisie, categorie) {
   const vus = new Map();
   for (const m of MATS) { const k = norm(m.nom || ''); if (!k) continue; const o = vus.get(k) || { nom: m.nom, cat: catMat(m), eps: new Set() }; if (+m.ep > 0) o.eps.add(+m.ep); vus.set(k, o); }
   for (const nom of [...S.pieces.map(p => p.mat), ...(S.fiche ? S.fiche.lignes.map(l => l.mat) : [])]) { const k = norm(nom || ''); if (k && k !== 'non defini' && k !== norm(saisie) && !vus.has(k)) vus.set(k, { nom, cat: classeDeMat(nom) === 'massif' ? 'e' : 'p', eps: new Set() }); }
-  return [...vus.values()].map(o => ({ ...o, r: ressemblance(o.nom, saisie) })).filter(o => o.r > 0).map(o => ({ ...o, s: o.r + (o.cat === categorie ? 3 : 0) }))
+  const stock = new Set([...S.stock.map(x => norm(x.mat || '')), ...[...massifsStock().values()].map(m => norm(m.mat || ''))]);   // matières déjà créées dans « Matières en stock » : proposées en premier
+  return [...vus.values()].map(o => ({ ...o, r: ressemblance(o.nom, saisie) })).filter(o => o.r > 0).map(o => ({ ...o, s: o.r + (o.cat === categorie ? 3 : 0) + (stock.has(norm(o.nom)) ? 40 : 0) }))
     .sort((a, b) => b.s - a.s || a.nom.localeCompare(b.nom, 'fr')).slice(0, 14)
     .map(o => ({ v: o.nom, tag: o.cat === 'p' ? 'Panneau' : 'Massif', info: [...o.eps].sort((a, b) => a - b).join(' · ') + (o.eps.size ? ' mm' : '') }));
 }
@@ -4665,7 +4947,7 @@ const prixEntree = m => posPrix(m.prix) ?? (catMat(m) === 'p'
 function massifsDuProjet() {   // une ligne par essence et par épaisseur de plot : chaque pièce est rattachée au plot usuel juste au-dessus de son épaisseur majorée
   const m = new Map();
   for (const l of (S.fiche ? S.fiche.lignes : [])) {
-    if (l.mE === null || l.mE === undefined || l.off) continue;
+    if (l.mE === null || l.mE === undefined || l.off || l.incomplet) continue;
     const auto = r2(l.mE);   // l'épaisseur de débit est déjà l'épaisseur commerciale du plot
     const k = norm(l.mat || '') + '|' + auto, m0 = m.get(k), net = l.mL * l.mW * l.mE * (+l.qt || 1) / 1e9;
     m.set(k, { cle: k, mat: m0?.mat || l.mat, auto, maxE: Math.max(m0?.maxE || 0, l.mE), surf: (m0?.surf || 0) + l.mL * l.mW * (+l.qt || 1) / 1e6, net: (m0?.net || 0) + net });
@@ -4673,6 +4955,19 @@ function massifsDuProjet() {   // une ligne par essence et par épaisseur de plo
   for (const o of m.values()) {   // épaisseur de plot à utiliser : celle saisie pour ce groupe, sinon l'épaisseur usuelle
     o.ep = posPrix(PRIX[o.cle + '|ep']) ?? o.auto;
     o.vol = o.surf * o.ep / 1000;   // volume acheté : surface des pièces × épaisseur du plot
+  }
+  return new Map([...m].sort((a, b) => a[1].mat.localeCompare(b[1].mat, 'fr') || a[1].auto - b[1].auto));
+}
+/** Massif du projet + massifs créés à la main (« Matières en stock ») même s'ils ne servent à aucune pièce. */
+function massifsStock() {
+  const m = massifsDuProjet();
+  for (const l of (S.fiche ? S.fiche.lignes : [])) {   // matériaux non pris en compte : listés quand même, signalés en rouge
+    if (!l.exclu) continue; const k = norm(l.mat || '') + '|' + r2(+l.E || 0); if (m.has(k)) continue;
+    m.set(k, { cle: k, mat: l.mat, auto: r2(+l.E || 0), maxE: 0, surf: 0, net: 0, ep: r2(+l.E || 0), vol: 0, stock: true, exclu: true });
+  }
+  for (const o of S.massifs) {
+    const k = norm(o.mat || '') + '|' + r2(+o.ep || 0); if (m.has(k)) continue;
+    m.set(k, { cle: k, mat: o.mat, auto: r2(+o.ep || 0), maxE: 0, surf: 0, net: 0, ep: posPrix(PRIX[k + '|ep']) ?? r2(+o.ep || 0), vol: 0, stock: true });
   }
   return new Map([...m].sort((a, b) => a[1].mat.localeCompare(b[1].mat, 'fr') || a[1].auto - b[1].auto));
 }
@@ -4821,6 +5116,7 @@ document.getElementById('t-stock').addEventListener('change', e => {
     if (v) PRIX[cle] = v; else delete PRIX[cle]; sauverPrix(); calculer(); tableaux(); return;
   }
   const t = e.target; if (t.dataset.t !== 'stock' || (t.dataset.k !== 'mat' && t.dataset.k !== 'ep')) return;
+  if (t.dataset.k === 'mat') { changerNomStock(t); return; }
   const o = S.stock[+t.dataset.i]; if (!o) return; const lb = libPanneau(o.mat, o.ep);
   if (lb && +lb.L > 0 && +lb.W > 0 && (o.L !== +lb.L || o.W !== +lb.W)) { o.L = +lb.L; o.W = +lb.W; memoFormat(o); tableaux(); planifier(); }
 });

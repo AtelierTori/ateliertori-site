@@ -2,7 +2,7 @@
 
 🇫🇷 [Version française](noko.md)
 
-**Noko** is [Atelier Tori](https://www.ateliertori.com)'s free tool for joiners and cabinetmakers: starting from a 3D project (SolidCraft, FBX…), it produces a **cutting list**, a **nesting layout** of the panels, a 3D preview, a **PDF** and sheets for **cutting suppliers**.
+**Noko** is [Atelier Tori](https://www.ateliertori.com)'s free tool for joiners and cabinetmakers: starting from a 3D project (SolidCraft, FBX, SketchUp…), it produces a **cutting list**, a **nesting layout** of the panels, a 3D preview, a **PDF** and sheets for **cutting suppliers**.
 
 - Open the tool: <https://www.ateliertori.com/tool/noko/>
 - Report a bug or suggest an idea: [GitHub issues](https://github.com/AtelierTori/ateliertori-site/issues)
@@ -32,35 +32,31 @@ If you use or reuse it, please **credit Atelier Tori as the author** (name and l
 7. [Window: Stock materials](#window-stock-materials)
 8. [Window: Cutting list](#window-cutting-list)
 9. [Window: Nesting](#window-nesting)
-10. [Window: Material library](#window-material-library)
-11. [Exports: project, PDF and suppliers](#exports-project-pdf-and-suppliers)
-12. [Saving and reopening a project (.noko)](#saving-and-reopening-a-project-noko)
-13. [On a phone](#on-a-phone)
-14. [FAQ](#faq)
-15. [Contributing to the documentation](#contributing-to-the-documentation)
+10. [Exports: project, PDF and suppliers](#exports-project-pdf-and-suppliers)
+11. [Saving and reopening a project (.noko)](#saving-and-reopening-a-project-noko)
+12. [On a phone](#on-a-phone)
+13. [FAQ](#faq)
+14. [Contributing to the documentation](#contributing-to-the-documentation)
 
 ---
 
 ## Overview
 
-It works in four steps:
+It works in five steps:
 
-1. **Open** a project (drag and drop a `.sc`, `.fbx`, `.skp` or `.noko` file).
-2. **Check** the cutting list: parts, materials, grain direction, edges to band, notes.
-3. **Enter** the panels you have (or can buy): the nesting adjusts automatically.
-4. **Export** the PDF and/or the sheet for your supplier. If you wish, **save** the project as `.noko` to reopen it later with all the settings you changed in Noko.
+1. **Prepare** your 3D model: **every part must have a material** (even a provisional one), see [Materials](#materials).
+2. **Open** the project (drag and drop a `.sc`, `.fbx`, `.skp` or `.noko` file): the cutting list and the nesting come out right away.
+3. **Check** the cutting list: parts, materials, grain direction, edges to band, notes.
+4. **Enter** the panels you have (or can buy): the nesting adjusts automatically.
+5. **Export** the PDF and/or the sheet for your supplier. If you wish, **save** the project as `.noko` to reopen it later with all the settings you changed in Noko.
 
 The screen is made of windows (cards): *Settings*, *3D preview*, *Summary*, *Stock materials*, *Cutting list* and *Nesting*. Every change immediately recalculates the rest.
 
 ## Getting started: the home screen
 
-On launch, a dotted area invites you to **drag and drop** your project. Three buttons are also available:
+On launch, a dotted area invites you to **drag and drop** your project, or to click the <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** button to choose a `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) or `.noko` (Noko project) file.
 
-| Button | Purpose |
-|---|---|
-| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** | Choose a `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) or `.noko` (Noko project) file. |
-| <img src="img/icones/crayon.svg" width="22" height="22" alt="" align="center"> **Enter parts by hand** | Start without a 3D model and fill in the cutting list yourself. |
-| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Material library** | Manage your list of materials (see [below](#window-material-library)). |
+> **Beta version:** for now, Noko reads a 3D model and produces the cutting list and the nesting from it. Free entry of parts and materials by hand, and the personal material library, are set aside: they may come back depending on contributions and feedback on the project.
 
 ### Accepted formats
 
@@ -83,7 +79,12 @@ Noko deduces them from the way you name and organize your objects before exporti
 
 ### Materials
 
-It is **better to assign materials directly in the 3D model**: Noko then recognizes them by itself if they match those in your list (see the [Material library](#window-material-library)). This is not mandatory: **everything remains editable in Noko**, line by line, in the cutting list. For an FBX, a simple modeler appearance ("Steel – Satin") is not a material: Noko then flags the materials to fill in.
+**Noko only works if every part has a material in the 3D model.** It does not have to be final, but each part must match a **material type** (panel, solid wood…): this is what lets the cutting list and the nesting come out right away.
+
+- **Missing material:** if some parts have no material at all, Noko **does not import the file** and says so in red under the "Open a file" button, with the list of the parts concerned. If a project is already open, it is kept and the message is scrolled into view. Assign a material to every part in your 3D software, then import the file again.
+- **Recognized materials:** Noko **interprets the name** of each material, ignoring accents, capitals, hyphens and underscores, in French and in English and with common abbreviations: "CP" or "plywood", "MDF" or "medium", "melamine", "Oak", "Pine", "Birch"… A panel word wins over a species ("CP oak" is a panel, "Oak" is solid wood). The material is then classified as **panel** or **solid wood** automatically.
+- **Materials not taken into account:** a material that has nothing to do with wood (glass, mirror, metal, plastic, fabric, a colour such as "Black"…) or that Noko does not recognize is **excluded** from the cutting list, the nesting and the exports. It stays listed, in red with a ghost, to alert you to a possible assignment mistake (see [Stock materials](#window-stock-materials) and [Cutting list](#window-cutting-list)). To include it, rename it in your 3D model with a known material name, then import again.
+- **FBX:** accents in names are sometimes lost on export ("Ch_ne", "M_la"); Noko recovers them. A simple modeler appearance ("Steel – Satin", "FrontColor") is not a material.
 
 ## The top bar
 
@@ -92,7 +93,6 @@ It is **better to assign materials directly in the 3D model**: Noko then recogni
 | <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Reload project** | Rereads the original file to update the project after a change in your 3D software. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** | Opens another file. |
 | <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Export** | Green button: opens a window where you enter **your details** (company, contact, phone, email, address) and then choose the export: **Noko project** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (a `.noko` file containing the whole project), **PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center">, **Dispano** or **Jean Hue & Socoda** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Excel sheets). |
-| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Material library** | Opens the material management window. |
 | <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Feedback & bugs** | Opens the GitHub tracker to report a problem. |
 | <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Clear** | Empties the current project. |
 | <img src="img/icones/sun.svg" width="22" height="22" alt="" align="center"> <img src="img/icones/moon.svg" width="22" height="22" alt="" align="center"> **Sun / moon** | Switches between light and dark mode. |
@@ -142,19 +142,21 @@ Key figures of the project: number of **parts**, **subassemblies** and **materia
 
 ## Window: Stock materials
 
-List of available panels and solid wood.
+List of the panels and solid wood **taken from the project**: one line per material, thickness and format. You do not add or delete any: the list follows the parts of the model.
 
-- One line per material, thickness and format: **length**, **width**, **thickness**, **quantity** (empty = unlimited stock), **grain direction** and **price excl. tax** (per m² for panels, per m³ for solid wood).
+- **Rename a material**: edit its name directly on the line. All the parts concerned take the new name in the cutting list, and parts regroup if needed.
+- **Type**: click the icon of the line (panel <img src="img/icones/panneau.svg" width="18" height="18" alt="" align="center"> or solid wood <img src="img/icones/massif.svg" width="18" height="18" alt="" align="center">) to change a material's type, for example for a name Noko could not classify.
+- **Panels**: **length** and **width** (the purchased format), **quantity** (empty = unlimited stock), **grain direction** and **price excl. tax** per m². The **thickness cannot be edited**: it comes from the parts.
 - **Panel grain direction**: <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *none*, <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *long* or <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *short*. Click the active option again to go back to "none".
 - Several formats can exist for the same material: Noko uses them as efficiently as possible. The formats you enter are remembered in your browser.
-- **+ Add a panel** adds a line; the cross removes a material (its lines are then hidden in the cutting list).
-- **Solid wood**: it is not part of the nesting; the plank thickness to use is editable and the price is set per m³.
+- **Solid wood**: it is not part of the nesting; the plank thickness is the commercial thickness above the finished thickness (see the oversizes in Settings), not editable, and the price is set per m³.
+- **Material not taken into account** (glass, colour, unknown material): the line is red with a ghost and cannot be edited; a tooltip explains that it is included neither in the cutting list nor in the nesting.
 
 ### Edges
 
 As soon as an edge is enabled on a part, an **Edges** block appears under the materials list. It defines the project's **edge types**, numbered 1, 2, 3…
 
-- Each type has a **type** (ABS, PVC, Wood, Laminate, Melamine…), a **thickness**, a **colour / species** and a **price excl. tax per linear metre**. The Type and Thickness fields open a dropdown; the suggested thicknesses depend on the chosen type.
+- Each type has a **type** (ABS, PVC, Wood, Laminate, Melamine…), a **thickness**, a **colour / species** and a **price excl. tax per linear metre**. The Type and Thickness fields open a dropdown; the suggested thickness depends on the chosen type (common edges: ABS 0.4 to 3 mm, PVC 1 and 2 mm, wood 0.6 to 2 mm, laminate 0.55 to 3 mm).
 - A type missing its type or thickness is shown in red, and its badge gets a red ring in the cutting list.
 - **New edge** opens the list of types, creates the row, then offers the thicknesses. The project starts with an empty list on every new import; a `.noko` file reopens its own types.
 
@@ -178,8 +180,12 @@ The heart of the tool: the list of all parts, grouped by **subassembly** (for ex
 - **Eye**: hides the part (it disappears from the PDF, the exports and the nesting).
 - For **solid wood parts**, the grain direction is *long* or *short*; there are no edges.
 
-**Manual additions**
-- **+ Add a part** and **+ Add solid wood** let you complete the list by hand.
+**What you can edit, what comes from the model**
+- **Names, quantities, dimensions and materials** come from the 3D model: they are not entered in the list. To change them, edit your model then **reload the project** (the settings made in Noko are carried over to the parts that still exist). Only a **material's name** can be renamed, from [Stock materials](#window-stock-materials).
+- You set in the list: the **grain direction**, the **edges**, the **notes** and the **eye** (hide).
+
+**Parts not taken into account**
+- A part whose material has nothing to do with wood, or is not recognized, is **greyed in red** over its whole line, hidden (crossed-out eye) and excluded from the cutting list of the PDF, from the exports and from the nesting. The eye does not bring it back while the material stays unknown. A tooltip on hover explains it: if a part shows up like this, check the material assigned in your model.
 
 ## Window: Nesting
 
@@ -191,17 +197,6 @@ Cuts are always **guillotine** cuts (edge to edge). Noko first tries the classic
 - Panel header: dimensions, number of parts, price if any.
 - Hovering a panel or a part highlights it in the 3D preview.
 - **Solid wood** parts are not part of the nesting: they are counted by volume.
-
-## Window: Material library
-
-Your library of materials (name, density…), available from the home screen or the top bar.
-
-- View and adjust the list of materials.
-- **Original list**: restores the default list.
-- **Export .sc**: adds these materials to a SolidCraft file, so you find the same names in your 3D software. Prices stay in Noko.
-- An **Edges** column lists common edges (ABS 0.4 to 3 mm, PVC 1 and 2 mm, wood 0.6 to 2 mm, laminate 0.55 to 3 mm, taken from manufacturers) with their price excl. tax per linear metre; they serve as thickness suggestions in the Edges block.
-- When a part's material is not defined yet, clicking its field suggests the materials already in Stock materials (material and thickness at once).
-- The cross at the top right closes the window.
 
 ## Exports: project, PDF and suppliers
 
@@ -237,7 +232,11 @@ Noko can be used on mobile:
 
 **An export button does nothing.** Reload the page while clearing the cache, then try again. If the problem persists, [open an issue](https://github.com/AtelierTori/ateliertori-site/issues) mentioning your browser.
 
-**Can I use Noko for a project that is not in 3D?** Yes, with "Enter parts by hand".
+**Can I use Noko for a project that is not in 3D?** Not for now: free entry of parts is set aside. It may come back depending on contributions and feedback on the project.
+
+**Why is my file refused?** Some parts have no material. Assign one to every part in your 3D model (even a provisional one), then import again (see [Materials](#materials)).
+
+**Why is a part greyed in red in the cutting list?** Its material (glass, colour, unknown name…) is not taken into account: it appears neither in the exports nor in the nesting. Fix the material name in your model if it is a mistake.
 
 **Can I use inches?** A file saved in inches is converted correctly on import. A full inch mode (inputs and cutting list in fractions) is planned.
 
