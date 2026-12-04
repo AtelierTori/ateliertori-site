@@ -111,7 +111,7 @@ General settings of the project.
 - **Kerf**: thickness of the saw cut, removed between two parts in the nesting.
 - **Trim**: edge of each panel left unused.
 - **Oversize**: allowance added to the finished length and width of each panel part to obtain the cutting dimensions.
-- **Max strip**: maximum width of a strip cut against the rip fence of the panel saw (800 mm by default). The nesting avoids wider strips; if a part cannot be placed otherwise, a "To check" warning says so. `0` = no limit.
+- **Cut type**: **Guillotine** (default) cuts along the length of the panel, then across its width, which is the easiest to follow at the saw; **Free** may also cut a slice first and then continue in the other direction on one part only, and is only kept if it saves panels or material. Click the button to switch; the choice is remembered and saved in the `.noko`.
 
 **Solid wood**
 - **Width** and **Length**: allowances added to the finished dimensions of a solid wood part.
