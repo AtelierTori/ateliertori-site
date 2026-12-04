@@ -62,6 +62,6 @@
   var m = { 'Page introuvable': 'Page not found', 'Cette page n’existe pas ou a été déplacée.': 'This page does not exist or has been moved.', 'Retour à l’accueil': 'Back to home', 'Accueil': 'Home', 'Galerie': 'Gallery', 'A propos': 'About', 'Mentions légales': 'Legal notice' };
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var t = n.data.trim(); if (m[t]) n.data = n.data.replace(t, m[t]); }
   document.title = 'Atelier Tori | Page not found'; } catch (e) {} })();</script>
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>
