@@ -166,4 +166,24 @@
 document.querySelectorAll('.lang-switch').forEach(a => a.addEventListener('click', () => {
   try { localStorage.setItem('tori-lang', a.dataset.lang); } catch (e) {}
   a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  // position de lecture : section visible + décalage dans la section, pour retomber au même endroit dans l'autre langue
+  try {
+    const secs = [...document.querySelectorAll('main > section, main > .panel')];
+    let i = secs.findIndex(e => e.getBoundingClientRect().bottom > 1);
+    if (i < 0) i = 0;
+    const r = secs[i] ? secs[i].getBoundingClientRect() : null;
+    sessionStorage.setItem('tori-pos', JSON.stringify({ to: new URL(a.href).pathname.replace(/index\.html$/, ''), i, off: r ? -r.top : scrollY, y: scrollY }));
+  } catch (e) {}
 }));
+/* Arrivée par le sélecteur de langue : on reprend la lecture là où on était (même section, même décalage) */
+(() => {
+  let p; try { p = JSON.parse(sessionStorage.getItem('tori-pos') || 'null'); sessionStorage.removeItem('tori-pos'); } catch (e) {}
+  if (!p || p.to !== location.pathname.replace(/index\.html$/, '')) return;
+  const go = () => {
+    const secs = [...document.querySelectorAll('main > section, main > .panel')];
+    const t = secs[p.i];
+    scrollTo({ top: t ? t.getBoundingClientRect().top + scrollY + p.off : p.y, behavior: 'instant' });
+  };
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  go(); addEventListener('load', go);
+})();
