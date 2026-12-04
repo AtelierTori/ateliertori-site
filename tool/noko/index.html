@@ -7,10 +7,10 @@
 <script>/* langue : choix mémorisé, sinon langue du navigateur (français ou anglais) */try { var l = localStorage.getItem('tori-lang'); if (l !== 'fr' && l !== 'en') l = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'fr') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {}</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
+<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <title>Atelier Tori | Noko</title>
 <link rel="canonical" href="https://www.ateliertori.com/tool/noko/">
 <link rel="icon" href="../../assets/favicon-tori.svg" type="image/svg+xml">
-<link rel="icon" href="../../assets/favicon-tori-noir.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Google+Sans:wght@400;500;600&display=swap">
@@ -219,6 +219,7 @@ dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; 
 .coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; } .coord-grille .coord-large { grid-column: 1 / -1; }
 dialog#dlg-export .mat-pied { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
 .coord-ok { margin-left: 10px; padding: 2px 9px; border: 1px solid #2a9d8f; border-radius: 999px; color: #2a9d8f; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; vertical-align: 1px; } .coord-ok[hidden] { display: none; }
+.ast { margin-left: 2px; } .coord-bas .ast { margin: 0 4px 0 0; }
 .coord-bas { margin: 12px 0 0; font-size: 12.5px; }
 #dlg-export button.presta-dispano { background: #0b5cab; color: #fff; } #dlg-export button.presta-socoda { background: #6d6e71; color: #fff; }
 #dlg-export button.act svg { color: currentColor; }
@@ -933,7 +934,7 @@ body:has(#layout.vide) .pied-app { display: none; }
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
-    <h3 class="exp-titre">Mes coordonnées <span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
+    <h3 class="exp-titre">Mes coordonnées<span class="ast" aria-hidden="true">*</span> <span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
     <div class="coord-grille">
       <div class="field"><label for="co-nom">Société</label><input type="text" id="co-nom" data-co="nom" autocomplete="organization"></div>
       <div class="field"><label for="co-contact">Contact</label><input type="text" id="co-contact" data-co="contact" autocomplete="name"></div>
@@ -941,7 +942,7 @@ body:has(#layout.vide) .pied-app { display: none; }
       <div class="field"><label for="co-mail">E-mail</label><input type="text" id="co-mail" data-co="mail" autocomplete="email"></div>
       <div class="field coord-large"><label for="co-adresse">Adresse</label><input type="text" id="co-adresse" data-co="adresse" autocomplete="street-address"></div>
     </div>
-    <p class="coord-aide coord-bas">Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.</p>
+    <p class="coord-aide coord-bas"><span class="ast" aria-hidden="true">*</span> Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.</p>
     <h3 class="exp-titre">Exporter</h3>
     <div class="exp-actions">
       <button type="button" class="act jaune" id="btn-save"><svg><use href="#i-buche"/></svg>Projet Noko</button>
