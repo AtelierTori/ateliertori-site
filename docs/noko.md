@@ -199,7 +199,7 @@ Fenêtre **Exporter** : tes coordonnées sont enregistrées uniquement dans ton 
 
 - **Exporter le projet Noko** : voir la section suivante.
 - **Exporter en PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse.
-- **Exporter prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier.
+- **Exporter prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier. Une seule désignation par ligne (celle de la première pièce d'un groupe de pièces identiques). La **référence du panneau** reste à compléter par tes soins, ainsi que celle du **chant** chez Dispano (les côtés plaqués sont marqués d'une croix). Chez **Jean Hue & Socoda**, la **lettre du chant** (F, G, N, B, E, T) est déduite du type et de l'épaisseur du chant choisi, et le coloris est repris ; Noko signale les correspondances approchées ou manquantes.
 
 Le nom des fichiers reprend le nom du projet.
 
