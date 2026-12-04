@@ -209,7 +209,7 @@ Your library of materials (name, density…), available from the home screen or 
 
 
 - **Export Noko project**: see the next section.
-- **Export as PDF**: a complete document — cover page (project, client, date), cutting list, nesting panel by panel, summary. The PDF follows the language selected in the tool.
+- **Export as PDF**: a complete document — cover page (project, client, date), cutting list, nesting panel by panel, summary. In the cutting list, each part with edging shows the numbered badge of its edge type, and the “Materials to source” table also lists the edges used in the project (type, colour, thickness). The PDF follows the language selected in the tool.
 - **Export for supplier**: an Excel (.xlsx) sheet in the format expected by the cutting supplier. Available suppliers: **Dispano** and **Jean Hue & Socoda**. Edges and notes are carried over to the file. One designation per line (that of the first part in a group of identical parts). The **panel reference** is left for you to fill in, and so is the **edge reference** for Dispano (banded sides are marked with a cross). For **Jean Hue & Socoda**, the **edge letter** (F, G, N, B, E, T) is deduced from the chosen edge type and thickness, and the colour is carried over; Noko flags approximate or missing matches. These sheets are currently in French.
 
 File names reuse the project name.

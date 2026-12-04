@@ -2350,6 +2350,7 @@ const EN_EXACT = {
   'Sens fil': 'Grain',
   'Sens du fil': 'Grain direction',
   'Chants': 'Edges',
+  'Chant': 'Edge',
   'Observations': 'Notes',
   'Long +': 'Len. +',
   'Larg +': 'Wid. +',
@@ -3116,7 +3117,7 @@ function pagesFiche(pages) {
   const F = { ...S.fiche, lignes: S.fiche.lignes.filter(l => !l.off).map(ligPDF) };   // les lignes masquées (œil fermé) ne figurent pas dans la fiche
   const util = PW - 2 * MG;
   // mêmes colonnes que la fiche à l'écran : Rep, Désignation, Qt, Matière | finies | majorées | quantités | sens du fil | chants | observations
-  const L = [32, 102, 22, 104, 32, 32, 26, 40, 38, 32, 66, 52, 66];   // 0 rep 1 nom 2 qt 3 mat 4-6 finies 7-9 majorées 10 quantités 11 sens fil 12 chants
+  const L = [32, 102, 22, 104, 32, 32, 26, 40, 38, 32, 66, 52, 80];   // 0 rep 1 nom 2 qt 3 mat 4-6 finies 7-9 majorées 10 quantités 11 sens fil 12 chants
   const ECART = 12;   // espace entre les trois colonnes finies et les trois majorées
   const xs = [MG]; for (let k = 0; k < L.length; k++) xs.push(xs.at(-1) + L[k] + (k === 6 ? ECART : 0));
   const xObs = xs[13] + 8, wObs = PW - MG - xObs - 4;
@@ -3167,12 +3168,20 @@ function pagesFiche(pages) {
       const on = { libre: 0, longueur: 1, largeur: 2 }[pc.mode || 'libre'] ?? 0;
       ['aucun', 'long', 'court'].forEach((tp, k) => iconeFilPDF(p, xs[11] + L[11] / 2 + (k - 1) * 14.5, cy, tp, on === k));
     }
-    if (pc && panneau) [pc.cAv, pc.cAr, pc.cG, pc.cD].forEach((on, k) => iconeChantPDF(p, xs[12] + L[12] / 2 + (k - 1.5) * 12, cy, k, !!on));
+    if (pc && panneau) {
+      [pc.cAv, pc.cAr, pc.cG, pc.cD].forEach((on, k) => iconeChantPDF(p, xs[12] + 15 + k * 12, cy, k, !!on));
+      if (aChants(pc) && pc.chType >= 1) {   // pastille numérotée : type de chant (liste « Chants utilisés » en fin de fiche)
+        p.rrect(xs[12] + L[12] - 20, cy - 6, 12, 12, 6, hx(couleurCh(pc.chType)));
+        p.centre(xs[12] + L[12] - 14, cy + 2.8, 7.5, true, BLANC, String(pc.chType));
+      }
+    }
     obs.forEach((o, k) => p.texte(xObs, y + 11 + k * 9, 7.5, false, INK, o));
     y += h; p.ligne(xs[0], y, PW - MG, y, 0.4, LINE);
   }
-  if (F.recap.length) {
-    if (y + 40 + 17 * 3 > BAS) { nouvellePage(); }
+  const chUtil = [...new Set(S.pieces.filter(z => actif(z) && aChants(z) && z.chType >= 1).map(z => z.chType))].sort((a, b) => a - b);   // chants réellement utilisés dans le projet
+  if (F.recap.length || chUtil.length) {
+    const besoin = 40 + 17 * (1 + F.recap.length + chUtil.length);
+    if (y + besoin > BAS && besoin < BAS - 120 || y + 40 + 17 * 3 > BAS) { nouvellePage(); }   // le tableau tient d'un bloc sur une page neuve : on ne le coupe pas
     y += 28; titreSection(p, y, 'Matières à approvisionner'); y += 10;
     const rc = [MG, MG + 100, MG + 330, MG + 410, MG + 520];
     const tete = () => {
@@ -3189,6 +3198,15 @@ function pagesFiche(pages) {
       p.droite(rc[3] - 6, y + 12, 8.5, false, INK, f1(num(r.ep))); p.droite(rc[4] - 40, y + 12, 9, true, INK, r.total); p.texte(rc[4] - 30, y + 12, 8.5, false, MUTED, r.unite);
       y += 17; p.ligne(rc[0], y, rc[4], y, 0.4, LINE);
     });
+    for (const n of chUtil) {   // chants : un par type utilisé, avec son numéro de pastille
+      const c = S.chants[n - 1] || {};
+      if (y + 17 > BAS) { nouvellePage(); tete(); }
+      p.rrect(rc[0] + 1, y + 2.5, 12, 12, 6, hx(couleurCh(n))); p.centre(rc[0] + 7, y + 11.3, 7.5, true, BLANC, String(n));
+      p.texte(rc[0] + 20, y + 12, 8.5, false, INK, 'Chant');
+      p.texte(rc[1] + 5, y + 12, 8.5, false, chIncomplet(n) ? ROUGE : INK, tronq([affType(c.nom) || 'à définir', c.coul || ''].filter(Boolean).join(' · '), 8.5, rc[2] - rc[1] - 10));
+      p.droite(rc[3] - 6, y + 12, 8.5, false, c.ep > 0 ? INK : ROUGE, c.ep > 0 ? f1(+c.ep) : '—');
+      y += 17; p.ligne(rc[0], y, rc[4], y, 0.4, LINE);
+    }
   }
   pages.push(p);
 }
