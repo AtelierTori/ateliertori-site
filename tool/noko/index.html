@@ -346,6 +346,7 @@ button.plus { transition: color .12s; } button.plus:hover { background: transpar
 #t-pieces tr.sous td { background: transparent; font-size: 13px; color: color-mix(in srgb, var(--ink) 62%, transparent); padding: 4px 8px; border-bottom: 1px solid var(--line); }
 #t-pieces td.vide { padding: 0; }
 #t-pieces tr.sous:hover td { background: var(--accent-soft); }
+#t-pieces tr.off:hover > td:nth-last-child(-n+3) { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }   /* ligne masquée : les cellules œil / suppression restent pleinement opaques, leur survol suit la teinte atténuée du reste de la ligne */
 #t-pieces tr.sous td.s-rep { padding-left: 15px; } #t-pieces tr.sous td.s-nom { padding-left: 14px; } #t-pieces tr.sous td.s-nom::before { content: "↳ "; color: var(--muted); } #t-pieces tr.sous td.s-qt { text-align: center; }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -989,11 +990,11 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-massif"/></svg>Massif<span class="h3-fin">Surcote</span></h3>
-        <div class="pg3">
+        <div class="pg">
           <div class="mini"><label for="sur-mw" title="Majoration de la largeur"><svg><use href="#i-largeur"/></svg>Largeur</label><div class="inp"><input type="number" id="sur-mw" min="0" step="1" value="7"><span>mm</span></div></div>
           <div class="mini"><label for="sur-mll" title="Majoration de la longueur"><svg><use href="#i-longueur"/></svg>Longueur</label><div class="inp"><input type="number" id="sur-mll" min="0" step="1" value="50"><span>mm</span></div></div>
           <div class="mini"><label for="sur-me" title="Épaisseur finie + cette valeur : épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54…)"><svg><use href="#i-epaisseur"/></svg>Épaisseur</label><div class="inp"><input type="number" id="sur-me" min="0" step="1" value="5"><span>mm</span></div></div>
-          <div class="mini"><label for="sur-perte" title="Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l'estimation du prix"><svg><use href="#i-massif"/></svg>Perte</label><div class="inp"><input type="number" id="sur-perte" min="0" max="200" step="1" value="25"><span>%</span></div></div>
+          <div class="mini"><label for="sur-perte" title="Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l'estimation du prix"><svg><use href="#i-trash"/></svg>Perte</label><div class="inp"><input type="number" id="sur-perte" min="0" max="200" step="1" value="25"><span>%</span></div></div>
         </div>
       </div>
     </aside>
@@ -3121,6 +3122,11 @@ function calculer() {
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
   let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep, m.cle); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
   const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
+  const l = new Map();   // estimation : une ligne par matière et épaisseur (panneaux en m², massif en m³ avec la perte)
+  // une ligne par matière et épaisseur
+      for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.util; if (a.prix) { o.cout += a.util * a.prix; o.prix = true; } l.set(k, o); }
+      const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
+  DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif, aPrix, manque };
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
     <div class="kpis">
       <div class="kpi"><svg><use href="#i-pieces"/></svg><div><span>Pièces</span><b>${S.pieces.filter(actif).reduce((n, p) => n + (+p.qty || 0), 0) + lignesMassif().reduce((n, l) => n + (+l.qt || 0), 0)}</b></div></div>
@@ -3133,10 +3139,7 @@ function calculer() {
       ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
     ${aPrix ? (() => {
-      const l = new Map();   // une ligne par matière et épaisseur
-      for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.util; if (a.prix) { o.cout += a.util * a.prix; o.prix = true; } l.set(k, o); }
-      const lignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
-      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Utilisé</th><th class="r">Coût</th></tr>${lignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
+      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Utilisé</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
     ${aPrix ? `<p class="note-prix">Prix indicatifs HT, réglables dans Matières en stock${manque ? " (les panneaux sans prix sont comptés à 0)" : ''}. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l'épaisseur du plot.</p><p class="note-prix">Massif : volume majoré de la perte réglée dans les surcotes (défauts du bois, chutes de débit).</p>` : ''}
     </section>`;
@@ -3530,6 +3533,28 @@ function tuile(p, x, y, w, h, grand, petit, coul = SLATE, sombre = false) {
   p.texte(x + 14, y + 51, 8.5, false, sombre ? SLATE : [0.92, 0.94, 0.96], petit);
 }
 
+/** Tableau « Estimation HT » (comme dans la synthèse de l'écran) : une ligne par matière et épaisseur, quantité utilisée (m² ou m³, perte du massif comprise) et coût. Renvoie [page, y]. */
+function tableEstimationPDF(pages, p, y) {
+  const E = DERNIER && DERNIER.est; if (!E || !E.lignes.length) return [p, y];
+  const mx = [MG, MG + 460, MG + 640, MG + 782];
+  if (y + 60 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); }
+  titreSection(p, y, 'Estimation HT'); y += 10;
+  const tete = () => { teteBande(p, mx[0], y, mx[3] - mx[0], 17); p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Matière et épaisseur'); p.droite(mx[2] - 8, y + 12, 8, true, INK, 'Utilisé'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Coût HT'); y += 17; };
+  tete();
+  for (const o of E.lignes) {
+    if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); tete(); }
+    p.rect(mx[0], y + 3, 2.5, 11, o.u === 'm³' ? COUL_TYPE.massif : COUL_TYPE.panneau);
+    p.texte(mx[0] + 8, y + 12, 8.5, false, INK, tronq(o.nom, 8.5, mx[1] - mx[0] - 12));
+    p.droite(mx[2] - 8, y + 12, 8.5, false, INK, fr(o.q, o.u === 'm³' ? 3 : 2) + ' ' + o.u);
+    p.droite(mx[3] - 8, y + 12, 9, true, INK, o.prix ? eur(o.cout) : '—');
+    y += 17; p.ligne(mx[0], y, mx[3], y, 0.4, LINE);
+  }
+  y += 14;
+  if (E.aPrix) {
+    p.texte(MG, y, 7.5, false, MUTED, 'Prix indicatifs HT, réglables dans Matières en stock' + (E.manque ? ' (les panneaux sans prix sont comptés à 0)' : '') + '. Massif : volume majoré de la perte réglée dans les surcotes (' + fr(+S.sur.perte || 0) + ' %).'); y += 12;
+  }
+  return [p, y];
+}
 function pagesCalepinage(pages) {
   const D = DERNIER; if (!D) return;
   const util = PW - 2 * MG, avecPanneaux = D.res.length > 0, mass = lignesMassif();
@@ -3547,24 +3572,17 @@ function pagesCalepinage(pages) {
   });
   y += 52;
   if (!avecPanneaux) {   // projet tout en massif : volumes à approvisionner par essence
-    const ms = [...massifsDuProjet().values()], vt = ms.reduce((a, m) => a + m.vol, 0);
-    tuile(p, MG, y, tw, 66, fr(vt, 3) + ' m³', 'de massif au total');
+    const ms = [...massifsDuProjet().values()], vt = ms.reduce((a, m) => a + (m.volAch ?? m.vol), 0), E = D.est;
+    tuile(p, MG, y, tw, 66, fr(vt, 3) + ' m³', 'de massif à acheter');
     tuile(p, MG + tw + 12, y, tw, 66, String(new Set(ms.map(m => norm(m.mat))).size), new Set(ms.map(m => norm(m.mat))).size > 1 ? 'essences' : 'essence', ACC);
-    y += 94; titreSection(p, y, 'Massif à débiter'); y += 10;
-    const mx = [MG, MG + 380, MG + 520, MG + 782];
-    teteBande(p, mx[0], y, mx[3] - mx[0], 17);
-    p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Essence'); p.droite(mx[1] + 60, y + 12, 8, true, INK, 'Ep (mm)'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Volume utilisé'); y += 17;
-    for (const m of ms) {
-      if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); }
-      p.rect(mx[0], y + 3, 2.5, 11, COUL_TYPE.massif);
-      p.texte(mx[0] + 8, y + 12, 8.5, false, INK, tronq(m.mat, 8.5, 360)); p.droite(mx[1] + 60, y + 12, 8.5, false, INK, fr(m.ep, 1)); p.droite(mx[3] - 8, y + 12, 9, true, INK, fr(m.vol, 3) + ' m³');
-      y += 17; p.ligne(mx[0], y, mx[3], y, 0.4, LINE);
-    }
+    if (E && E.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eur(E.total), 'total HT · estimatif', ROUGE);
+    y += 94; [p, y] = tableEstimationPDF(pages, p, y);
     pages.push(p); return;
   }
   tuile(p, MG, y, tw, 66, String(D.nbFeuilles), D.nbFeuilles > 1 ? 'panneaux à acheter' : 'panneau à acheter', COUL_TYPE.chant, true);
   tuile(p, MG + tw + 12, y, tw, 66, fr(D.taux) + ' %', 'de matière utilisée', ACC);
-  tuile(p, MG + 2 * (tw + 12), y, tw, 66, fr(D.aireStock / 1e6, 2) + ' m²', 'de panneaux au total', ROUGE);
+  if (D.est && D.est.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eur(D.est.total), 'total HT · estimatif', ROUGE);
+  else tuile(p, MG + 2 * (tw + 12), y, tw, 66, fr(D.aireStock / 1e6, 2) + ' m²', 'de panneaux au total', ROUGE);
   y += 94;
   titreSection(p, y, 'Panneaux à acheter'); y += 10;
   const cx = [MG, MG + 250, MG + 320, MG + 520, MG + 600, MG + 680, MG + 782];
@@ -3588,6 +3606,7 @@ function pagesCalepinage(pages) {
     p.droite(cx[6] - 8, y + 12, 8.5, false, INK, (as ? fr(ap / as * 100) : 0) + ' %');
     y += 17; p.ligne(cx[0], y, cx[6], y, 0.4, LINE);
   });
+  y += 30; [p, y] = tableEstimationPDF(pages, p, y);
   pages.push(p);
 
   for (const { g, r } of D.res) r.feuilles.forEach((f, i) => {
