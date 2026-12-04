@@ -1737,7 +1737,7 @@ function boutonLib(genre, cle) {
     etat = !lb ? 'nouveau' : (Math.abs(+lb.L - s.L) > 0.5 || Math.abs(+lb.W - s.W) > 0.5 || (px && px !== posPrix(lb.prix))) ? 'maj' : '';
   } else {
     const m = massifsStock().get(cle); if (!m || !(m.mat || '').trim() || norm(m.mat) === 'non defini') return '';
-    nom = m.mat; const e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat)), px = posPrix(PRIX[norm(m.mat)]);
+    nom = m.mat; const e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat)), px = posPrix(PRIX[m.cle + '|px']) ?? posPrix(PRIX[norm(m.mat)]);
     etat = !e ? 'nouveau' : (px && px !== posPrix(e.prix)) ? 'maj' : '';
   }
   if (!etat) return '';
@@ -1815,7 +1815,7 @@ function enregistrerLigne(genre, cle) {
     delete TYPE_LIBRE[norm(s.mat)]; toast(LANG === 'en' ? '“' + s.mat + '” saved in your library' : '« ' + s.mat + ' » enregistré dans la matériauthèque');
   } else {
     const m = massifsStock().get(cle); if (!m) return;
-    const prix = prixMassif(m.mat, m.ep) || undefined, e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat));
+    const prix = prixMassif(m.mat, m.ep, m.cle) || undefined, e = MATS.find(x => catMat(x) === 'e' && nomM(x) === norm(m.mat));
     if (e) Object.assign(e, { ep: m.ep, prix }); else MATS.push({ nom: m.mat, d: 0.6, cat: 'e', ep: m.ep, prix });
     delete TYPE_LIBRE[norm(m.mat)]; toast(LANG === 'en' ? '“' + m.mat + '” saved in your library' : '« ' + m.mat + ' » enregistré dans la matériauthèque');
   }
@@ -2387,7 +2387,7 @@ function lignesAvecMassif(rows) {   // rangs des pièces ; chaque ligne massif p
   return out;
 }
 function htmlStockMassif() {
-  return [...massifsStock().values()].map(m => `<tr class="stock-massif" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-massif"/></svg><input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive"></td><td colspan="2" class="mvol"></td><td><input type="number" class="s ep-fixe" readonly tabindex="-1" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.mat)}" value="${prixMassif(m.mat, m.ep) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('e', m.cle)}<button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button>` : ''}</td></tr>`).join('');
+  return [...massifsStock().values()].map(m => `<tr class="stock-massif" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-massif"/></svg><input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive"></td><td colspan="2" class="mvol"></td><td><input type="number" class="s ep-fixe" readonly tabindex="-1" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.cle)}" value="${prixMassif(m.mat, m.ep, m.cle) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('e', m.cle)}<button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button>` : ''}</td></tr>`).join('');
 }
 function majDebits(tr, l, piece = false, force = false) {   // recopie les dimensions de débit d'une ligne dans sa rangée, sans toucher au champ en cours de saisie
   if (!tr || !l) return;
@@ -3114,7 +3114,7 @@ function calculer() {
   const lignesAch = [...achats.values()];
   const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.util * a.prix : 0), 0);
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
-  let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
+  let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep, m.cle); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
   const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
     <div class="kpis">
@@ -4945,7 +4945,7 @@ const prixPanneau = (mat, ep) => {
   const lb = posPrix((libPanneau(mat, e) || {}).prix); if (lb) return lb;
   const base = posPrix(PRIX[k]) ?? defautPanneau(mat); return base ? r2p(base * e / REF_EP) : null;
 };
-const prixMassif = (mat, ep) => posPrix(PRIX[norm(mat || '')]) ?? posPrix((libEssence(mat, ep) || {}).prix) ?? defautMassif(mat, ep);
+const prixMassif = (mat, ep, cle) => posPrix(PRIX[(cle || (norm(mat || '') + '|' + r2p(+ep || 0))) + '|px']) ?? posPrix(PRIX[norm(mat || '')]) ?? posPrix((libEssence(mat, ep) || {}).prix) ?? defautMassif(mat, ep);
 /** Prix affiché pour une entrée de la matériauthèque : le sien, sinon le prix de la matière ou par défaut. */
 const prixEntree = m => posPrix(m.prix) ?? (catMat(m) === 'p'
   ? (() => { const b = posPrix(PRIX[norm(m.nom || '')]) ?? defautPanneau(m.nom); return b ? r2p(b * (+m.ep || REF_EP) / REF_EP) : null; })()
@@ -5119,7 +5119,7 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset.gd !
 document.getElementById('t-stock').addEventListener('change', e => {
   if (e.target.dataset.pxs !== undefined || e.target.dataset.pxm !== undefined) {   // prix HT modifiable (€/m² panneau, €/m³ massif)
     const t = e.target, v = posPrix(t.value), o = t.dataset.pxs !== undefined ? S.stock[+t.dataset.pxs] : null;
-    const cle = o ? norm(o.mat || '') + '|' + (+o.ep || REF_EP) : norm(t.dataset.pxm || '');
+    const cle = o ? norm(o.mat || '') + '|' + (+o.ep || REF_EP) : (t.dataset.pxm || '') + '|px';
     if (v) PRIX[cle] = v; else delete PRIX[cle]; sauverPrix(); calculer(); tableaux(); return;
   }
   const t = e.target; if (t.dataset.t !== 'stock' || (t.dataset.k !== 'mat' && t.dataset.k !== 'ep')) return;
