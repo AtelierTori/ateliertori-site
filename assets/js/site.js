@@ -1,5 +1,6 @@
 /* Atelier Tori — comportements du site (sans dépendance) */
 (() => {
+  const EN = document.documentElement.lang === 'en';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const icon = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.2"><path d="${d}"/></svg>`;
 
@@ -113,9 +114,9 @@
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.innerHTML = `<img class="lightbox-img" alt="">
-    <button class="lb-btn lb-close" aria-label="Fermer">${icon('M5 5l14 14M19 5L5 19')}</button>
-    <button class="lb-btn lb-prev" aria-label="Précédente">${icon('M15 4l-8 8 8 8')}</button>
-    <button class="lb-btn lb-next" aria-label="Suivante">${icon('M9 4l8 8-8 8')}</button>
+    <button class="lb-btn lb-close" aria-label="${EN ? 'Close' : 'Fermer'}">${icon('M5 5l14 14M19 5L5 19')}</button>
+    <button class="lb-btn lb-prev" aria-label="${EN ? 'Previous' : 'Précédente'}">${icon('M15 4l-8 8 8 8')}</button>
+    <button class="lb-btn lb-next" aria-label="${EN ? 'Next' : 'Suivante'}">${icon('M9 4l8 8-8 8')}</button>
     <div class="lb-count"></div>`;
   document.body.appendChild(lb);
   const img = lb.querySelector('.lightbox-img'), cnt = lb.querySelector('.lb-count');
@@ -158,5 +159,11 @@
   const about = document.getElementById('a-propos');
   if (!about || !('IntersectionObserver' in window)) return;
   const base = document.title;
-  new IntersectionObserver(([e]) => { document.title = e.isIntersecting ? 'Atelier Tori | À propos' : base; }, { threshold: 0.5 }).observe(about);
+  new IntersectionObserver(([e]) => { document.title = e.isIntersecting ? (document.documentElement.lang === 'en' ? 'Atelier Tori | About' : 'Atelier Tori | À propos') : base; }, { threshold: 0.5 }).observe(about);
 })();
+
+/* Choix de la langue : mémorisé (partagé avec l'outil Noko), puis on ouvre la page correspondante */
+document.querySelectorAll('.lang-switch').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('tori-lang', a.dataset.lang); } catch (e) {}
+  a.href = a.getAttribute('href').split('#')[0] + location.hash;
+}));

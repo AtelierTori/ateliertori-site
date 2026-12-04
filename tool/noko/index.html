@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Noko — © 2026 SARL Atelier Tori — licence MIT (voir LICENSE) — https://www.ateliertori.com -->
 <meta charset="utf-8">
+<script>/* langue : choix mémorisé, sinon langue du navigateur (français ou anglais) */try { var l = localStorage.getItem('tori-lang'); if (l !== 'fr' && l !== 'en') l = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'fr') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {}</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <title>Atelier Tori | Noko</title>
 <link rel="canonical" href="https://www.ateliertori.com/tool/noko/">
@@ -774,6 +775,10 @@ body:has(#layout.vide) .pied-app { display: none; }
 .unites button[data-unite="in"][aria-pressed="true"] { background: #e2434d; color: #fff; }
 .unites button[aria-pressed="true"]:hover { color: inherit; }
 .pbloc .pg > .field > label { display: flex; align-items: center; min-height: 22px; }
+.lang { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); font: 600 11px/1 var(--font); }
+.lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 5px; border-radius: 999px; transition: background .15s, color .15s; }
+:root[lang="fr"] .lang .l-fr, :root[lang="en"] .lang .l-en { background: var(--accent); color: var(--accent-ink); }
+:root[data-theme="dark"][lang="fr"] .lang .l-fr, :root[data-theme="dark"][lang="en"] .lang .l-en { background: #fff; color: #1d3557; }
 /* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
 .topbar { margin-top: -14px; }
 .brand { gap: 16px; }
@@ -861,6 +866,7 @@ body:has(#layout.vide) .pied-app { display: none; }
     <button type="button" class="act danger" id="btn-effacer" disabled><svg><use href="#i-trash"/></svg><span class="lbl">Effacer</span></button>
   </nav>
   <button type="button" class="theme" id="btn-theme" role="switch" aria-checked="false" aria-label="Mode sombre" title="Mode clair / sombre"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
+  <button type="button" class="lang" id="btn-lang" role="switch" aria-checked="false" aria-label="Langue / Language" title="Français / English"><span class="l-fr">FR</span><span class="l-en">EN</span></button>
   <button type="button" class="act icone" id="btn-menu" aria-haspopup="true" aria-expanded="false" aria-label="Menu" title="Menu"><svg><use href="#i-menu"/></svg></button>
   </div>
   <input type="file" id="fichier" accept=".sc,.fbx,.csv,.noko,.tori" hidden>
@@ -917,7 +923,7 @@ body:has(#layout.vide) .pied-app { display: none; }
     <div class="col" id="resultats"></div>
   </div>
 </main>
-<footer class="site-footer pied-app"><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></footer>
+<footer class="site-footer pied-app"><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></footer>
 </div>
 <dialog id="dlg-mat">
   <header class="mat-tete"><h2>Matériauthèque</h2><button type="button" id="mat-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
@@ -1898,6 +1904,372 @@ function appliquerPlis() {
 }
 /** Page où les utilisateurs signalent bugs et remarques (à remplacer si l'outil a son propre dépôt). */
 const URL_RETOURS = 'https://github.com/AtelierTori/ateliertori-site/issues';
+/* ---- Traduction : l'interface est écrite en français ; ce dictionnaire donne la version anglaise ---- */
+const EN_EXACT = {
+  // accueil
+  'Glisse, dépose ton projet': 'Drag and drop your project',
+  '(.sc ou .fbx)': '(.sc or .fbx)',
+  'Fiches de débit': 'Cutting lists',
+  'et calepinage': 'and nesting',
+  'Saisir les pièces à la main': 'Enter parts by hand',
+  'Outil en cours de développement : des bugs sont possibles.': 'Work in progress: bugs are possible.',
+  'Un retour ? Dis-le-nous sur GitHub': 'Feedback? Tell us on GitHub',
+  'Mentions légales': 'Legal notice',
+  'Licence MIT': 'MIT license',
+  'bêta': 'beta',
+  // barre d'actions
+  'Actions': 'Actions',
+  'Recharger le projet': 'Reload project',
+  'Recharger le projet depuis le fichier d\'origine': 'Reload the project from the original file',
+  'Ouvrir un fichier': 'Open a file',
+  'Exporter': 'Export',
+  'Exporter le projet Noko': 'Export Noko project',
+  'Exporter en PDF': 'Export as PDF',
+  'Exporter prestataire': 'Export for supplier',
+  'Matériauthèque': 'Material library',
+  'Retours & bugs': 'Feedback & bugs',
+  'Retours et bugs sur GitHub': 'Feedback and bugs on GitHub',
+  'Effacer': 'Clear',
+  'Menu': 'Menu',
+  'Mode clair / sombre': 'Light / dark mode',
+  'Mode sombre': 'Dark mode',
+  'Information': 'Information',
+  // paramètres
+  'Paramètres': 'Settings',
+  'Informations générales': 'General information',
+  'Projet': 'Project',
+  'Nom du projet': 'Project name',
+  'Client': 'Client',
+  'Affiché sur la page de garde du PDF.': 'Shown on the PDF cover page.',
+  'Date': 'Date',
+  'Unités': 'Units',
+  'Système métrique (mm, m², m³)': 'Metric system (mm, m², m³)',
+  'Système impérial (pouces, pieds)': 'Imperial system (inches, feet)',
+  'Panneaux': 'Panels',
+  'Panneau': 'Panel',
+  'Ép. lame': 'Kerf',
+  'Épaisseur de lame': 'Saw blade kerf',
+  'Rive': 'Trim',
+  'Bord de chaque panneau laissé inutilisé': 'Edge of each panel left unused',
+  'Surcote': 'Oversize',
+  'Majoration ajoutée à la longueur et à la largeur finies de chaque panneau': 'Allowance added to the finished length and width of each panel part',
+  'Bande max': 'Max strip',
+  'Largeur maximale d\'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée.': 'Maximum width of a strip cut against the rip fence (travel of the panel saw fence: usually 800 mm). 0 = unlimited.',
+  'Massif': 'Solid wood',
+  'Largeur': 'Width',
+  'Longueur': 'Length',
+  'Épaisseur': 'Thickness',
+  // aperçu 3D
+  'Aperçu 3D': '3D preview',
+  'Aperçu 3D du projet': '3D preview of the project',
+  'Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer': 'Left click: rotate · right click: pan · wheel: zoom · double-click: recenter',
+  'Glisse pour tourner · pince pour zoomer · deux doigts pour déplacer · double tape : recentrer': 'Drag to rotate · pinch to zoom · two fingers to pan · double tap: recenter',
+  'Afficher la légende': 'Show legend',
+  'Masquer la légende': 'Hide legend',
+  'Afficher / masquer la légende': 'Show / hide legend',
+  'Déplacer l\'aperçu': 'Move the preview',
+  'Agrandir / réduire l\'aperçu': 'Resize the preview',
+  'Masquer l\'aperçu flottant': 'Hide the floating preview',
+  'Isométrique / perspective': 'Isometric / perspective',
+  'Vue isométrique (cliquer pour passer en perspective, focale 65 mm)': 'Isometric view (click for perspective, 65 mm focal length)',
+  'Perspective, focale 65 mm (cliquer pour revenir en isométrique)': 'Perspective, 65 mm focal length (click to go back to isometric)',
+  'Couleurs par sous-ensemble (cliquer pour colorer par matière)': 'Colors by subassembly (click to color by material)',
+  'Couleurs par matière (cliquer pour colorer par sous-ensemble)': 'Colors by material (click to color by subassembly)',
+  'Couleurs par sous-ensemble / par matière': 'Colors by subassembly / by material',
+  'Sous-ensembles': 'Subassemblies',
+  'Matières': 'Materials',
+  'Pièces': 'Parts',
+  'Photo': 'Photo',
+  // synthèse
+  'Synthèse': 'Summary',
+  'panneaux à acheter': 'panels to buy',
+  'de matière utilisée': 'of material used',
+  'total HT · estimatif': 'total excl. tax · estimate',
+  'de panneaux au total': 'of panels in total',
+  'Estimation HT': 'Estimate excl. tax',
+  'Utilisé': 'Used',
+  'Coût': 'Cost',
+  'Prix indicatifs HT, réglables dans Matières en stock. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l\'épaisseur du plot.': 'Indicative prices excl. tax, adjustable in Stock materials. Panels: used areas, no offcuts; solid wood: area of the parts at the plank thickness.',
+  // stock
+  'Matières en stock': 'Stock materials',
+  'Matière': 'Material',
+  'Long': 'Len.',
+  'Larg': 'Wid.',
+  'Ep': 'Th.',
+  'Qté': 'Qty',
+  'Qt': 'Qty',
+  'Prix HT': 'Price excl. tax',
+  'Prix HT indicatif': 'Indicative price excl. tax',
+  'Prix HT au m², modifiable': 'Price per m² excl. tax, editable',
+  'Prix HT au m³, modifiable': 'Price per m³ excl. tax, editable',
+  'Prix indicatif HT au m² pour ce panneau': 'Indicative price per m² excl. tax for this panel',
+  'Prix indicatif HT au m³ de plot pour cette épaisseur': 'Indicative price per m³ of plank excl. tax for this thickness',
+  'Quantité': 'Quantity',
+  'Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur.': 'Empty quantity: unlimited stock. Several formats for the same material and thickness are used as efficiently as possible. The formats you enter are remembered in this browser.',
+  '+ Ajouter un panneau': '+ Add a panel',
+  'Supprimer ce panneau': 'Delete this panel',
+  'Bois massif : n\'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT.': 'Solid wood: not part of the nesting. The plank thickness to use is editable; the price per m³ is set in the Price column.',
+  'Épaisseur du plot (mm)': 'Plank thickness (mm)',
+  'Épaisseur du plot pour Chêne blanc': 'Plank thickness for Chêne blanc',
+  'Retirer': 'Remove',
+  'Retirer cette matière': 'Remove this material',
+  'Retirer cette matière (masque ses lignes dans la fiche de débit)': 'Remove this material (hides its lines in the cutting list)',
+  // fiche de débit
+  'Fiche de débit': 'Cutting list',
+  'Rep': 'Ref',
+  'Repère': 'Reference',
+  'Désignation': 'Description',
+  'Sens fil': 'Grain',
+  'Sens du fil': 'Grain direction',
+  'Chants': 'Edges',
+  'Observations': 'Notes',
+  'Long +': 'Len. +',
+  'Larg +': 'Wid. +',
+  'Ep +': 'Th. +',
+  'm³ / m² / ml': 'm³ / m² / lm',
+  'Longueur finie': 'Finished length',
+  'Largeur finie': 'Finished width',
+  'Épaisseur finie': 'Finished thickness',
+  'Longueur de débit': 'Cutting length',
+  'Largeur de débit': 'Cutting width',
+  'Épaisseur de débit': 'Cutting thickness',
+  'Longueur de débit : longueur finie + majoration réglée dans les paramètres': 'Cutting length: finished length + allowance set in the settings',
+  'Largeur de débit : largeur finie + majoration réglée dans les paramètres': 'Cutting width: finished width + allowance set in the settings',
+  'Épaisseur de débit : épaisseur commerciale supérieure la plus proche': 'Cutting thickness: next standard thickness up',
+  'Majoration de la longueur': 'Length allowance',
+  'Majoration de la largeur': 'Width allowance',
+  'Épaisseur finie + cette valeur : épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54…)': 'Finished thickness + this value: next standard thickness up (18, 22, 27, 34, 41, 45, 54…)',
+  'Quantités : m³ pour le massif, m² pour les panneaux, ml pour les chants': 'Quantities: m³ for solid wood, m² for panels, lm for edging',
+  'Observations : reprises telles quelles dans la fiche de débit du PDF': 'Notes: copied as-is into the PDF cutting list',
+  'Afficher ou masquer la ligne (une ligne masquée n\'apparaît ni dans le PDF ni chez les prestataires) · supprimer la ligne': 'Show or hide the line (a hidden line appears neither in the PDF nor in supplier sheets) · delete the line',
+  'Masquer cette ligne': 'Hide this line',
+  'Supprimer cette ligne': 'Delete this line',
+  'Masquer ce sous-ensemble': 'Hide this subassembly',
+  'Supprimer ce sous-ensemble': 'Delete this subassembly',
+  'Plier / déplier ce sous-ensemble': 'Collapse / expand this subassembly',
+  'Voir les éléments regroupés dans cette ligne': 'See the items grouped in this line',
+  'Sans groupe': 'No group',
+  '900 - Sans groupe': '900 - No group',
+  '+ Ajouter une pièce': '+ Add a part',
+  '+ Ajouter du massif': '+ Add solid wood',
+  'Saisir les pièces à la main': 'Enter parts by hand',
+  'Pas de sens de fil': 'No grain direction',
+  'Fil long : dans le sens de la longueur de la pièce': 'Long grain: along the length of the part',
+  'Fil court : dans le sens de la largeur de la pièce': 'Short grain: along the width of the part',
+  'Fil long : traits dans le sens de la longueur du panneau': 'Long grain: lines along the length of the panel',
+  'Fil court : traits dans le sens de la largeur du panneau': 'Short grain: lines along the width of the panel',
+  'Fil sens longueur : la longueur de la pièce suit le fil (ou le sens long du panneau)': 'Grain along length: the length of the part follows the grain (or the long side of the panel)',
+  'Fil sens largeur : la longueur de la pièce est en travers du fil (ou dans le sens de la largeur du panneau)': 'Grain along width: the length of the part runs across the grain (or along the width of the panel)',
+  'Rotation libre (rotation de 90° autorisée)': 'Free rotation (90° rotation allowed)',
+  'Sens de la pièce': 'Part orientation',
+  'fil long': 'long grain',
+  'Chants à plaquer': 'Edges to band',
+  'Côtés à plaquer, repris tels quels sur les fiches prestataires : Av et Ar = les deux côtés de la première cote (L1 / L2), G et D = les deux côtés de la seconde cote (l1 / l2).': 'Edges to band, copied as-is on supplier sheets: Fr and Bk = the two sides of the first dimension (L1 / L2), L and R = the two sides of the second dimension (w1 / w2).',
+  'Chant avant (côté de la première cote, L1)': 'Front edge (side of the first dimension, L1)',
+  'Chant arrière (côté de la première cote, L2)': 'Back edge (side of the first dimension, L2)',
+  'Chant gauche (côté de la seconde cote, l1)': 'Left edge (side of the second dimension, w1)',
+  'Chant droit (côté de la seconde cote, l2)': 'Right edge (side of the second dimension, w2)',
+  'Dupliquer': 'Duplicate',
+  'Dupliquer (autre épaisseur ou format)': 'Duplicate (other thickness or format)',
+  'Dupliquer (autre épaisseur)': 'Duplicate (other thickness)',
+  // calepinage
+  'Calepinage': 'Nesting',
+  'Plan de découpe du panneau': 'Cutting plan of the panel',
+  'Panneaux à acheter': 'Panels to buy',
+  'panneau à acheter': 'panel to buy',
+  // matériauthèque
+  'Nom du matériau': 'Material name',
+  'Densité': 'Density',
+  'Essence massive': 'Solid wood species',
+  'Essences massives': 'Solid wood species',
+  '+ Ajouter une essence': '+ Add a species',
+  '+ Ajouter une épaisseur': '+ Add a thickness',
+  'Fermer': 'Close',
+  'Liste d\'origine': 'Original list',
+  'Remet les matériaux de la liste d\'origine': 'Restores the materials of the original list',
+  'Export .sc': 'Export .sc',
+  'Ajoute ces matériaux (nom et densité) à un fichier .sc. Les prix restent dans l\'outil.': 'Adds these materials (name and density) to a .sc file. Prices stay in the tool.',
+  'Largeur du panneau (mm)': 'Panel width (mm)',
+  'Longueur du panneau (mm)': 'Panel length (mm)',
+  'Épaisseur du panneau (mm)': 'Panel thickness (mm)',
+  'Feuillus': 'Hardwoods',
+  'Résineux': 'Softwoods',
+  'Bois exotiques': 'Exotic woods',
+  'CP': 'Plywood',
+  'Mélaminés': 'Melamine boards',
+  'Panneaux 3 plis': '3-ply panels',
+  'MDF et OSB': 'MDF and OSB',
+  'Placages et chants': 'Veneers and edging',
+  'Autres panneaux': 'Other panels',
+  'Non défini': 'Undefined',
+  '€ HT/m²': '€/m² excl. tax',
+  '€ HT/m³': '€/m³ excl. tax',
+  // légende / divers
+  'Flotant': 'Floating',
+  'Sans titre': 'Untitled',
+  'aucun': 'none',
+  'stock épuisé': 'out of stock',
+  'plus grande que le panneau': 'larger than the panel',
+  // PDF
+  'Fiche de débit et calepinage': 'Cutting list and nesting',
+  'CLIENT': 'CLIENT',
+  'Matières à approvisionner': 'Materials to source',
+  'Type': 'Type',
+  'Total': 'Total',
+  'Unité': 'Unit',
+  'Ep (mm)': 'Th. (mm)',
+  'Long (mm)': 'Len. (mm)',
+  'Larg (mm)': 'Wid. (mm)',
+  'Essence': 'Species',
+  'Massif à débiter': 'Solid wood to cut',
+  'Format du panneau (mm)': 'Panel size (mm)',
+  'Utilisation': 'Usage',
+  'Pièces sur ce panneau': 'Parts on this panel',
+  'du panneau utilisé': 'of the panel used',
+  'R : pièce pivotée de 90°': 'R: part rotated by 90°',
+  'Traits : sens du fil du panneau (fixe)': 'Lines: panel grain direction (fixed)',
+  'Longueur': 'Length',
+  'Page': 'Page',
+};
+
+// motifs à nombres (applicables à un texte entier ou à chaque segment séparé par « · »)
+const EN_RULES = [
+  [/^(\d+) pièces?$/, (m, n) => `${n} part${n > 1 ? 's' : ''}`],
+  [/^Prix HT au (m[²³]) de (.+)$/, (m, u, n) => `Price per ${u} excl. tax of ${n}`],
+  [/^Épaisseur du plot pour (.+)$/, (m, n) => `Plank thickness for ${n}`],
+  [/^([\d  ,.]+) m² utilisés( ·)?$/, (m, n, d) => `${n} m² used${d || ''}`],
+  [/^(\d+) réf\.$/, (m, n) => `${n} ref.`],
+  [/^(\d+) panneaux?$/, (m, n) => `${n} panel${n > 1 ? 's' : ''}`],
+  [/^(\d+) panneaux? à acheter$/, (m, n) => `${n} panel${n > 1 ? 's' : ''} to buy`],
+  [/^([\d  ,.]+) % utilisé$/, (m, n) => `${n} % used`],
+  [/^([\d  ,.]+) m² utilisés$/, (m, n) => `${n} m² used`],
+  [/^lame ([\d,.]+) mm$/i, (m, n) => `kerf ${n} mm`],
+  [/^Lame ([\d,.]+) mm$/, (m, n) => `Kerf ${n} mm`],
+  [/^rive ([\d,.]+) mm$/i, (m, n) => `trim ${n} mm`],
+  [/^plot ([\d,.]+) mm$/, (m, n) => `plank ${n} mm`],
+  [/^sous-ens\. (.+)$/, (m, n) => `subassy ${n}`],
+  [/^sous-ensembles (.+)$/, (m, n) => `subassemblies ${n}`],
+  [/^fil (long|court)$/, (m, n) => n === 'long' ? 'long grain' : 'short grain'],
+  [/^Panneau (\d+) \/ (\d+)$/, (m, a, b) => `Panel ${a} / ${b}`],
+  [/^Page (\d+) \/ (\d+)$/, (m, a, b) => `Page ${a} / ${b}`],
+  [/^… et (\d+) autre\(s\) référence\(s\)$/, (m, n) => `… and ${n} other reference(s)`],
+  [/^(\d+) pièces? · (.+)$/, (m, n, r) => `${n} part${n > 1 ? 's' : ''} · ${r}`],
+  [/^(.+) ajouté à la matériauthèque$/, (m, a) => `${a} added to the material library`],
+  [/^« (.+) » ajouté à la matériauthèque$/, (m, a) => `“${a}” added to the material library`],
+  [/^rive ([\d,.]+) mm \(pointillés\)$/i, (m, n) => `trim ${n} mm (dotted)`],
+  [/^Dimensions majorées des pièces en panneau$/, () => 'Oversized dimensions of panel parts'],
+  [/^coupes guillotine de bord à bord, dans les deux sens(?: \(coupes dans la longueur : ([\d  ,.]+) mm max contre le guide\))?$/, (m, n) => `guillotine cuts edge to edge, in both directions${n ? ` (lengthwise cuts: ${n} mm max against the fence)` : ''}`],
+  // messages d'import et d'avertissement
+  [/^Aucune pièce trouvée dans ce fichier\.$/, () => 'No part found in this file.'],
+  [/^Fichier illisible\.$/, () => 'Unreadable file.'],
+  [/^Archive illisible\.$/, () => 'Unreadable archive.'],
+  [/^Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko\.$/, () => 'This file does not look like a project saved by Atelier Tori Noko.'],
+  [/^Ce fichier n'est pas une archive SolidCraft \(\.sc\)\.$/, () => 'This file is not a SolidCraft archive (.sc).'],
+  [/^Ce fichier ne ressemble pas à un document SolidCraft\.$/, () => 'This file does not look like a SolidCraft document.'],
+  [/^Ce fichier ne ressemble pas à un projet SolidCraft\.$/, () => 'This file does not look like a SolidCraft project.'],
+  [/^Ce \.sc ne contient pas le maillage 3D\. Ouvre-le dans SolidCraft puis enregistre-le à nouveau\.$/, () => 'This .sc file does not contain the 3D mesh. Open it in SolidCraft and save it again.'],
+  [/^FBX illisible \(type de donnée inconnu\)\.$/, () => 'Unreadable FBX (unknown data type).'],
+  [/^Ce FBX ne contient pas d'objets\.$/, () => 'This FBX contains no objects.'],
+  [/^Aucun objet maillé dans ce FBX\.$/, () => 'No mesh object in this FBX.'],
+  [/^Aucun corps visible dans ce fichier\.$/, () => 'No visible body in this file.'],
+  [/^Format de maillage inconnu \((.+)\) pour « (.+) » : cette version de SolidCraft n'est pas encore gérée\.$/, (m, a, b) => `Unknown mesh format (${a}) for “${b}”: this SolidCraft version is not supported yet.`],
+  [/^Maillage de « (.+) » illisible\.$/, (m, a) => `Mesh of “${a}” is unreadable.`],
+  [/^Matériau « (.+) » absent de la matériauthèque : classé « massif » en attendant\.$/, (m, a) => `Material “${a}” is missing from the material library: filed as “solid wood” for now.`],
+  [/^« (.+) » : épaisseur (.+) -> (.+) mm \(écart (.+) mm, au-delà de \+7\)\. Épaisseur commerciale supérieure la plus proche\.$/, (m, a, b, c, d) => `“${a}”: thickness ${b} -> ${c} mm (gap ${d} mm, beyond +7). Next standard thickness up.`],
+  [/^« (.+) » : épaisseur (.+) mm au-delà du catalogue commercial\.$/, (m, a, b) => `“${a}”: thickness ${b} mm is beyond the commercial catalog.`],
+  [/^« (.+) » n'a pas de matériau\.$/, (m, a) => `“${a}” has no material.`],
+  [/^Unité du fichier déduite des dimensions \((.+)\)\.?(.*)$/, (m, u, r) => `File unit deduced from the dimensions (${({ 'millimètres': 'millimeters', 'centimètres': 'centimeters', 'mètres': 'meters', 'pouces': 'inches' })[u] || u}).${r}`],
+  [/^(\d+) surfaces? sans épaisseur ignorées?s? : (.*)$/, (m, n, r) => `${n} surface${n > 1 ? 's' : ''} without thickness ignored: ${r}`],
+  [/^(\d+) pièces? sans préfixe numérique ni groupe \(ex\. « (.+) »\) : classées? en 900 - Sans groupe\.$/, (m, n, a) => `${n} part${n > 1 ? 's' : ''} without numeric prefix or group (e.g. “${a}”): filed under 900 - No group.`],
+  [/^Matériau « (.+) » lu comme « (.+) » \(accents perdus à l'export\)\.$/, (m, a, b) => `Material “${a}” read as “${b}” (accents lost in the export).`],
+  [/^Matériaux non définis dans le FBX : à renseigner ligne par ligne dans la fiche de débit\.$/, () => 'Materials not defined in the FBX: fill them in line by line in the cutting list.'],
+  [/^« (.+) » n'est dans aucun groupe et n'a pas de préfixe numérique \(ex\. « 100 Joue »\) : classé en 900 - Sans groupe\.$/, (m, a) => `“${a}” is in no group and has no numeric prefix (e.g. “100 Side”): filed under 900 - No group.`],
+  [/^Groupes sans numéro, numérotés automatiquement : (.*)$/, (m, r) => `Groups without a number, numbered automatically: ${r}`],
+  [/^Pièces masquées, non prises en compte : (.*)$/, (m, r) => `Hidden parts, not taken into account: ${r}`],
+  [/^Aucun panneau défini pour (.+)\.$/, (m, r) => `No panel defined for ${r}.`],
+  [/^(.+) mm : bande de plus de (.+) mm \(guide parallèle\) pour (.+) : à couper autrement\.$/, (m, a, b, c) => `${a} mm: strip wider than ${b} mm (rip fence) for ${c}: cut another way.`],
+  [/^(.+) : stock épuisé \((.+)\)\.$/, (m, a, b) => `${a}: out of stock (${b}).`],
+  [/^(.+) : plus grande que le panneau \((.+)\)\.$/, (m, a, b) => `${a}: larger than the panel (${b}).`],
+  [/^Le téléchargement est bloqué dans la page publiée\..*$/, () => 'Downloads are blocked in the published page. Open the saved Noko file on your computer (double-click) to export.'],
+  [/^Export Excel impossible : (.*)$/, (m, r) => `Excel export failed: ${r}`],
+  [/^Rien à exporter : cette fiche ne concerne que les panneaux, et ce projet est entièrement en massif\.$/, () => 'Nothing to export: this sheet only covers panels, and this project is entirely solid wood.'],
+  [/^Rien à exporter\.$/, () => 'Nothing to export.'],
+  [/^Déjà à jour : (.*)$/, (m, r) => `Already up to date: ${r}`],
+  [/^Actualisé : (.+) \(enregistré à (.+)\)$/, (m, a, b) => `Reloaded: ${a} (saved at ${b})`],
+  [/^Fichier d'origine introuvable : choisis-le à nouveau\.$/, () => 'Original file not found: choose it again.'],
+];
+
+/* ---- Langue : français ou anglais (choix mémorisé, sinon langue du navigateur) ---- */
+let LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const _trCache = new Map();
+function _trSeg(k) {
+  if (Object.prototype.hasOwnProperty.call(EN_EXACT, k)) return EN_EXACT[k];
+  for (const [re, fn] of EN_RULES) { const m = re.exec(k); if (m) return fn(...m); }
+  return undefined;
+}
+function tr(s) {   // texte français -> texte dans la langue courante (conserve les espaces de début et de fin)
+  if (LANG !== 'en' || !s) return s;
+  s = String(s);
+  const hit = _trCache.get(s); if (hit !== undefined) return hit;
+  const lead = /^\s*/.exec(s)[0], trail = /\s*$/.exec(s)[0], k = s.slice(lead.length, s.length - trail.length).replace(/\s+/g, ' ');
+  let r = k ? _trSeg(k) : undefined;
+  if (r === undefined && k) {   // texte composé : « a · b » ou « a ; b » -> on traduit chaque morceau
+    const parts = k.split(/( · |  ?;  ?)/); let any = false;
+    const out = parts.map((p, i) => { if (i % 2) return p; const t = _trSeg(p); if (t !== undefined) { any = true; return t; } return p; });
+    if (any) r = out.join('');
+  }
+  const res = (r === undefined ? s : lead + r + trail).replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)[\u202f\u00a0](?=\d{3}(?!\d))/g, '$1,');   // nombres au format anglais (les nombres sont produits au format français)
+  if (_trCache.size > 5000) _trCache.clear();
+  _trCache.set(s, res); return res;
+}
+const _ATTRS = ['title', 'placeholder', 'aria-label', 'alt', 'data-tip'];
+const _lastT = new WeakMap();   // noeud texte -> dernière valeur écrite par la traduction
+const _origT = new WeakMap();   // noeud texte -> texte français d'origine
+function trTexte(n) {
+  const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.tagName)) return;
+  let o = _origT.get(n);
+  if (o === undefined || n.data !== _lastT.get(n)) { o = n.data; _origT.set(n, o); }   // valeur nouvelle posée par l'application
+  const t = tr(o);
+  if (t !== n.data) n.data = t;
+  _lastT.set(n, n.data);
+}
+function trAttrs(el) {
+  for (const a of _ATTRS) {
+    if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+    const fr0 = el.__fr || (el.__fr = {}), last = el.__frLast || (el.__frLast = {}), v = el.getAttribute(a);
+    if (fr0[a] === undefined || v !== last[a]) fr0[a] = v;   // nouvelle valeur posée par l'application
+    const t = tr(fr0[a]); if (t !== v) el.setAttribute(a, t);
+    last[a] = t;
+  }
+}
+function trArbre(racine) {
+  if (!racine) return;
+  if (racine.nodeType === 3) { trTexte(racine); return; }
+  if (racine.nodeType !== 1) return;
+  trAttrs(racine);
+  const w = document.createTreeWalker(racine, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) { if (n.nodeType === 3) trTexte(n); else trAttrs(n); }
+}
+let _obs = null;
+function demarrerTraduction() {
+  if (_obs) return;
+  _obs = new MutationObserver(ms => {
+    for (const m of ms) {
+      if (m.type === 'childList') m.addedNodes.forEach(n => trArbre(n));
+      else if (m.type === 'characterData') trTexte(m.target);
+      else if (m.type === 'attributes') trAttrs(m.target);
+    }
+  });
+  _obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: _ATTRS });
+}
+function poserLangue(l, depart) {
+  LANG = l === 'en' ? 'en' : 'fr';
+  document.documentElement.lang = LANG; _trCache.clear();
+  trArbre(document.body);   // restitue ou traduit tout le texte déjà affiché
+  const b = document.getElementById('btn-lang'); if (b) { b.setAttribute('aria-checked', LANG === 'en'); b.dataset.l = LANG; }
+  if (!depart) { try { localStorage.setItem('tori-lang', LANG); } catch (e) {} if (typeof tout === 'function') tout(); }
+}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lien-legal');if(a&&document.documentElement.lang==='en')a.href='https://www.ateliertori.com/en/legal-notice';},true);
 const VERSION = 'bêta';   // version du projet, affichée à côté du titre et dans l'onglet
 (() => {   // onglet du navigateur : titre avec la version, favicon = logo Tori (blanc sur fond bleu nuit)
   document.title = 'Atelier Tori | Noko';
@@ -2053,7 +2425,7 @@ function accueil() {
       <button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>
     </div></div></div>
     <p class="beta">Outil en cours de développement : des bugs sont possibles. <button type="button" data-act="retours">Un retour&nbsp;? Dis-le-nous sur GitHub</button></p>
-    <footer class="site-footer"><p><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></p></footer></div>`;
+    <footer class="site-footer"><p><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></p></footer></div>`;
 }
 
 /** Sens du fil de chaque pièce (clé « sous-ensemble|désignation ») : 'L' = dans la longueur de la pièce, 'W' = dans sa largeur, d'après son placement sur un panneau à fil. */
@@ -2251,7 +2623,7 @@ const PW = 842, PH = 595, MG = 30;                    // A4 paysage en points
 const FONTES = [{ b64: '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NTMVNhYWFRQGBiNcIyEhIzE4JjohHzYj/v01GBgWF3hGARUsIB8tGAAAAAoAfgADAAEECQABABYAAAADAAEECQACAA4AFgADAAEECQAEACYAJAADAAEECQAGACIASgADAAEECQEIABgAbAADAAEECQEJAAwAhAADAAEECQENAA4AFgADAAEECQEUAAgAkAADAAEECQEaAAwAmAADAAEECQEbAAoApABEAE0AIABTAGEAbgBzACAAOQBwAHQAUgBlAGcAdQBsAGEAcgBEAE0AIABTAGEAbgBzACAAOQBwAHQAIABSAGUAZwB1AGwAYQByAEQATQBTAGEAbgBzAC0AOQBwAHQAUgBlAGcAdQBsAGEAcgBPAHAAdABpAGMAYQBsACAAcwBpAHoAZQBXAGUAaQBnAGgAdAAxADQAcAB0AEkAdABhAGwAaQBjAFIAbwBtAGEAbgADAAAAAAAA/5wAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAf//AA8AAQAAAAwAAAAAAAAAAgAWAAEACAABAAoAEgABABQAFAABABYAGgABABwAHQABAB8AKAABACsAMwABADUANQABADcAQQABAEMARQABAEcASwABAE0ATwABAFEAVAABAFYAVwABAFkAYgABAGYAZwABAGkAbgABAHAAcAABAHIAdQABALcAtwABALkAugABALwAvAABAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAAAAQAAAAoAJgAoAAJERkxUAA5sYXRuABgABAAAAAD//wAAAAAAAAAAAAAAAAABAAEACAADAAAAFAADAAAALAACb3BzegEIAAB3Z2h0AQkAAWl0YWwBGgACAAYAEgAiAAEAAAAAARQADgAAAAMAAQACAQ0BkAAAArwAAAADAAIAAgEbAAAAAAABAAAAAA==', w: {32:[138,266],33:[145,250],34:[171,291],35:[152,804],36:[185,580],37:[204,786],38:[174,734],39:[172,159],40:[159,373],41:[160,373],42:[151,480],43:[189,550],44:[141,182],45:[155,541],46:[140,198],47:[153,392],48:[120,684],49:[121,312],50:[122,576],51:[123,591],52:[124,607],53:[125,610],54:[126,628],55:[127,534],56:[128,608],57:[129,628],58:[142,202],59:[143,227],60:[195,550],61:[193,550],62:[194,550],63:[147,524],64:[173,1005],65:[1,664],66:[9,603],67:[10,717],68:[12,688],69:[14,565],70:[19,535],71:[20,758],72:[21,681],73:[22,234],74:[27,501],75:[28,584],76:[29,527],77:[30,841],78:[31,691],79:[33,774],80:[41,580],81:[43,774],82:[44,594],83:[45,580],84:[46,561],85:[47,655],86:[52,669],87:[53,968],88:[54,603],89:[55,580],90:[57,541],91:[163,314],92:[154,392],93:[164,314],94:[202,622],95:[158,660],96:[221,213],97:[58,544],98:[66,626],99:[67,572],100:[69,627],101:[71,568],102:[76,340],103:[77,558],104:[78,575],105:[79,240],106:[85,243],107:[86,504],108:[87,223],109:[88,891],110:[89,574],111:[91,593],112:[99,626],113:[101,627],114:[102,370],115:[103,502],116:[105,392],117:[106,573],118:[111,527],119:[112,763],120:[113,496],121:[114,556],122:[117,458],123:[161,427],124:[181,234],125:[162,427],126:[200,550],160:[139,266],161:[146,250],162:[183,572],163:[187,601],164:[184,533],165:[188,602],166:[182,234],167:[176,586],168:[220,306],169:[177,794],170:[118,478],171:[169,452],172:[201,550],174:[178,504],175:[223,381],176:[180,343],177:[198,550],178:[135,330],179:[136,330],180:[222,213],181:[203,584],182:[175,587],183:[149,198],184:[224,228],185:[134,204],186:[119,458],187:[170,452],188:[132,706],189:[131,745],190:[133,812],191:[148,524],192:[5,664],193:[2,664],194:[3,664],195:[7,664],196:[4,664],197:[6,664],198:[8,912],199:[11,717],200:[18,565],201:[15,565],202:[16,565],203:[17,565],204:[26,234],205:[23,234],206:[24,234],207:[25,234],208:[13,709],209:[32,691],210:[37,774],211:[34,774],212:[35,774],213:[39,774],214:[36,774],215:[191,550],216:[38,776],217:[51,655],218:[48,655],219:[49,655],220:[50,655],221:[56,580],222:[42,580],223:[104,659],224:[62,544],225:[59,544],226:[60,544],227:[64,544],228:[61,544],229:[63,544],230:[65,914],231:[68,572],232:[75,568],233:[72,568],234:[73,568],235:[74,568],236:[84,223],237:[81,223],238:[82,223],239:[83,223],240:[70,619],241:[90,574],242:[95,593],243:[92,593],244:[93,593],245:[97,593],246:[94,593],247:[192,550],248:[96,597],249:[110,573],250:[107,573],251:[108,573],252:[109,573],253:[115,556],254:[100,626],255:[116,556],338:[40,1114],339:[98,979],8211:[156,669],8212:[157,873],8216:[167,210],8217:[168,210],8220:[165,367],8221:[166,367],8226:[150,360],8230:[144,566],8364:[186,771],8482:[179,772],8594:[205,780],8722:[190,550],8776:[199,550],8804:[197,550],8805:[196,550]}, asc: 992, desc: -310, cap: 700, bbox: [-27, -260, 1057, 967] }, { b64: 'AAEAAAAPAIAAAwBwR0RFRgbwBw8AAEDMAAAAlEdQT1NEdkx1AABBYAAAACBHU1VCuPq49AAAQYAAAAAqT1MvMmGQ9s0AAAF4AAAAYFNUQVRXFD/3AABBrAAAAFpjbWFw8/b2twAABVwAAAIkZ2FzcAAAABAAAEDEAAAACGdseWbv//LxAAAJRAAANiRoZWFkKsWhJgAAAPwAAAA2aGhlYQfeAqQAAAE0AAAAJGhtdHjRXyUqAAAB2AAAA4Rsb2NhoZmvfQAAB4AAAAHEbWF4cADvAKAAAAFYAAAAIG5hbWUcKTrbAAA/aAAAATxwb3N0/58AMgAAQKQAAAAgAAEAAAAEAQZOUifyXw889QADA+gAAAAA4HkgcAAAAADnNzwH/+P++AQYA84AAAAGAAIAAAAAAAAAAQAAA+D+ygAABE//4/6pBBgAAQAAAAAAAAAAAAAAAAAAAOEAAQAAAOEAVQAGAEkABAABAAAAAAAAAAAAAAAAAAMAAQAEAkACWAAFAAACigJYAAAASwKKAlgAAAFeADIBLwAAAAAAAAAAAAAAAIAAAAcAAABKAAAAAAAAAABHT09HAMAAICJlA+D+ygAAA/QBNgAAAAEAAAAAAfgCvAAAACAAGAIeAEcCuAAZArgAGQK4ABkCuAAZArgAGQK4ABkCuAAZA6cAGQJ0AEcC3AAuAtwALgK9AEcCzAAGAkIARwJCAEcCQgBHAkIARwJCAEcCJgBHAwQALgLAAEcBBQBHAQUAEAEF//IBBf/vAQUAEAIRAB0CeQBHAiUARwNpAEcCzgBHAs4ARwMNAC4DDQAuAw0ALgMNAC4DDQAuAwkAHAMNAC4ETwAuAlwARwJcAEcDDQAuAmwARwJVAC0CSwAcAqQAQAKkAEACpABAAqQAQAKkAEACtwARA+sAGgKKACECagAQAmoAEAI3ADACPgAzAj4AMwI+ADMCPgAzAj4AMwI+ADMCPgAzA6cAMwKGAEMCVAAyAlQAMgKGADICegAyAlAAMgJQADICUAAyAlAAMgJQADIBagAUAkkAKgJdAEMBCAA4AP4AQwD+AA0A/v/vAP7/7AD+AA0BCf/jAiwAQwD+AEMDngBDAlwAQwJcAEMCXQAyAl0AMgJdADICXQAyAl0AMgJTACACXQAyA9EAMgKGAEMChgBDAoYAMgGNAEMCCwAoArgARAGlACACXAA8AlwAPAJcADwCXAA8AlwAPAIqABMDIwATAiUAFAJOABQCTgAUAk4AFAHhACIB8gAzAd4AMgK6AC4BXAAfAkEANgJXADECfgArAmoAQQJ5ADMCGAAcAnEAPQJ5ADwB6f/2A0QAGQMfABkDewAVAOQAGQFgACEBXAAVAVUAGQD0AAAA9AAAAOwAKwDjABEA7wArAQcAHQKMACsBIwBGASMARgIWACECFgAqAOwAKwF7ADkB9wBEA0kAJAGhABgBoQAYAjUASwKwAEwDiQBMAsIATAGLAC4BiwAhAcoAVgHKADwBZgBHAWYAOAGsAB4BrAAeAPIAHgDyAB4B7wAqAe8AMgFYACcAugAnBAoATAL/ACkCeQAhAmAALQMUAC4B/AAvAzIAGwFlACYBBQBHAQUARwJUADICKAA/AlUALQMQABYCbAAqAnwAGQI7AC0COwBOAjsAWAI7AEoCOwBLAjsAYAI7AGACOwBfAjsAXwI7ACgCOwAmAjsAJgI7//cClQAkAmUAQwNkACoDDAAqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSQARAOQAAADkAAABiwANAP8AAAAAAAIAAAADAAAAFAADAAEAAAAUAAQCEAAAACQAIAAEAAQALwA5AH4ArAD/AVMgFCAZIB0gIiAmIKwhIiGSIhIiSCJl//8AAAAgADAAOgCgAK4BUiATIBggHCAiICYgrCEiIZIiEiJIImT//wAAAEgAAAAAAAAAAOCJ4I/gieB04GrgDt+R3zverN5/AAAAAQAkAAAAQADIAOABggAAAAAAAAAAAAAAAAAAAAAAAAAAAXAAAACKAJEAqwCYALkAzACuAKwAnwCgAJcAvQCNAJsAjACZAI4AjwDDAMEAwgCTAK0AAQAJAAoADAAOABMAFAAVABYAGwAcAB0AHgAfACEAKQArACwALQAuAC8ANAA1ADYANwA5AKMAmgCkAMoAngDdADoAQgBDAEUARwBMAE0ATgBPAFUAVgBXAFgAWQBbAGMAZQBmAGcAaQBqAG8AcABxAHIAdQChALUAogDIAIsAkgC3ALsAuAC8ALYAsADcALEAdgCpAMkAsgDfALQAxgCHAIgA3gDLAK8AlQDgAIYAdwCqAIQAgwCFAJQABQACAAMABwAEAAYACAALABIADwAQABEAGgAXABgAGQANACAAJQAiACMAJwAkAL8AJgAzADAAMQAyADgAKgBoAD4AOwA8AEAAPQA/AEEARABLAEgASQBKAFQAUQBSAFMARgBaAF8AXABdAGEAXgDAAGAAbgBrAGwAbQBzAGQAdAAoAGIAxQDEAAAAFAAvADsARwBTAF8AawB3AJoA0gEAAQwBLwFaAXABfAGIAZQBoAG0AeoCBAIQAhsCJgIxAjwCWwJ1AoQCoAK3AsMC9QMBAw0DGQMlA14DagOtA9AD9AQuBFkEowS0BNgE5ATwBPwFCAUcBToFVAVpBXUFiwXQBdwF6AX0BgAGDAYXBoIGugbrBvcHLwd0B6wHuAfEB9AH3Af5CGkIjQipCLUIwAjLCNYI4QkICSEJLQlnCYsJlwnJCdUJ4QntCfkKMgo+CpwK1AsLC0QLXwulC/MMEgw2DEIMTgxaDGYMeQyZDLEMyAzUDOAM9g0oDVoNjA2cDcoOEA4rDmQOrw7BDw8PWg9oD3gPiA+YD6kP0hAPECgQKBAoED4QSxBXEGMQcxCQEK0Q6REnET0RWRF7EZ0RqxG4EcARzBHYEeQSBRIlEmoSrhK/EtAS5BL4EwUTEhMsE0QTVxNkE9sUMhRQFMoVIxV0FZgVxBXRFeUWIRZvFr8W+hc2F18Xchd+F5cXwxfWF+YX9hgMGCMYPBhIGHAYfxiSGLcZHRk2GVsZaRl3GYYZrBnQGfAaFRojGjEaQBpmGooaqhrPGtca5RryGxIAAgBHAAAB2AK8AAMABwAAcxEhESUhESFHAZH+tQEF/vsCvP1EOQJKAAIAGQAAAp8CvAAHAAsAAHMBMwEjAzEDJzchFxkBAIYBAH/FxQsgAVkgArz9RAIw/dClX18A//8AGQAAAp8DtgYmAAEAAAAHANcA6gAA//8AGQAAAp8DlAYmAAEAAAAHANgAzAAA//8AGQAAAp8DeQYmAAEAAAAHANUAyQAA//8AGQAAAp8DtgYmAAEAAAAHANYA6gAA//8AGQAAAp8DzgYmAAEAAAAHANkA7AAA//8AGQAAAp8DagYmAAEAAAAHANoAtwAAAAIAGQAAA3ACvAAPABMAAHMBIRUhFTMVIxUhFSERMQE3NyEVGQF+Adn+7vT0ARL+dv61CzIBRwK8X8xc1l8CX/2hjl1dAAADAEcAAAJIArwAEwAcACUAAHMRITIWFhUUBgYHNx4CFRQGBiMnMzI2NTQmIyM1MzI2NTQmIyNHARJKYzIuSywPL0ssNWZKpJI7QkQ7kIk6PDw7iAK8LlE1NUgmBAsBME0vN1cxYjgyMjtbNS8uNQAAAQAu//QCrgLIAB0AAEUiJiY1NDY2MzIWFyMmJiMiBgYVFBYWMzI2NzMGBgF+aJdRUZdofZ4VhA5WSUJfMzNfQklWDoQUnwxbo2tso1x7cDtEPXNPT3E9Pzhqef//AC7++AKuAsgGJgAKAAAABwDbARz//gACAEcAAAKPArwACgAVAABzETMyFhYVFAYGIyczMjY2NTQmJiMjR+J6n01Nn3pqZFtpLS1pW2QCvFadbGqdVmY7b01Obz0AAwAGAAACngK8AAMADgAZAABTNSEVAREzMhYWFRQGBiMnMzI2NjU0JiYjIwYBe/7U4nqgTU2gempkW2otLWpbZAEqZ2f+1gK8Vp1sap1WZjtvTU5vPQABAEcAAAILArwACwAAcxEhFSEVIRUhFSEVRwHE/rQBLv7SAUwCvGHJX9Jh//8ARwAAAgsDtgYmAA4AAAAHANcAtwAA//8ARwAAAgsDlAYmAA4AAAAHANgAmQAA//8ARwAAAgsDeQYmAA4AAAAHANUAlQAA//8ARwAAAgsDtgYmAA4AAAAHANYAtwAAAAEARwAAAgYCvAAJAABzESEVIRUhFSERRwG//rkBC/71ArxhzV/+0QABAC7/9ALKAsgAJAAARSImJjU0NjYzMhYXIyYmIyIGBhUUFhYzMjY3IzUhESMnMQ4CAXhjlVJUnWx6oRiHD1hGR2U1NWJCYmQJtQEubgoXPFEMWqFsa6VddWg0Oj1zT09yO25YW/6BYCIxGQADAEcAAAJ5ArwAAwAHAAsAAGERMxEhETMRAzUhFQIBeP3OeBIBawK8/UQCvP1EATRiYgAAAQBHAAAAvwK8AAMAAHMRMxFHeAK8/UT//wAQAAAA9AO2BiYAFgAAAAYA1xAA////8gAAARMDlAYmABYAAAAGANjyAP///+8AAAEWA3kGJgAWAAAABgDV7wD//wAQAAAA9AO2BiYAFgAAAAYA1hAAAAEAHf/0AcsCvAASAABXIiYmNTMUFhYzMjY2NREzERQG+UNjNngUKyIiKBN4cQwzYUUhMhsaLx8B9f4LZm0AAQBHAAACYgK8AAsAAHMRMxEBMwEBIwMHFUd4AQiV/v0BCZLMRQK8/t8BIf7q/loBSkv/AAEARwAAAfcCvAAFAABzETMRIRVHeAE4Arz9ol4AAAEARwAAAyICvAAPAABzETMTMRMzESMRMQMjAzERR47g3o94xl7HArz+PAHE/UQB7v50AYv+EwAAAQBHAAACiAK8AAsAAHMRMwExETMRIwExEUd4AVF4eP6vArz+BgH6/UQB+f4H//8ARwAAAogDagYmAB8AAAAHANoAwgAAAAIALv/0At8CyAAPAB8AAEUiJiY1NDY2MzIWFhUUBgYnMjY2NTQmJiMiBgYVFBYWAYZlm1hYm2VnnFZWnGZDZDY2ZENDZDc3ZAxbo2xro1xco2tso1tsPXJPT3I9PXJPT3I9AP//AC7/9ALfA7YGJgAhAAAABwDXARUAAP//AC7/9ALfA5QGJgAhAAAABwDYAPcAAP//AC7/9ALfA3kGJgAhAAAABwDVAPMAAP//AC7/9ALfA7YGJgAhAAAABwDWARUAAAADABz/9ALtAsgAAwATACMAAHMBMwEXIiYmNTQ2NjMyFhYVFAYGJzI2NjU0JiYjIgYGFRQWFhwCXXT9pPVmm1dXm2Znm1dXm2dEYzc3Y0RDYzg4YwK8/UQMW6Nsa6NcXKNrbKNbbD1yT09yPT1yT09yPf//AC7/9ALfA2oGJgAhAAAABwDaAOIAAAACAC7/9AQYAsgAHQAtAABFIi4CNTQ+AjMyFhc1IRUhFSEVIRUhFSE1DgInMjY2NTQmJiMiBgYVFBYWAYNJfVwzM1x8SUZ7JwGu/soBGP7oATb+UhpJVydAZTw8ZUA/Zjs7Zgw0YYRRUIVgNTg0YGHJX9JhXiIwGGw9ck9Pcj09ck9Pcj0AAAIARwAAAjsCvAAMABUAAHMRMzIWFhUUBgYjIxERMzI2NTQmIyNH/FRuNjRuVoR9Rz4+R30CvDlgPjphO/7xAXE/NTc+AAACAEcAAAI7ArwADgAXAABzETMVMzIWFhUUBgYjIxU1MzI2NTQmIyNHeIVUbTY0bVaFf0U+PkV/AryJOGA9OmA6ius+NTY9AAADAC7/lwLfAsgAAwATACMAAEUDMxMlIiYmNTQ2NjMyFhYVFAYGJzI2NjU0JiYjIgYGFRQWFgIy+Yr9/sZlm1hYm2VnnFZWnGZDZDY2ZENDZDc3ZGkBhv56XVujbGujXFyja2yjW2w9ck9Pcj09ck9Pcj0AAAMARwAAAj0CvAAMABAAGQAAcxEzMhYWFRQGBiMjETMDMxMBMzI2NTQmIyNH+1NtNTRuVoD1k4Ka/oJ7Qz8+RHsCvDlfPDhgOv7qATX+ywFvQTU0PwAAAQAt//QCJwLIADIAAEUiJiYnMxQWFjMyNjY1NC4CJyYmNTQ2NjMyFhYXIy4CIyYGBhUUHgIXHgIVFAYGATJMdkIBfyE7KiQ1HR82RidTVDppRUZpPQGAARoxIx4vGxkwQCY0VTI4bAw2ZEUjNyAXKx0hKx4XDRxXST1YMTJZPhotHQEVJx0cJRkWDRExTj42XTkAAAEAHAAAAi8CvAAHAABzESM1IRUjEerOAhPOAlthYf2lAAABAED/9AJkArwAFQAARSImJjURMxEUFhYzMjY2NREzERQGBgFQTHtJeCZFLzBFJXhKfgw8fF4Bsv5NOUolJUo5AbP+Tl58PP//AED/9AJkA7YGJgAvAAAABwDXAN8AAP//AED/9AJkA5QGJgAvAAAABwDYAMEAAP//AED/9AJkA3kGJgAvAAAABwDVAL4AAP//AED/9AJkA7YGJgAvAAAABwDWAN8AAAABABEAAAKmArwABwAAYQEzEzETMwEBEv7/gcnMf/7+Arz9vwJB/UQAAQAaAAAD0gK8AA8AAHMDMxMxEzMTMRMzAyMDMQPUuoCDmIWThIG/jpCUArz9zQIz/cwCNP1EAhL97gAAAQAhAAACaQK8AA0AAHMTAzMXMTczAxMjJzEHI9rcip+TiNreiqGTAWIBWvv7/qH+o/7+AAEAEAAAAlsCvAAJAABzNQMzEyMTMwMV+emIqxqrh+r8AcD+nAFk/kD8//8AEAAAAlsDtgYmADcAAAAHANcAwwAAAAEAMAAAAgcCvAAJAABzNQEhNSEVASEVMAFK/rgB0/60AU5cAftlXP4FZQAAAgAz//QCAQIEACEAMAAAVyImJjU0NjYzMzQmJiMiBgcjPgIzMhYWFREjJzEOAycyPgI3NSMiBgYVFBYW6z5SKDFgRn8WLiQpOgd2BjxjO0dkNWYMCh8oMwUdLSESA28jLhQUJgwqRikwRicoNRolJjZNKzFbQP7IURQiGQ5fFScwGwIRIBUVHhD//wAz//QCAQLxBiYAOgAAAAcA0ACpAAD//wAz//QCAQLNBiYAOgAAAAcA0QCLAAD//wAz//QCAQKxBiYAOgAAAAcAzgCHAAD//wAz//QCAQLxBiYAOgAAAAcAzwCpAAD//wAz//QCAQMWBiYAOgAAAAcA0gCrAAD//wAz//QCAQKzBiYAOgAAAAYA03AAAAMAM//0A3sCBAA1AEMASwAAVyImJjU0NjYzMzQmJiMiBgcjPgIzMhYXNjYzMhYWFRQUByEeAjMyNjczDgIjIiYnDgInMjY2NzUjIgYGFRQWFiUzJiYjIgYG8z9WKzBfRYQVLiQmOQZ3BjxhOT5aGyFbNkpsPAL+jAMkOiEtOA53DUBfPEJqIRQ7Sh8kNyMFcSMtFBQlARz8A0UyHzcmDCpGKjBHJig0GiUkNU0qKCQkKEJvRQoYDSw9HyoiMVAuODAeMBpfIzwjCREgFBYfEdk4Phs0AAACAEP/9AJVAtAAFAAkAABFIiYmJzEHIxEzETY2MzIWFhUUBgYnMjY2NTQmJiMiBgYVFBYWAWMoQDAQDWt4GFI9R20/Pm1gKkIlJUIqK0ElJUEMFSUYRgLQ/t4lMUV3TUt4RGgpRzAvSCgoSC8wRykAAQAy//QCIwIEAB8AAEUiJiY1NDY2MzIWFyMmJiMiBgYVFB4CMzI2NjczBgYBMkp1QUF1S16AEn4KPyslPSMUJTAcHS8hB34SgAxDd0xPd0RjViYsJkgzJzwpFhMmGlRlAP//ADL++AIjAgQGJgBDAAAABwDUANj//gACADL/9AJEAtAAFAAkAABFIiYmNTQ2NjMyFhcRMxEjJzEOAicyNjY1NCYmIyIGBhUUFhYBI0ZuPT5vRjlVGXhsDBAuQBIrQiQkQispQiUlQgxEeExMd0UrJwEe/TBJFicYaClILy9IKChILy9IKQAAAwAy//QCSALFABkAKQAtAABFIiYmNTQ2NjMyFhcuAyczHgMVFAYGJzI2NjU0JiYjIgYGFRQWFgM1JRUBOk14Q0J1SilIHg0kLjUfcjVMLxdHekonQicnQicoQSgoQhoBIwxFdUpLdUIXGiFBPjkaLWhtbTNahEhmJkcxMUYmJkYxMUcmAcFKYEoAAQAy//QCJAIEACUAAEUiJiY1NDY2MzIWFhUUFAchNSEmJiMiBgYVFRQWFjMyNjczDgIBL0tyQD9zTEpuPAL+ZgEjAkY0JT4kIz0mKjcNeg5AXgxBdk1QeERCb0UKGA1NNz8iQzMdL0QjJB4vSysA//8AMv/0AiQC8QYmAEcAAAAHANAAugAA//8AMv/0AiQCzQYmAEcAAAAHANEAnAAA//8AMv/0AiQCsQYmAEcAAAAHAM4AmQAA//8AMv/0AiQC8QYmAEcAAAAHAM8AugAAAAIAFAAAAUYC0AAMABAAAHMRNDY2MzMVIyIGFREDNSEVXCdKMzwqIR3AATICLzpHIGYbIf3SAZNlZQAEACr/GAIiAgQALQA9AEkATQAARSImJjU0NjY3FwYGFRQWFjMyNjY1NCYnLgMnNTcXBzceAxceAhUUBgYDIiYmNTQ2NjMyFhYVFAYGJzI2NTQmIyIGFRQWNyczFQEXR2s7Hz8xNTAmITkkIzQdKj41UDkoDWlZdh8KFSE2K0NUKDFkTj9bMDBbPz9aMDBaPys0NCsrNjZ+F8/oI0c1HzszEzoRMBkaIxITIhgeJQQEDxQZDRduHXM6BwwJCAQFJkAtLE4yAX8xUzIzUjIyUjMyUzFdLisrLS0rKy6sWEsAAAEAQwAAAiEC0AAWAABzETMRMTY2MzIWFhURIxE0JiMiBgYVEUN4GVY2PlYtdzc4JDoiAtD+2ikxM2NK/twBGUFEI0Ev/vUAAAIAOAAAANAC1QADAA8AAHMRMxEDIiY1NDYzMhYVFAZIeDwhKyshISsrAfj+CAJIKR4fJycfHikAAQBDAAAAuwH4AAMAAHMRMxFDeAH4/gj//wANAAAA8QLxBiYAUAAAAAYA0A0A////7wAAARACzQYmAFAAAAAGANHvAP///+wAAAETArEGJgBQAAAABgDO7AD//wANAAAA8QLxBiYAUAAAAAYAzw0AAAL/4/8kANIC1QAMABgAAEc1MzI2NREzERQGBiMTIiY1NDYzMhYVFAYdKSIceChJM2kiKioiISoq3GYbIQIy/c06RyADJCkeHycnHx4pAAIAQwAAAh4C0AAGAAoAAGEDNzMDNQEhETMRAYjfyI/5ARf+JXgBFOT+613+wALQ/TAAAQBDAAAAuwLQAAMAAHMRMxFDeALQ/TAAAQBDAAADYgIEACgAAHMRMxcxNjYzMhYWFzE2NjMyFhYVESMRNCYjIgYGFREjETQmIyIGBhURQ2oKGE8zJj0vDxxaNT9YLnc0MyM1Hnc0NCE1HgH4RSYrFCgeKjAzY0j+2gEaQEQiQS/+9AEaQEQiQS/+9AABAEMAAAIgAgQAFgAAcxEzFzE2NjMyFhYVESMRNCYjIgYGFRFDagkXVjs9Vi94ODckOSEB+FQsNDNiSf7aARs/RCJBLv7zAP//AEMAAAIgArMGJgBZAAAABwDTAJgAAAACADL/9AIrAgQADwAfAABFIiYmNTQ2NjMyFhYVFAYGJzI2NjU0JiYjIgYGFRQWFgEuSHNBQnNISHNBQnNIJDskIzskIzwkJDsMQ3dNT3dDQ3ZPT3ZDZyRINTVHJCRHNTVIJAD//wAy//QCKwLxBiYAWwAAAAcA0AC9AAD//wAy//QCKwLNBiYAWwAAAAcA0QCfAAD//wAy//QCKwKxBiYAWwAAAAcAzgCbAAD//wAy//QCKwLxBiYAWwAAAAcAzwC9AAAAAwAg//QCMwIEAAMAEwAjAABzATMBFyImJjU0NjYzMhYWFRQGBicyNjY1NCYmIyIGBhUUFhYgAbJh/k6nR3NCQ3NISHJCQnNIJDskIzskIzwkJDoB+P4IDEN3TU93Q0N2T092Q2ckSDU1RyQkRzU1SCT//wAy//QCKwKzBiYAWwAAAAcA0wCEAAAAAwAy//QDpQIEACcANwA/AABFIiYmNTQ2NjMyFhc2NjMyFhYVFAYHIR4CMzI2NzMOAiMiJicGBicyNjY1NCYmIyIGBhUUFhYlISYmIyIGBgEuSHNBQnNIPWEeIWU/S209AQL+hwIlOyQtOg13DEFgPT9lIR9hPSQ7JCM7JCM8JCQ7ASEBAANGMyE4JgxDdk9Od0MxLi0yQm9FChgNLD0fKiIxUC4xLCwxZyRINTVHJCRHNTVIJNE3Pxs0AAACAEP/JAJVAgQAFAAkAABXETMXMT4CMzIWFhUUBgYjIiYnERMyNjY1NCYmIyIGBhUUFhZDaw0QLUEqR20+P21GOVUajypCJSVCKitBJSVB3ALUSRYnGEZ3TEx3RCso/t0BOChILzBIKChILzBHKQAAAgBD/yQCVQLQABMAIwAAVxEzET4CMzIWFhUUBgYjIiYnERMyNjY1NCYmIyIGBhUUFhZDeBAtQCtHbT4/bUY5VRqPKkIlJUIqK0ElJUHcA6z+3xYnGEV4TEx3RCso/t0BOChILzBIKChILzBHKQACADL/JAJEAgQAFAAkAABFEQYGIyImJjU0NjYzMhYWFzE3MxEBMjY2NTQmJiMiBgYVFBYWAcwYUzxHbj4+b0YnPzARDGz++CtCJCRCKylCJSVC3AElJDFFd0xMd0UVJRlH/SwBOClILzBHKChILy9IKQABAEMAAAF2AgQAEAAAcxEzFzE+AjMVIyIOAhUVQ2sLEjZJLCoeNicWAfheIS8afw8hOSvxAAABACj/9AHbAgQALwAARSImJiczHgIzMjY2NTQmJicuAzU0NjYzMhYXIyYmIyIGFRQWFhceAhUWBgYBDENjOQV4BRotHx4mEhoxIiRDNR8vWT5YaQlyBS4mJykZMCM4VjIBM1wMK00yFSMUERwQGBoPBwcVIDIkLEYpUUkcHx0YDxkRCAseOjUwSikAAAEARP/2ApcC3AA3AABFIiYnMxYWMzI2NTQmJyYmNTQ+AzU0JiMiBhURIxE0NjYzMhYWFRQOAxUUFhYXFhYVFAYGAdBacgpyBDMrKConNlBHGicmGj41QT53O3BQSWc2GiYnGRAtKkpBMVkKYVcrMyUhHygSHDstHSUcGiEXJy5HPv4NAf5BZDkuTy8hLB4YGBAMFhYOG0w6MkwqAAEAIAAAAXcCfQAUAABhIiYmNTUjNTM3MxUzFSMVFBYzMxUBHjNLKlZWDmqJiSEnPiBKP+plhYVl6iYdZgAAAQA8//QCGQH4ABYAAFciJiY1ETMRFBYzMjY2NREzESMnMQYG/j1XLng3OCQ5IXhqCRdXDDFjSQEn/uVBQyJBLwEN/ghULDT//wA8//QCGQLxBiYAagAAAAcA0AC3AAD//wA8//QCGQLNBiYAagAAAAcA0QCZAAD//wA8//QCGQKxBiYAagAAAAcAzgCVAAD//wA8//QCGQLxBiYAagAAAAcAzwC3AAAAAQATAAACFwH4AAcAAHMDMxMxEzMDzbp+hYV8ugH4/noBhv4IAAABABMAAAMQAfgADwAAcwMzEycTMxMjEzMDIwMzA6eUd2cWc4Z0Fmd3lHx7GXsB+P5iAQGd/mMBnf4IAav+VQAAAQAUAAACEgH4AA0AAHM3JzMXMTczBxcjJzEHFLKygX5+gbKygX5+/Py3t/z8t7cAAQAU/yQCOgH4AAkAAFcTIwMzEzETMwGAex7Jg5aOf/7F3AEUAcD+qgFW/SwA//8AFP8kAjoC8QYmAHIAAAAHANAAtQAA//8AFP8kAjoCsQYmAHIAAAAHAM4AlAAAAAEAIgAAAbYB+AAJAABzNQEhNSEVASEVIgEF/v8Bi/74AQ1hATNkYf7MYwAAAgAzAVwBtgLGABMAIAAAUyImJjU0NjYzMhYXNzMRIycxBgYnMjY2NTQmIyIGFRQW3DBNLCxLLzBAEAhVVQgPQBUcLRs6Kig6OgFcLVI2N1EtJBw6/qE6HCNJGTEiNDg5MzQ4AAIAMgFcAawCyAAPAB8AAFMiJiY1NDY2MzIWFhUUBgYnMjY2NTQmJiMiBgYVFBYW7jhVLzBVODhWLzBWOBorGhorGhoqGRkqAVwuUzY2Ui0tUjY2Uy5KGTAjJTAZGTAlIzAZAAACAC7/9AKMAsgADwAfAABFIiYmNTQ2NjMyFhYVFAYGJzI2NjU0JiYjIgYGFRQWFgFeX4hJSYhfXodJSYdfNVItLVI1NVItLVIMW6NsbKNbW6NsbKNbbD1yT09yPT1yT09yPQAAAQAfAAABFgK8AAYAAHMRBzU3MxGbfKxLAjMgXUz9RAABADYAAAIYAsgAHwAAczU+AzU0JiYjIgYGFSM+AjMyFhYVFA4DByEVNkN6YjgWLycmNRp0Aj5qQkdkNiM+TVImATlXNWpoZC4eNCAiOSRMZjM0XkAvW1VPRx5jAAEAMf/0AhoCyAAxAABFIiYmJzMeAjMyNjY1NCYmIyM1MzI2NTQmIyIGByM+AjMyFhYVFAYGBx4CFRQGBgEqRHBDAnYBHzopJzccJkIqNDQ3RjUxMzsDdgM7ZkRHYjMeMyInPSM3awwxZU0jOSEeNCAnMxpjMzEpMjwsP10yMlQyJ0ArCgguRy85YToAAgArAAACXAK8AAoADgAAYTUhNQEzETMVIxUlMxExAYb+pQFKiF9f/q/hhWAB1/4yaYXuAUoAAQBB//QCNQK8ACUAAEUiJiYnMxYWMzI2NjU0JiYjIgYHIxMhFSEHNjYzMh4CFRQOAgE9S20+BnUJSDYpOiEhOiYvQw90OgGC/tggF0wxN1Q6HSRBWww1XTssOydDKitAIysgAYtprRkfJkJXMDZbRCYAAgAz//QCPQLIACMAMwAARSIuAjU0NjYzMhYWFyMmJiMiBgYHFBQVPgIzMhYWFRQGBicyNjY1NCYmIyIGBhUUFhYBSk5rQB5Ce1dIYzgGcAk/Mi1GKAMQNkcpO2U/PG5QJzwjIz0nJj0kJD0MOmF4P3WtYDdaNS8zOHBWAgMCHS0aN2ZFP2xCZyI6JSc6ICE6JSY6IgAAAQAcAAAB9wK8AAYAAHMBITUhFQF3AQX+oAHb/v0CVWdW/ZoAAwA9//QCNQLIAB0AKQA1AABFIiYmNTQ2NjcmJjU0NjYzMhYWFRQGBx4CFRQGBicyNjU0JiMiBhUUFhMyNjU0JiMiBhUUFgE5R3JDHjglMTk2aUxMaDY5MSY3H0RxR0JDRz4+SUVCNj09NjY9PQwzXT8qSDUNFk8xM1Q0NFQzMFEVDTZHKj9dM2VBMjg9PTgyQQFDOSsxNTUxLDgAAgA8//QCRQLIACMAMwAARSImJiczFhYzMjY2NzQ0NQ4CIyImJjU0NjYzMh4CFRQGBgMyNjY1NCYmIyIGBhUUFhYBMUdjOAVvCT8yLkQpAg82Ryk6Zz48bkhPa0AdQXtSJj0kJD0nJzwjIz0MN1s0LzM3b1QCBgMcLho3ZkU/bEI6YXg/dK5gAWshOyQmOyEiOSYnOiAAAf/2AAAB+QK8AAMAAGMBMwEKAY12/nMCvP1E//8AGQAAAx4CwAQmAIYAAAAnAIIAgAAAAAcAhwHk/qD//wAZAAADDALABCYAhgAAACcAggCAAAAABwCJAcr+oP//ABUAAANoAsgEJgCIAAAAJwCCANwAAAAHAIkCJv6gAAEAGQFgALoCwAAGAABTEQc1NzMRXkVrNgFgAQgQOS/+oAABACEBYAE6AsgAGQAAUzU3NjY1NCYjIgYHIzY2MzIWFhUUBgcHMxUldBwjGRIUGANdBEtFLDseNDVJsgFgRFQWLBwWGBoYMkQfMR0nOiEwSQAAAQAVAVsBPgLIACsAAFMiJiczHgIzMjY1NCYjIzUzMjY1NCYjIgYHIz4CMzIWFRQGBxUWFhUUBq1JSgVfAg4XDhccIBgpJhgeGhcXGgNYAiJBMD1OJB8gJ08BWzw2ERUIGBUXGC8XFxQYFRQeMR47LR8nBwMJKCEqOQACABkBYAFCArwACgAOAABTNSM1NzMVMxUjFSczNTHAp51kKCilUQFgPj/f3UE+f3sAAAEAK//7AMIAiwALAABXIiY1NDYzMhYVFAZ3IioqIiEqKgUqHR8qKh8dKgAAAQAR/4UAvwB5AAMAAFc3MwcROXVfe/T0AP//ACv/+wDCAgUEJgCMAAAABwCMAAABev//AB3/hQDaAgUEJwCMABgBegAGAI0MAP//ACv/+wJhAIsEJwCMANAAAAAnAIwBnwAAAAYAjAAAAAIARv/7AN0CvAADAA8AAHcDMwMHIiY1NDYzMhYVFAZfDoENMyErKyEiKSncAeD+IOEqHR8qKh8dKgACAEb/QwDdAgQAAwAPAABTMxMjEzIWFRQGIyImNTQ2X2YNgUEiKSkiISsrASP+IALBKh4fKSkfHioAAgAh//sB7ALIAB0AKQAAdyczMj4CNTQmJiMiBgYVIzQ2NjMyFhYVFAYGIwcHIiY1NDYzMhYVFAaTBCsnRTQeHDMjIzQccjhoRkNoOjxrRQM1ISsrISIqKtugCRsxJyMwGhowITxeNTJdQkZaLFDgKh0fKiofHSoAAgAq/zcB9gIEAB0AKQAAQRcjIg4CFRQWFjMyNjY1MxYGBiMiJiY1NDY2Mzc3MhYVFAYjIiY1NDYBgwQrJ0U0Hhw0IiQzHHIBOWdHQ2g6PGxEAzUhKyshIioqASOfChoxKCEyGhswIDxdNTFeQUdaLE/hKh4fKSkfHioAAAEAKwEDAMIBkwALAABTIiY1NDYzMhYVFAZ3IioqIiEqKgEDKh0gKSkgHSoAAQA5AMkBQgHSAA8AAHciJiY1NDY2MzIWFhUUBga9JD0jIzwlJT0jIz3JIzwlJjwjIzwmJTwjAAABAEQBaAG2AuAAEQAAUzcHJzcnNxcnMwc3FwcXBycX0hFxLoSEK3UTWhR0KoSFLHMSAWiPV1A2M05XkJBXTTY1TlaPAAQAJAAAAx8C0AADAAcACwAPAABhEzMDIRMzAyc1IRUBNSEVAbuXcJb+YJZxltkCyP1qAskC0P0wAtD9MLNrawEBa2sAAQAY/5QBiAMHAAMAAFcTMwMY+3X7bANz/I0AAAEAGP+UAYgDBwADAABFIwMzAYh1+3VsA3P//wBLAPUB6QFZBAYAvv0AAAEATAD1AmQBWQADAAB3NSEVTAIY9WRkAAEATAD1Az0BWQADAAB3NSEVTALx9WRkAAEATP9oAnf/2gADAABXNSEVTAIrmHJyAAEALv9vAWoDKwATAABXLgI1NDY2NzMVDgIVFBYWFxXxN1g0NFg3eTxZMDBZPJE3k7BkZLCUNgs/laZZWaaVPwsAAAEAIf9vAV0DKwATAABXIzU+AjU0JiYnNTMeAhUUBgaaeT1YMTFYPXk4WDMzWJELP5WmWVmmlT8LNpSwZGSwkwABAFb/VwGOAysAMQAARSImNTQ2NjU0JiYnNT4CNTQmJjU0NjMzFSMiBhUUFhYVFAYHFRYWFRQGBhUUFjMzFQFQS10KCxMsKCgsEwsKXUs+KCUmCwk0Ojo0CQsmJSipUlAiODojGCkbBWAGGikZJDg4IlBSZCMnGjQ7JjRMDAIMSzYlOzQaJyNkAAABADz/VwFzAysAMQAAVyM1MzI2NTQmJjU0Njc1JiY1NDY2NTQmIyM1MzIWFRQGBhUUFhYXFQ4CFRQWFhUUBno+KCUlCQo0OTk0CgklJSg+S10KCxMtJiYtEwsKXalkIycaNDslNksMAgxMNCY7NBonI2RSUCI4OCQZKRoGYAUbKRgjOjgiUFIAAQBH/1kBLgMrAAcAAFcRMxUjETMVR+d3d6cD0mL882MAAAEAOP9ZASADKwAHAABFIzUzESM1MwEg6Hd36KdjAw1iAAACAB4BwwGOArwAAwAHAABTNzMHITczB9hjUzf+x2NTNgHD+fn5+QAAAgAeAcMBjgK8AAMABwAAUwcjNyEHIzfUZFI3ATljUzYCvPn5+fkAAAEAHgHDANQCvAADAABTNzMHHmNTNgHD+fkAAQAeAcMA1AK8AAMAAFMHIzfUY1M2Arz5+QACACoAeAG9AdYABQALAABlJzczBxchJzczBxcBS1tbcl5e/slcXHJfX3ivr6+vr6+vrwAAAgAyAHgBxQHWAAUACwAAdyM3JzMXFyM3JzMXpHJfX3JcaXJfX3JceK+vr6+vr68AAgAnAh0BMQLzAAMABwAAUyczByMnMwfUDGkL8wxqDAId1tbW1gABACcCHQCSAvMAAwAAUyczBzQNawwCHdbWAAIATP8uA78CjABEAFQAAEUiJiY1ND4CMzIWFhUUDgIjIiY3NxcGBiMiJjU0PgIzMhYXBzczAwYWMzI+AjU0JiYjIg4CFRQWFjMyNjcXBgYDMjY2NzYmJiMiDgIVFBYBuG2kW0qIunFxqF0eOlQ3Qz0JAhQZaT9KVCI+VjQ7QwcVFmIvBxMiHSsdD0eDW1mTbDtFgVktWCUTLmgQJTwnAwMUKSEgMiQTLdJWnWttuotOWJtmPG9ZNU8/IS87RVtON2RPLjw4D3n+8CcwKkRQJ1N3QEBzmVhXfEESEU4VEwEkKUctITQfHjA+IS03AAACACn/9ALnAsgAFwA4AABhASYmNTQ2NjMyFhYHIzQmIyIGFRQWFwEFIiYmNTQ2Njc3FwcGBhUUFhYzMjY3NjY3NzMHBgYHBgYCVv6ELicvWT8/Vi4BdC4hJiwgHwGv/jlLbz0pUz4tNyw/PiE+KTdYKRMnFBh7JRo0HDmEAX0uTCowSywuTDAmJyghGjci/lEMNWFBMlZCFA9LDxVIMCI3IDE2GD8nLkgzVSFGQAABACH/nAIzArwAEAAARREjIiYmNTQ2NjMhESMRIxEBHhBSaTIyaVIBJWZKZAGBOF84OV45/OACxP08AAACAC3/GAIyAsgAPQBUAABFIiYmJzMeAhcWNjU0LgInLgI1NDY3JiY1NDY2MzIWFhcjLgIjJgYVFB4CFx4CFRQGBxYWFRYGBhM2NjU0LgInJiYnBgYVFB4DFxYWASxFajsCgAEZMSMuOxowPyY0VTIcGw0OO2lFRmk9AYABGjEjLTsZMEAmNFUyHB0ODQE7aSsLDBswQScTHg0LDBEgLDceEh/oMlo9Gi0cAQEvKh0jFxUMEjJPOydFHBQuHT1YMTJZPhotHQEvKhwkFxUNETJOPCZGHBMvHDxaMQFoDR4SHikcGA0HDQcMHxIXIxoWEwsGDgAAAwAu//sC5wLDAA8ALQA9AABFIiYmNTQ2NjMyFhYVFAYGJyImJjU0NjYzMhYXIyYmIyIGBhUUFhYzMjY3MwYGBzI2NjU0JiYjIgYGFRQWFgGKZ55XV55naJxZWZxoPWM7O2M9TXASags3JSE0Hx80ISc1C2oScE1dh0lJh11ch0pKhwVboWhpoFtboGlooVuAN2ZIR2c3UkwkJyFBMS9CISgiSFRTT4xcXoxOTotfXIxPAAUALwEoAc0CyAAPABMAIwAuADcAAFMiJiY1NDY2MzIWFhUUBgYnJzMXBzI2NjU0JiYjIgYGFRQWFic1MzIWFRQGIyMVNTMyNjU0JiMj/z1eNTVePTxdNTVdGjk9P2UwRygoRzAxSCgoSCRmIigoIi0lCw4OCyUBKDVfPD1dNjZdPTxfNWdhYTsqSjAwSSoqSTAwSio71iQgHiRQegoMCwkAAAIAGwFcAwICvAAHABQAAFM1IRUjESMRExEzFzczESM1ByMnFRsBB1Zb5nZgZ25TZj9jAnRISP7oARj+6AFg8/P+oPDw8vIAAAIAJgGtAT8CyAAPABsAAFMiJiY1NDY2MzIWFhUUBgYnMjY1NCYjIgYVFBayJkAmJ0AmJj8nJ0AmFSYlFRYlJAGtIz8rLD8jIz8sKz8jTiAgHyAgHyAgAAABAEf/nAC/AtAAAwAAVxEzEUd4ZAM0/MwAAAIAR/+cAL8C0AADAAcAAFMRMxEDETMRR3h4eAGIAUj+uP4UAUj+uAADADL/mAIjAmAAAwAHACcAAFc1MxUDNTMVAyImJjU0NjYzMhYXIyYmIyIGBhUUHgIzMjY2NzMGBvtvb284SnVBQXVLXoASfgo/KyU9IxQlMBwdLyEHfhKAaKOjAiSkpP44Q3dMT3dEY1YmLCZIMyc8KRYTJhpUZQAGAD8AUgHpAgMADwATABcAJwArAC8AAGUiJiY1NDY2MzIWFhUUBgYHJzcXFyc3FycyNjY1NCYmIyIGBhUUFhYnJzcXFyc3FwEUN1QwMVU2NlUxMlXYM1o74lc0VtUWJxoaJxYWJxkYKGdYM1y9MFszdyxQNjdQKytQNzZQLCU0WSxhWDFVQBUsIiMsFRUsIyIsFbNWNFw2NV00AAACAC3/qQInAxcAAwA2AABFETMRJyImJiczFBYWMzI2NjU0LgInJiY1NDY2MzIWFhcjLgIjJgYGFRQeAhceAhUUBgYBCEMZTHZCAX8hOyokNR0fNkYnU1Q6aUVGaT0BgAEaMSMeLxsZMEAmNFUyOGxXA278kks2ZEUjNyAXKx0hKx4XDRxXST1YMTJZPhotHQEVJx0cJRkWDRExTj42XTkAAwAW//QC4gLIAAMABwAlAAB3NSEVJTUhFQMiJiY1NDY2MzIWFyMmJiMiBgYVFBYWMzI2NzMGBhYBsP5QAbAUaJZRUZZofZ8Ugw5XSUFgMzNgQUlWDoQUn+5KSpZKSv5wW6NrbKNce3A7RD1zT09xPT84ankAAAIAKgAAAjECyAAkACgAAHM1PgI1NC4CNTQ2NjMyFhYXIyYmIyIGBhUUHgIVFAYHIRUBNSEVTxokFBEWETplQkxiNANvAjo4HjQfERYQICYBZf35AYhIGjU/Kx44OkAkQV8zOmE7MkEZNCgcOTw9HyxTJGABLFNTAAQAGQAAAmQCvAADAAcACwAVAAB3NSEVJSM1Mxc3MxUBNQMzEyMTMwMVOgII/tbe2GsGv/7A6YesGquH6p1TU6NTU1NT/sD8AcD+nAFk/kD8AAACAC0AQQINAgMAAwAHAAB3ETMRJTUhFeln/t0B4EEBwv4+r2RkAAEATgD1AewBWQADAAB3NSEVTgGe9WRkAAEAWABcAeMB6AALAAB3JzcnNxc3FwcXByeeRn57R3t/R398SHtcR398Rnt/R397R3sAAwBKADAB8QIXAAMADwAbAAB3NSEVByImNTQ2MzIWFRQGAyImNTQ2MzIWFRQGSgGn0yErKyEiKSkiISsrISIpKfBkZMAqHh4qKh4eKgFXKh0fKiofHSoAAAIASwCAAe8BxAADAAcAAFM1IRUFNSEVSwGk/lwBpAFbaWnbaWkAAQBgADIB2wH4AAYAAHc3JzMXMQdg5OSY4+My4+Pj4wABAGAAMgHbAfgABgAAZSMnMTczBwHbmOPjmOQy4+PjAAIAXwAAAdwCFwAGAAoAAHc3JzMXMQcHNSEVX+LimeTkmQFynL69vr2cXFwAAgBfAAAB3AIXAAYACgAAZSMnMTczBxMhNSEB3Jnk5Jni4f6PAXGcvb69/qZcAAMAKAAAAhICBAADAAcACwAAczUhFSURMxElNSEVKAHq/thm/tgB6lxcnAFo/piCZGT//wAmAFoCFQHqBicAyAAA/3MABgDIAFQAAQAmAOcCFQGWABkAAGUiLgIjIgYHIz4CMzIeAjMyNjczDgIBcx8vKSYXGiEFWQksQiggMCknFRshBFsILUPnFRsUIx88TCUVGhUjIDxNJQAB//cAzQJEAbQABQAAZTUhNSEVAcz+KwJNzYpd5wABACQAygJxArwABwAAdxMzEyMDMQMk7nLtea2uygHy/g4Baf6XAAEAQ/8kAiIB8AAXAABXETMRFBYzMjY2NREzESMnMQYGIyImJxVDeDY5JjkheGsIGFg6FSYP3ALM/vJCRyRDMAEA/hBUKzUJCuMABQAq//QDOgLHAAMAEwAjADMAQwAAcwEzAQUiJiY1NDY2MzIWFhUUBgYnMjY2NTQmJiMiBgYVFBYWASImJjU0NjYzMhYWFRQGBicyNjY1NCYmIyIGBhUUFhauAY12/nMBbS9NLi5NLzFLLS1MMRUiFBQhFRQiFBQh/lgwTS0tTi8wTC0tTDEVIhMTIhQUIxQUIgK8/UQMK082N04rK043Nk8rVBUpHh8oFRUoHx4pFQEgKlA2Nk8qKk82NlAqVBUpHh4qFRUqHh4pFQAAAQAq/+gC5gLMAAkAAFM1ISU3ARUBJyUqAhP++ksBZP6cTAEFASNt8Ez+sUb+sU3uAAACAAACOgEnArEACwAXAABTIiY1NDYzMhYVFAYzIiY1NDYzMhYVFAY8GiIiGhgjI5gZIiIZGSIiAjoiGRkjIxkZIiIZGSMjGRkiAAEAAAIjAOQC8QAEAABTJzcxF9nZDtYCI3FdfQABAAACIwDkAvEABAAAUyc3MRcLC9YOAiNRfV0AAQAAAiYBIQLNAAUAAFE1NxcVJ5CRkQImV1BQV1MAAgAAAjoA4AMWAAsAFwAAUyImNTQ2MzIWFRQGJzI2NTQmIyIGFRQWcC5CQi4vQUEvFh8eFxUgIAI6OjQzOzszNDo3HhkaHR0aGR4AAAEAAAI6AVcCswAVAABTIiYmIyIGByM2NjMyFhYzMjY3MwYG5RwnIhQRFwNBCTwsHCciFBEXA0IJPQI6FxcWFz46FxcXFj07AAEAAP76AP8ABwAUAABRNTMyNjU0JiMjNTMVMhYWFRQGBiNsHRwcHTpLIzskIzsj/vpGEhUSEnw7FS8kIy8YAAACAAADAgEnA3kACwAXAABTIiY1NDYzMhYVFAYzIiY1NDYzMhYVFAY8GiIiGhgjI5gZIiIZGSIiAwIiGRkjIxkZIiIZGSMjGRkiAAEAAALnAOQDtgAEAABTJzcxF9nZDtYC53FefgABAAAC5wDkA7YABAAAUyc3MRcLC9YOAudRfl4AAQAAAuwBIQOUAAUAAFE1NxcVJ5CRkQLsV1FRV1MAAgAAAvEA4APOAAsAFwAAUyImNTQ2MzIWFRQGJzI2NTQmIyIGFRQWcC5CQi4vQUEvFh8eFxUgIALxOzM0Ozs0Mzs3HhkaHR0aGR4AAAEAAALwAVcDagAVAABTIiYmIyIGByM2NjMyFhYzMjY3MwYG5RwnIhQRFwNBCTwsHCciFBEXA0IJPQLwFxcWFz47FxcWFz47AAEAAP76AP8ABwAUAABRNTMyNjU0JiMjNTMVMhYWFRQGBiNsHRwcHTpLIzskIzsj/vpGEhUSEnw7FS8kIy8YAAACABECNgE5Aq0ACwAXAABTIiY1NDYzMhYVFAYjIiY1NDYzMhYVFAb9GSIiGRkjI8oZIiIZGiIiAjYiGRkjIxkZIiIZGSMjGRki//8AAAIjAOQC8QQGAM8AAAABAAACIwDkAvEABAAAUyc3MRcLC9YOAiNRfV0AAQANAkUBfgKbAAMAAFM1IRUNAXECRVZWAAABAAD++gD/AAcAFAAAUTUzMjY1NCYjIzUzFTIWFhUUBgYjbB0cHB06SyM7JCM6I/76RhIVEhJ8OxUvJCMvGAAAAAAKAH4AAwABBAkAAQAWAAAAAwABBAkAAgAOABYAAwABBAkABAAmACQAAwABBAkABgAiAEoAAwABBAkBCAAYAGwAAwABBAkBCQAMAIQAAwABBAkBDwAQAJAAAwABBAkBFAAIAKAAAwABBAkBGgAMAKgAAwABBAkBGwAKALQARABNACAAUwBhAG4AcwAgADkAcAB0AFIAZQBnAHUAbABhAHIARABNACAAUwBhAG4AcwAgADkAcAB0ACAAUgBlAGcAdQBsAGEAcgBEAE0AUwBhAG4AcwAtADkAcAB0AFIAZQBnAHUAbABhAHIATwBwAHQAaQBjAGEAbAAgAHMAaQB6AGUAVwBlAGkAZwBoAHQAUwBlAG0AaQBCAG8AbABkADEANABwAHQASQB0AGEAbABpAGMAUgBvAG0AYQBuAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAB//8ADwABAAAADAAAAAAAAAACABYAAQAIAAEACgASAAEAFAAUAAEAFgAaAAEAHAAdAAEAHwAoAAEAKwAzAAEANQA1AAEANwBBAAEAQwBFAAEARwBLAAEATQBPAAEAUQBUAAEAVgBXAAEAWQBiAAEAZgBnAAEAaQBuAAEAcABwAAEAcgB1AAEAtwC3AAEAuQC6AAEAvAC8AAEAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAAABAAAACgAmACgAAkRGTFQADmxhdG4AGAAEAAAAAP//AAAAAAAAAAAAAAAAAAEAAQAIAAMAAAAUAAMAAAAsAAJvcHN6AQgAAHdnaHQBCQABaXRhbAEaAAIABgASAB4AAQAAAAABFAAOAAAAAQABAAABDwJYAAAAAwACAAIBGwAAAAAAAQAAAAA=', w: {32:[138,244],33:[145,291],34:[171,344],35:[152,841],36:[185,597],37:[204,868],38:[174,767],39:[172,186],40:[159,395],41:[160,395],42:[151,503],43:[189,571],44:[141,227],45:[155,565],46:[140,236],47:[153,417],48:[120,698],49:[121,348],50:[122,577],51:[123,599],52:[124,638],53:[125,618],54:[126,633],55:[127,536],56:[128,625],57:[129,633],58:[142,239],59:[143,263],60:[195,571],61:[193,571],62:[194,571],63:[147,534],64:[173,1034],65:[1,696],66:[9,628],67:[10,732],68:[12,701],69:[14,578],70:[19,550],71:[20,772],72:[21,704],73:[22,261],74:[27,529],75:[28,633],76:[29,549],77:[30,873],78:[31,718],79:[33,781],80:[41,604],81:[43,781],82:[44,620],83:[45,597],84:[46,587],85:[47,676],86:[52,695],87:[53,1003],88:[54,650],89:[55,618],90:[57,567],91:[163,358],92:[154,417],93:[164,358],94:[202,661],95:[158,706],96:[221,228],97:[58,574],98:[66,646],99:[67,596],100:[69,646],101:[71,592],102:[76,362],103:[77,585],104:[78,605],105:[79,264],106:[85,265],107:[86,556],108:[87,254],109:[88,926],110:[89,604],111:[91,605],112:[99,646],113:[101,646],114:[102,397],115:[103,523],116:[105,421],117:[106,604],118:[111,554],119:[112,803],120:[113,549],121:[114,590],122:[117,481],123:[161,458],124:[181,261],125:[162,458],126:[200,571],160:[139,244],161:[146,291],162:[183,596],163:[187,620],164:[184,552],165:[188,636],166:[182,261],167:[176,608],168:[220,329],169:[177,788],170:[118,498],171:[169,495],172:[201,571],174:[178,508],175:[223,395],176:[180,357],177:[198,571],178:[135,352],179:[136,348],180:[222,228],181:[203,613],182:[175,633],183:[149,236],184:[224,255],185:[134,228],186:[119,478],187:[170,495],188:[132,799],189:[131,836],190:[133,891],191:[148,534],192:[5,696],193:[2,696],194:[3,696],195:[7,696],196:[4,696],197:[6,696],198:[8,935],199:[11,732],200:[18,578],201:[15,578],202:[16,578],203:[17,578],204:[26,261],205:[23,261],206:[24,261],207:[25,261],208:[13,716],209:[32,718],210:[37,781],211:[34,781],212:[35,781],213:[39,781],214:[36,781],215:[191,571],216:[38,777],217:[51,676],218:[48,676],219:[49,676],220:[50,676],221:[56,618],222:[42,604],223:[104,696],224:[62,574],225:[59,574],226:[60,574],227:[64,574],228:[61,574],229:[63,574],230:[65,935],231:[68,596],232:[75,592],233:[72,592],234:[73,592],235:[74,592],236:[84,254],237:[81,254],238:[82,254],239:[83,254],240:[70,634],241:[90,604],242:[95,605],243:[92,605],244:[93,605],245:[97,605],246:[94,605],247:[192,571],248:[96,595],249:[110,604],250:[107,604],251:[108,604],252:[109,604],253:[115,590],254:[100,646],255:[116,590],338:[40,1103],339:[98,977],8211:[156,688],8212:[157,905],8216:[167,242],8217:[168,242],8220:[165,428],8221:[166,428],8226:[150,379],8230:[144,652],8364:[186,784],8482:[179,818],8594:[205,780],8722:[190,571],8776:[199,571],8804:[197,571],8805:[196,571]}, asc: 992, desc: -310, cap: 700, bbox: [-29, -264, 1048, 974] }];
 const GW = i => FONTES[i].w;
 /** Texte normalisé ; les caractères absents de la police deviennent « ? ». */
-const lat = t => String(t ?? '').replace(/[\u202f\u2009\u00a0]/g, ' ').replace(/↻/g, 'R').replace(/→/g, '->')
+const lat = t => tr(String(t ?? '')).replace(/[\u202f\u2009\u00a0]/g, ' ').replace(/↻/g, 'R').replace(/→/g, '->')
   .replace(/[^\x00-\uffff]/g, '?').replace(/[^]/g, c => GW(0)[c.charCodeAt(0)] ? c : '?');
 function lw(t, size, gras) {
   const W = GW(gras ? 1 : 0); let w = 0;
@@ -2270,7 +2642,7 @@ function hslRgb(h, s, l) {
   return [f(0), f(8), f(4)];
 }
 const BAS = PH - 38;   // limite basse du contenu (le pied de page est en dessous)
-const datePDF = () => new Date((S.date || aujourdhui()) + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const datePDF = () => new Date((S.date || aujourdhui()) + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 class Pg {
   constructor() { this.o = []; }
@@ -2351,7 +2723,7 @@ function pied(p, n, N) {
   signature(p, PW - MG - lw(SIGN, 6.5, false) - 12, PH - 14);
   p.texte(MG, PH - 14, 7.5, true, MUTED, `Page ${n} / ${N}`);
 }
-const titreSection = (p, y, t, x = MG) => p.texte(x, y, 7.5, true, MUTED, t.toUpperCase(), 1.1);
+const titreSection = (p, y, t, x = MG) => p.texte(x, y, 7.5, true, MUTED, tr(t).toUpperCase(), 1.1);
 const teteBande = (p, x, y, w, h) => p.rrect(x, y, w, h, 7, PANEL2);
 
 function iconeChants(p, cx, cy, [av, ar, g, d]) {   // petit carré : trait épais sur chaque côté à plaquer
@@ -3061,7 +3433,7 @@ async function actualiser() {
     const f = await h.getFile();
     if (SOURCE.modif && f.lastModified === SOURCE.modif && f.size === SOURCE.taille) { toast('Déjà à jour : ' + f.name); return; }
     await ouvrir(f, true); memoriserSource(h, f);
-    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')');
+    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')');
   } catch (e) { memoriserSource(null); toast('Fichier d\'origine introuvable : choisis-le à nouveau.'); choisirFichier(); }
 }
 // dépôt d'un fichier n'importe où dans la page
@@ -3986,7 +4358,12 @@ tout();
     if (!el) return;
     if (el.hasAttribute('title')) {
       const t = el.getAttribute('title'); el.removeAttribute('title');
-      if (t) { el.dataset.tip = t; if (!el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', t); }
+      if (t) {
+        const o = (el.__fr && el.__fr.title !== undefined) ? el.__fr.title : t;   // texte français d'origine
+        (el.__fr = el.__fr || {})['data-tip'] = o; delete el.__fr.title;
+        el.dataset.tip = tr(o); (el.__frLast = el.__frLast || {})['data-tip'] = el.dataset.tip;
+        if (!el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', el.dataset.tip);
+      }
     }
     if (!el.dataset.tip) return;
     cible = el; minuteur = setTimeout(() => montrer(el), Date.now() - dernier < 400 ? 150 : DELAI);   // enchaînement rapide d'une bulle à l'autre
@@ -3999,5 +4376,10 @@ tout();
 (() => {   // choix du système d'unités (aperçu de l'interface : la conversion n'est pas encore branchée)
   const g = document.querySelector('.unites'); if (!g) return;
   g.addEventListener('click', e => { const b = e.target.closest('button[data-unite]'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+})();
+
+(() => {   // langue : traduction du texte affiché + bouton FR / EN
+  demarrerTraduction(); poserLangue(LANG, true);
+  document.getElementById('btn-lang').addEventListener('click', e => { e.stopPropagation(); poserLangue(LANG === 'en' ? 'fr' : 'en'); });
 })();
 </script>

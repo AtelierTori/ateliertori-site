@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* langue : choix mémorisé, sinon langue du navigateur */try{var l=localStorage.getItem('tori-lang');if(l!=='fr'&&l!=='en')l=/^fr/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'fr')?'fr':'en';if(l==='en')location.replace('en/legal-notice'+location.hash)}catch(e){}</script>
 <title>Atelier Tori | Mentions légales</title>
 <meta name="description" content="Mentions légales et informations sur les données personnelles du site Atelier Tori.">
 <link rel="canonical" href="https://www.ateliertori.com/mentions-legales">
+<link rel="alternate" hreflang="fr" href="https://www.ateliertori.com/mentions-legales">
+<link rel="alternate" hreflang="en" href="https://www.ateliertori.com/en/legal-notice">
+<link rel="alternate" hreflang="x-default" href="https://www.ateliertori.com/mentions-legales">
 <meta property="og:title" content="Atelier Tori | Mentions légales">
 <meta property="og:description" content="Mentions légales et informations sur les données personnelles du site Atelier Tori.">
 <meta property="og:image" content="https://www.ateliertori.com/assets/og-image.jpg">
@@ -28,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,6 +47,7 @@
     <nav class="nav" aria-label="Navigation principale">
       <a href="./">Accueil</a><a href="collections">Collections</a><a href="galerie">Galerie</a><a href="./#a-propos">A propos</a>
     </nav>
+    <a class="lang-switch" href="en/legal-notice" hreflang="en" lang="en" data-lang="en" title="English version" aria-label="Switch to English"><span class="on">FR</span><span>EN</span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -90,6 +95,6 @@
 <footer class="site-footer">
   <p>© 2026 Atelier Tori · <a href="mentions-legales">Mentions légales</a> · <a href="tool/noko/">Noko</a></p>
 </footer>
-<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
