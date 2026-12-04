@@ -1,6 +1,6 @@
 # Noko — guide d'utilisation
 
-**Noko** est l'outil gratuit d'[Atelier Tori](https://www.ateliertori.com) pour les menuisiers et ébénistes : à partir d'un projet 3D (SolidCraft, FBX…), il produit une **fiche de débit**, un **calepinage** des panneaux, un aperçu 3D, un **PDF** et des fiches pour les **prestataires de découpe**.
+**Noko** est l'outil gratuit d'[Atelier Tori](https://www.ateliertori.com) pour les menuisiers et ébénistes : à partir d'un projet 3D (SolidCraft, FBX, SketchUp…), il produit une **fiche de débit**, un **calepinage** des panneaux, un aperçu 3D, un **PDF** et des fiches pour les **prestataires de découpe**.
 
 - Ouvrir l'outil : <https://www.ateliertori.com/tool/noko/>
 - Signaler un bug ou proposer une idée : [issues GitHub](https://github.com/AtelierTori/ateliertori-site/issues)
@@ -29,35 +29,31 @@ Si tu l'utilises ou le réutilises, merci de **citer Atelier Tori comme auteur**
 7. [Fenêtre : Matières en stock](#fenêtre--matières-en-stock)
 8. [Fenêtre : Fiche de débit](#fenêtre--fiche-de-débit)
 9. [Fenêtre : Calepinage](#fenêtre--calepinage)
-10. [Fenêtre : Matériauthèque](#fenêtre--matériauthèque)
-11. [Exports : PDF et prestataires](#exports--pdf-et-prestataires)
-12. [Enregistrer et rouvrir un projet (.noko)](#enregistrer-et-rouvrir-un-projet-noko)
-13. [Sur téléphone](#sur-téléphone)
-14. [Questions fréquentes](#questions-fréquentes)
-15. [Contribuer à la documentation](#contribuer-à-la-documentation)
+10. [Exports : PDF et prestataires](#exports--pdf-et-prestataires)
+11. [Enregistrer et rouvrir un projet (.noko)](#enregistrer-et-rouvrir-un-projet-noko)
+12. [Sur téléphone](#sur-téléphone)
+13. [Questions fréquentes](#questions-fréquentes)
+14. [Contribuer à la documentation](#contribuer-à-la-documentation)
 
 ---
 
 ## Vue d'ensemble
 
-Le fonctionnement tient en quatre étapes :
+Le fonctionnement tient en cinq étapes :
 
-1. **Ouvre** un projet (glisser-déposer d'un fichier `.sc`, `.fbx`, `.skp` ou `.noko`).
-2. **Vérifie** la fiche de débit : pièces, matières, sens du fil, chants à plaquer, observations.
-3. **Renseigne** les panneaux dont tu disposes (ou que tu peux acheter) : le calepinage s'ajuste automatiquement.
-4. **Exporte** le PDF et/ou la fiche pour ton prestataire. Si tu le souhaites, **enregistre** le projet en `.noko` pour le rouvrir plus tard avec tous les réglages que tu as modifiés dans Noko.
+1. **Prépare** ton modèle 3D : **chaque pièce doit avoir un matériau** (même provisoire), voir [Les matériaux](#les-matériaux).
+2. **Ouvre** le projet (glisser-déposer d'un fichier `.sc`, `.fbx`, `.skp` ou `.noko`) : la fiche de débit et le calepinage sortent tout de suite.
+3. **Vérifie** la fiche de débit : pièces, matières, sens du fil, chants à plaquer, observations.
+4. **Renseigne** les panneaux dont tu disposes (ou que tu peux acheter) : le calepinage s'ajuste automatiquement.
+5. **Exporte** le PDF et/ou la fiche pour ton prestataire. Si tu le souhaites, **enregistre** le projet en `.noko` pour le rouvrir plus tard avec tous les réglages que tu as modifiés dans Noko.
 
 L'écran se compose de fenêtres (cartes) : *Paramètres*, *Aperçu 3D*, *Synthèse*, *Matières en stock*, *Fiche de débit* et *Calepinage*. Chaque modification recalcule le reste immédiatement.
 
 ## Démarrer : l'écran d'accueil
 
-Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet. Trois boutons sont aussi disponibles :
+Au lancement, une zone en pointillés invite à **glisser-déposer** ton projet, ou à cliquer sur le bouton <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** pour choisir un fichier `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) ou `.noko` (projet Noko).
 
-| Bouton | Rôle |
-|---|---|
-| <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Choisir un fichier `.sc` (SolidCraft), `.fbx`, `.skp` (SketchUp) ou `.noko` (projet Noko). |
-| <img src="img/icones/crayon.svg" width="22" height="22" alt="" align="center"> **Saisir les pièces à la main** | Démarrer sans modèle 3D et remplir la fiche de débit soi-même. |
-| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Gérer ta liste de matériaux (voir [plus bas](#fenêtre--matériauthèque)). |
+> **Version bêta :** Noko lit pour l'instant un modèle 3D et en tire la fiche de débit et le calepinage. La saisie libre de pièces et de matériaux à la main, et la matériauthèque personnelle, sont mises de côté : elles pourront revenir selon les contributions et les retours sur le projet.
 
 ### Formats acceptés
 
@@ -78,7 +74,12 @@ Noko les déduit de la façon dont tu nommes et ranges tes objets avant l'export
 
 ### Les matériaux
 
-Il est **préférable d'affecter les matériaux directement dans le modèle 3D** : Noko les reconnaît alors tout seul s'ils correspondent à ceux de ta liste (voir la [Matériauthèque](#fenêtre--matériauthèque)). Ce n'est pas obligatoire : **tout reste éditable dans Noko**, ligne par ligne, dans la fiche de débit. Pour un FBX, une simple apparence du modeleur (« Steel – Satin ») n'est pas un matériau : Noko signale alors les matières à renseigner.
+**Noko ne fonctionne que si chaque pièce a un matériau dans le modèle 3D.** Il n'a pas besoin d'être définitif, mais chaque pièce doit correspondre à un **type de matière** (panneau, massif…) : c'est lui qui permet de sortir la fiche de débit et le calepinage tout de suite.
+
+- **Matériau manquant :** si des pièces n'ont aucun matériau, Noko **n'importe pas le fichier** et l'écrit en rouge sous le bouton « Ouvrir un fichier », avec la liste des pièces concernées. Si un projet est déjà ouvert, il est conservé et le message s'affiche à l'écran. Ajoute un matériau à chaque pièce dans ton logiciel de 3D, puis réimporte le fichier.
+- **Matériaux reconnus :** Noko **interprète le nom** de chaque matériau, sans tenir compte des accents, des majuscules, des tirets et des soulignés, en français comme en anglais et avec les abréviations courantes : « CP » ou « contreplaqué », « MDF » ou « médium », « plywood », « mélaminé », « Chêne », « Pin », « Birch »… Un mot de panneau l'emporte sur une essence (« CP chêne » est un panneau, « Chêne » est du massif). Le matériau est alors classé **panneau** ou **massif** automatiquement.
+- **Matériaux non pris en compte :** un matériau qui n'a rien à voir avec le bois (verre, glace, miroir, métal, plastique, tissu, couleur comme « Noir »…) ou que Noko ne reconnaît pas est **exclu** de la fiche de débit, du calepinage et des exports. Il reste listé, en rouge avec un fantôme, pour t'alerter d'une éventuelle erreur d'affectation (voir [Matières en stock](#fenêtre--matières-en-stock) et [Fiche de débit](#fenêtre--fiche-de-débit)). Pour l'intégrer, renomme-le dans ton modèle 3D avec un nom de matière connu, puis réimporte.
+- **FBX :** les accents des noms sont parfois perdus à l'export (« Ch_ne », « M_la ») ; Noko les retrouve. Une simple apparence du modeleur (« Steel – Satin », « FrontColor ») n'est pas un matériau.
 
 ## La barre du haut
 
@@ -87,7 +88,6 @@ Il est **préférable d'affecter les matériaux directement dans le modèle 3D**
 | <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Recharger le projet** | Relit le fichier d'origine pour mettre à jour le projet après une modification dans ton logiciel de 3D. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Ouvrir un fichier** | Ouvre un autre fichier. |
 | <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Exporter** | Bouton vert : ouvre une fenêtre où tu renseignes **tes coordonnées** (société, contact, téléphone, e-mail, adresse) puis où tu choisis l'export : **Projet Noko** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (fichier `.noko` qui contient tout le projet), **PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center">, **Dispano** ou **Jean Hue & Socoda** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (fiches Excel). |
-| <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Matériauthèque** | Ouvre la fenêtre de gestion des matériaux. |
 | <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Retours & bugs** | Ouvre le suivi GitHub pour signaler un problème. |
 | <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Effacer** | Vide le projet en cours. |
 | <img src="img/icones/sun.svg" width="22" height="22" alt="" align="center"> <img src="img/icones/moon.svg" width="22" height="22" alt="" align="center"> **Soleil / lune** | Bascule entre le mode clair et le mode sombre. |
@@ -134,19 +134,21 @@ Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **
 
 ## Fenêtre : Matières en stock
 
-Liste des panneaux et du massif disponibles.
+Liste des panneaux et du massif **tirés du projet** : une ligne par matière, épaisseur et format. Tu n'en ajoutes ni n'en supprimes : la liste suit les pièces du modèle.
 
-- Une ligne par matière, épaisseur et format : **longueur**, **largeur**, **épaisseur**, **quantité** (vide = stock illimité), **sens du fil** et **prix HT** (au m² pour les panneaux, au m³ pour le massif).
+- **Renommer une matière** : modifie directement son nom dans la ligne. Toutes les pièces concernées prennent le nouveau nom dans la fiche de débit, et les pièces se regroupent si besoin.
+- **Genre** : clique sur l'icône de la ligne (panneau <img src="img/icones/panneau.svg" width="18" height="18" alt="" align="center"> ou massif <img src="img/icones/massif.svg" width="18" height="18" alt="" align="center">) pour changer de genre d'une matière, par exemple pour un nom que Noko n'a pas su classer.
+- **Panneaux** : **longueur** et **largeur** (le format acheté), **quantité** (vide = stock illimité), **sens du fil** et **prix HT** au m². L'**épaisseur n'est pas modifiable** : elle vient des pièces.
 - **Sens du fil du panneau** : <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *aucun*, <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *long* ou <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *court*. Clique à nouveau sur l'option active pour revenir à « aucun ».
 - Plusieurs formats peuvent exister pour une même matière : Noko les utilise au mieux. Les formats saisis sont mémorisés dans ton navigateur.
-- **+ Ajouter un panneau** ajoute une ligne ; la croix retire une matière (ses lignes sont alors masquées dans la fiche de débit).
-- **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot à utiliser est modifiable et le prix se règle au m³.
+- **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot est l'épaisseur commerciale supérieure à l'épaisseur finie (voir les surcotes dans les Paramètres), non modifiable, et le prix se règle au m³.
+- **Matière non prise en compte** (verre, couleur, matériau inconnu) : la ligne est en rouge avec un fantôme et non modifiable ; une infobulle explique qu'elle n'est prise en compte ni dans la fiche de débit, ni dans le calepinage.
 
 ### Chants
 
 Dès qu'un chant est activé sur une pièce, un bloc **Chants** apparaît sous la liste des matières. Il définit les **types de chant** du projet, numérotés 1, 2, 3…
 
-- Chaque type a un **type** (ABS, PVC, Bois, Stratifié, Mélaminé…), une **épaisseur**, un **coloris / essence** et un **prix HT au mètre linéaire**. Les champs Type et Épaisseur ouvrent une liste déroulante ; l'épaisseur proposée dépend du type choisi.
+- Chaque type a un **type** (ABS, PVC, Bois, Stratifié, Mélaminé…), une **épaisseur**, un **coloris / essence** et un **prix HT au mètre linéaire**. Les champs Type et Épaisseur ouvrent une liste déroulante ; l'épaisseur proposée dépend du type choisi (chants courants du commerce : ABS 0,4 à 3 mm, PVC 1 et 2 mm, bois 0,6 à 2 mm, stratifié 0,55 à 3 mm).
 - Un type auquel il manque le type ou l'épaisseur est signalé en rouge, et sa pastille porte un liseré rouge dans la fiche de débit.
 - **Nouveau chant** ouvre la liste des types, crée la ligne puis propose les épaisseurs. Le projet repart d'une liste vide à chaque nouvel import ; un fichier `.noko` rouvre ses propres types.
 
@@ -170,8 +172,12 @@ Le cœur de l'outil : la liste de toutes les pièces, groupées par **sous-ensem
 - **Œil** : masque la pièce (elle disparaît du PDF, des exports et du calepinage).
 - Pour les **pièces en massif**, le sens du fil est *long* ou *court* ; il n'y a pas de chants.
 
-**Ajouts manuels**
-- **+ Ajouter une pièce** et **+ Ajouter du massif** permettent de compléter la fiche à la main.
+**Ce qui se modifie, ce qui vient du modèle**
+- Les **noms, quantités, dimensions et matières** viennent du modèle 3D : ils ne se saisissent pas dans la fiche. Pour les changer, modifie ton modèle puis **recharge le projet** (les réglages faits dans Noko sont reportés sur les pièces qui existent toujours). Seul le **nom d'une matière** se renomme, depuis [Matières en stock](#fenêtre--matières-en-stock).
+- Se règlent dans la fiche : le **sens du fil**, les **chants**, les **observations** et l'**œil** (masquer).
+
+**Pièces non prises en compte**
+- Une pièce dont le matériau n'a rien à voir avec le bois, ou n'est pas reconnu, est **grisée en rouge** sur toute sa ligne, masquée (œil barré) et exclue de la fiche de débit du PDF, des exports et du calepinage. L'œil ne la réactive pas tant que le matériau reste inconnu. Une infobulle au survol l'explique : si une pièce apparaît ainsi, vérifie le matériau affecté dans ton modèle.
 
 ## Fenêtre : Calepinage
 
@@ -184,16 +190,7 @@ Les coupes sont toujours de type **guillotine** (de bord à bord). Noko essaie d
 - Survoler un panneau ou une pièce la met en évidence dans l'aperçu 3D.
 - Les pièces en **massif** n'entrent pas dans le calepinage : elles sont comptées en volume.
 
-## Fenêtre : Matériauthèque
 
-Ta bibliothèque de matériaux (nom, densité…), accessible depuis l'accueil ou la barre du haut.
-
-- Consulte et ajuste la liste des matériaux.
-- **Liste d'origine** : remet la liste fournie par défaut.
-- **Export .sc** : ajoute ces matériaux à un fichier SolidCraft, pour retrouver les mêmes noms dans ton logiciel de 3D. Les prix restent dans Noko.
-- Une colonne **Chants** liste les chants courants (ABS 0,4 à 3 mm, PVC 1 et 2 mm, bois 0,6 à 2 mm, stratifié 0,55 à 3 mm, relevés chez les fabricants) avec leur prix HT au mètre linéaire ; ils servent de suggestions d'épaisseur dans le bloc Chants.
-- Quand une matière d'une pièce n'est pas encore définie, cliquer sur son champ propose les matières déjà présentes dans Matières en stock (matière et épaisseur d'un coup).
-- La croix en haut à droite ferme la fenêtre.
 
 ## Exports : projet, PDF et prestataires
 
@@ -229,7 +226,11 @@ Noko est utilisable sur mobile :
 
 **Un bouton d'export ne fait rien.** Recharge la page en vidant le cache, puis réessaie. Si le problème persiste, [ouvre un ticket](https://github.com/AtelierTori/ateliertori-site/issues) en précisant ton navigateur.
 
-**Puis-je utiliser Noko pour un projet qui n'est pas en 3D ?** Oui, avec « Saisir les pièces à la main ».
+**Puis-je utiliser Noko pour un projet qui n'est pas en 3D ?** Pas pour l'instant : la saisie libre de pièces est mise de côté. Elle pourra revenir selon les contributions et les retours sur le projet.
+
+**Pourquoi mon fichier est-il refusé ?** Des pièces n'ont pas de matériau. Ajoute-en un à chaque pièce dans ton modèle 3D (même provisoire), puis réimporte (voir [Les matériaux](#les-matériaux)).
+
+**Pourquoi une pièce est-elle grisée en rouge dans la fiche de débit ?** Son matériau (verre, couleur, nom inconnu…) n'est pas pris en compte : il n'apparaît ni dans les exports, ni dans le calepinage. Corrige le nom du matériau dans ton modèle si c'est une erreur.
 
 ## Contribuer à la documentation
 
