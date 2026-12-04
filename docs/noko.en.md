@@ -88,7 +88,7 @@ It is **better to assign materials directly in the 3D model**: Noko then recogni
 |---|---|
 | <img src="img/icones/refresh.svg" width="22" height="22" alt="" align="center"> **Reload project** | Rereads the original file to update the project after a change in your 3D software. |
 | <img src="img/icones/open.svg" width="22" height="22" alt="" align="center"> **Open a file** | Opens another file. |
-| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Export** | Green button, drop-down menu: **Export Noko project** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (a `.noko` file containing the whole project), **Export as PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center"> or **Export for supplier** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Dispano, Jean Hue & Socoda). |
+| <img src="img/icones/save.svg" width="22" height="22" alt="" align="center"> **Export** | Green button: opens a window where you enter **your details** (company, contact, phone, email, address) and then choose the export: **Noko project** <img src="img/icones/buche.svg" width="16" height="16" alt="" align="center"> (a `.noko` file containing the whole project), **PDF** <img src="img/icones/pdf.svg" width="16" height="16" alt="" align="center">, **Dispano** or **Jean Hue & Socoda** <img src="img/icones/xls.svg" width="16" height="16" alt="" align="center"> (Excel sheets). |
 | <img src="img/icones/massif.svg" width="22" height="22" alt="" align="center"> **Material library** | Opens the material management window. |
 | <img src="img/icones/github.svg" width="22" height="22" alt="" align="center"> **Feedback & bugs** | Opens the GitHub tracker to report a problem. |
 | <img src="img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Clear** | Empties the current project. |
@@ -190,7 +190,8 @@ Your library of materials (name, density…), available from the home screen or 
 
 ## Exports: project, PDF and suppliers
 
-**Export** menu:
+**Export** window: your details are stored only in your browser; they are used on supplier sheets, and the company name appears at the top left of every PDF page.
+
 
 - **Export Noko project**: see the next section.
 - **Export as PDF**: a complete document — cover page (project, client, date), cutting list, nesting panel by panel, summary. The PDF follows the language selected in the tool.
