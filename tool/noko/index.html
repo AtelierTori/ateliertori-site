@@ -2917,6 +2917,11 @@ function noteExclu(inp, oui) {
     tr_.classList.add('exclu');
   }
 }
+/** Panneau dont toutes les pièces sont masquées (œil de la fiche de débit) : il disparaît de « Matières en stock », comme le massif. */
+function masqueStock(s) {
+  const k = cleGroupe(s.mat, s.ep), ps = S.pieces.filter(p => cleGroupe(p.mat, p.ep) === k);
+  return ps.length > 0 && ps.every(p => p.lig && p.lig.off);
+}
 function tableaux() {
   normaliserChants(); rendreTableChants();
   document.getElementById('version').textContent = VERSION;
@@ -2927,7 +2932,7 @@ function tableaux() {
   for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me'], ['sur-perte', 'perte']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
-    S.stock.map((s, i) => `<tr>
+    S.stock.map((s, i) => masqueStock(s) ? '' : `<tr>
       <td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-panneau"/></svg><input type="text" data-t="stock" data-i="${i}" data-k="mat" value="${esc(s.mat)}" aria-label="Matière"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="L" value="${s.L}" aria-label="Longueur"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="W" value="${s.W}" aria-label="Largeur"></td>
