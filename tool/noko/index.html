@@ -993,6 +993,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="sur-mw" title="Majoration de la largeur"><svg><use href="#i-largeur"/></svg>Largeur</label><div class="inp"><input type="number" id="sur-mw" min="0" step="1" value="7"><span>mm</span></div></div>
           <div class="mini"><label for="sur-mll" title="Majoration de la longueur"><svg><use href="#i-longueur"/></svg>Longueur</label><div class="inp"><input type="number" id="sur-mll" min="0" step="1" value="50"><span>mm</span></div></div>
           <div class="mini"><label for="sur-me" title="Épaisseur finie + cette valeur : épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54…)"><svg><use href="#i-epaisseur"/></svg>Épaisseur</label><div class="inp"><input type="number" id="sur-me" min="0" step="1" value="5"><span>mm</span></div></div>
+          <div class="mini"><label for="sur-perte" title="Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l'estimation du prix"><svg><use href="#i-massif"/></svg>Perte</label><div class="inp"><input type="number" id="sur-perte" min="0" max="200" step="1" value="25"><span>%</span></div></div>
         </div>
       </div>
     </aside>
@@ -1080,7 +1081,7 @@ function formatDefaut(mat) {
   return [2500, 1220];
 }
 const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
-const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
+const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5, perte: 25 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
 const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
 
@@ -1416,21 +1417,21 @@ function dimsOBB(P, N) {
 /* --- règles de l'atelier : classement des matières, sous-ensembles, majorations --- */
 const CHANTS = ['chants', 'chant'], PLACAGES = ['placage'];
 const PANNEAUX = ['MDF', 'MDF Hydrofuge', 'Aggloméré', 'Aggloméré replaqué', 'Mélaminé', 'CP peuplier', 'CP bouleau', 'CP okoumé', 'CP replaqué', 'OSB', 'Trois-plis chêne', '3 plis', 'CP', 'Panneau', 'Stratifié', 'Multiplis', 'HDF', 'Médium'];
-const MASSIFS = ['Chêne', 'Chêne blanc', 'Chêne bleu', 'Chêne rouge', 'Hêtre', 'Frêne', 'Châtaignier', 'Noyer', 'Merisier', 'Érable', 'Peuplier', 'Tilleul', 'Bouleau', 'Sapin', 'Épicéa', 'Pin sylvestre', 'Pin maritime', 'Douglas', 'Mélèze', 'Sipo', 'Sapelli', 'Moabi', 'Movingui', 'Ipé', 'Cumaru', 'Teck'];
+const MASSIFS = ['Chêne', 'Chêne blanc', 'Chêne bleu', 'Chêne rouge', 'Chêne jaune', 'Hêtre', 'Frêne', 'Frêne blanc', 'Frêne olivier', 'Sycomore', 'Érable sycomore', 'Noyer US', 'Noyer américain', 'Châtaignier', 'Noyer', 'Merisier', 'Érable', 'Peuplier', 'Tilleul', 'Bouleau', 'Sapin', 'Épicéa', 'Pin sylvestre', 'Pin maritime', 'Douglas', 'Mélèze', 'Sipo', 'Sapelli', 'Moabi', 'Movingui', 'Ipé', 'Cumaru', 'Teck'];
 /** Interprétation des matériaux (mots français, anglais, abréviations) : base d'avance pour reconnaître le genre d'un matériau, quelle que soit la façon dont il est écrit dans le modèle 3D (« CP_Peuplier », « Birch plywood », « Glass_Basic_01 »…). Les mots sont comparés sans accents ni majuscules ; « cp » est déjà lu « contreplaque ». */
 const INTERP = {
   chant: ['chant', 'chants', 'edge', 'edgeband', 'edgebanding', 'banding'],
   placage: ['placage', 'placages', 'veneer', 'veneers'],
-  panneau: ['contreplaque', 'contreplaques', 'multiplis', 'multipli', 'plywood', 'ply', 'plis', 'mdf', 'medium', 'hdf', 'osb', 'agglo', 'agglomere', 'agglomeres', 'particle', 'particleboard', 'chipboard', 'melamine', 'melamines', 'melamina', 'stratifie', 'stratifies', 'laminate', 'laminated', 'hpl', 'compact', 'panneau', 'panneaux', 'panel', 'panels', 'board', 'contrecolle', 'replaque', 'replaques', 'lamelle', 'lamibois', 'lvl', 'isorel'],
+  panneau: ['contreplaque', 'contreplaques', 'multiplis', 'multipli', 'plywood', 'ply', 'plis', 'mdf', 'medium', 'hdf', 'osb', 'agglo', 'agglomere', 'agglomeres', 'particle', 'particleboard', 'chipboard', 'melamine', 'melamines', 'melamina', 'stratifie', 'stratifies', 'laminate', 'laminated', 'hpl', 'compact', 'panneau', 'panneaux', 'panel', 'panels', 'board', 'late', 'latte', 'blockboard', 'lumber core', 'mdp', 'mfc', 'ctbx', 'ctbh', 'phenolique', 'bakelise', 'sandwich', 'alveolaire', 'honeycomb', 'plaque', 'plaques', 'veneered', 'faced', 'contrecolle', 'replaque', 'replaques', 'lamelle', 'lamibois', 'lvl', 'isorel'],
   autre: ['verre', 'vitre', 'vitrage', 'glace', 'glass', 'miroir', 'mirror', 'plexi', 'plexiglas', 'acrylique', 'acrylic', 'dibond', 'metal', 'acier', 'steel', 'inox', 'alu', 'aluminium', 'aluminum', 'laiton', 'brass', 'cuivre', 'copper', 'fer', 'iron', 'tissu', 'tissus', 'fabric', 'cuir', 'leather', 'mousse', 'foam', 'plastique', 'plastic', 'pvc', 'pierre', 'stone', 'marbre', 'marble', 'granit', 'beton', 'concrete', 'ceramique', 'carrelage', 'tile', 'papier', 'carton', 'peinture', 'paint', 'noir', 'blanc', 'black', 'white', 'rouge', 'red', 'bleu', 'blue', 'vert', 'green', 'jaune', 'yellow', 'gris', 'grey', 'gray'],
-  massif: ['chene', 'oak', 'hetre', 'beech', 'frene', 'ash', 'chataignier', 'chestnut', 'noyer', 'walnut', 'merisier', 'cerisier', 'cherry', 'erable', 'maple', 'peuplier', 'poplar', 'tilleul', 'linden', 'basswood', 'bouleau', 'birch', 'sapin', 'fir', 'epicea', 'spruce', 'pin', 'pine', 'douglas', 'meleze', 'larch', 'cedre', 'cedar', 'sipo', 'sapelli', 'moabi', 'movingui', 'ipe', 'cumaru', 'teck', 'teak', 'acajou', 'mahogany', 'okoume', 'poirier', 'pear', 'pommier', 'orme', 'elm', 'charme', 'hornbeam', 'aulne', 'alder', 'robinier', 'acacia', 'platane', 'olivier', 'olive', 'wenge', 'iroko', 'padouk', 'ebene', 'ebony', 'palissandre', 'rosewood', 'bambou', 'bamboo', 'massif', 'solid', 'lumber', 'timber'],
+  massif: ['chene', 'oak', 'hetre', 'beech', 'frene', 'ash', 'chataignier', 'chestnut', 'noyer', 'walnut', 'merisier', 'cerisier', 'cherry', 'erable', 'maple', 'peuplier', 'poplar', 'tilleul', 'linden', 'basswood', 'bouleau', 'birch', 'sapin', 'fir', 'epicea', 'spruce', 'pin', 'pine', 'douglas', 'meleze', 'larch', 'cedre', 'cedar', 'sipo', 'sapelli', 'moabi', 'movingui', 'ipe', 'cumaru', 'teck', 'teak', 'acajou', 'mahogany', 'okoume', 'poirier', 'pear', 'pommier', 'orme', 'elm', 'charme', 'hornbeam', 'aulne', 'alder', 'robinier', 'acacia', 'platane', 'olivier', 'olive', 'wenge', 'iroko', 'padouk', 'ebene', 'ebony', 'palissandre', 'rosewood', 'bambou', 'bamboo', 'sycomore', 'sycamore', 'hickory', 'pecan', 'noyer', 'ramin', 'hevea', 'rubberwood', 'kevazingo', 'bubinga', 'zebrano', 'zingana', 'afrormosia', 'merbau', 'framire', 'limba', 'samba', 'abachi', 'obeche', 'tulipier', 'tulipwood', 'whitewood', 'redwood', 'hemlock', 'cypres', 'cypress', 'if', 'yew', 'buis', 'boxwood', 'laurier', 'eucalyptus', 'lyptus', 'paulownia', 'balsa', 'sapele', 'utile', 'azobe', 'jatoba', 'angelique', 'ayous', 'tola', 'makore', 'niangon', 'koto', 'afzelia', 'doussie', 'radiata', 'thuya', 'thuja', 'saule', 'willow', 'marronnier', 'hickory', 'carya', 'wood', 'bois', 'epicea', 'spruce', 'mapple', 'oack', 'fraxinus', 'quercus', 'fagus', 'juglans', 'acer', 'pinus', 'abies', 'picea', 'larix', 'massif', 'solid', 'lumber', 'timber'],
 };
 const INTERP_SETS = Object.fromEntries(Object.entries(INTERP).map(([k, v]) => [k, new Set(v)]));
 /** 'chant' | 'placage' | 'panneau' | 'massif' d'après les mots du nom (un panneau l'emporte sur l'essence : « CP chêne » est un panneau) ; null si rien ne se reconnaît. */
 function interpreter(nom) {
   const mots = norm(String(nom || '').replace(/([a-zà-ÿ])([A-Z])/g, '$1 $2')).split(/[^a-z0-9]+/).filter(Boolean);
   // un mot de bois ou de panneau l'emporte : « Mélaminé blanc », « Chêne teinté noir » restent du bois
-  for (const g of ['chant', 'placage', 'panneau', 'massif', 'autre']) if (mots.some(m => INTERP_SETS[g].has(m))) return g;
+  for (const g of ['chant', 'placage', 'panneau', 'massif', 'autre']) if (mots.some(m => INTERP_SETS[g].has(m) || (m.length > 3 && m.endsWith('s') && INTERP_SETS[g].has(m.slice(0, -1))))) return g;
   return null;
 }
 const EP_COMMERCIALES = [18, 22, 27, 34, 41, 45, 54, 65, 80, 100];
@@ -2635,6 +2636,9 @@ const EN_EXACT = {
   'Épaisseur de débit : épaisseur commerciale supérieure la plus proche': 'Cutting thickness: next standard thickness up',
   'Majoration de la longueur': 'Length allowance',
   'Majoration de la largeur': 'Width allowance',
+  'Massif : volume majoré de la perte réglée dans les surcotes (défauts du bois, chutes de débit).': 'Solid wood: volume increased by the loss set in the allowances (wood defects, cutting offcuts).',
+  'Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l\'estimation du prix': 'Extra loss on solid wood (defects, knots, cutting offcuts), on top of the allowances: added to the volume for the price estimate',
+  'Perte': 'Loss',
   'Épaisseur finie + cette valeur : épaisseur commerciale supérieure la plus proche (18, 22, 27, 34, 41, 45, 54…)': 'Finished thickness + this value: next standard thickness up (18, 22, 27, 34, 41, 45, 54…)',
   'Quantités : m³ pour le massif, m² pour les panneaux, ml pour les chants': 'Quantities: m³ for solid wood, m² for panels, lm for edging',
   'Observations : reprises telles quelles dans la fiche de débit du PDF': 'Notes: copied as-is into the PDF cutting list',
@@ -2920,7 +2924,7 @@ function tableaux() {
   const actives = S.pieces.filter(actif);
   document.getElementById('kerf').value = S.kerf;
   document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande; majLibre(); appliquerPlisCartes();
-  for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me']]) document.getElementById(id).value = S.sur[k];
+  for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me'], ['sur-perte', 'perte']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
     S.stock.map((s, i) => `<tr>
@@ -3110,7 +3114,7 @@ function calculer() {
   const lignesAch = [...achats.values()];
   const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.util * a.prix : 0), 0);
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
-  let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep); m.cout = m.prix ? m.vol * m.prix : 0; coutMassif += m.cout; }
+  let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
   const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
     <div class="kpis">
@@ -3126,10 +3130,10 @@ function calculer() {
     ${aPrix ? (() => {
       const l = new Map();   // une ligne par matière et épaisseur
       for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.util; if (a.prix) { o.cout += a.util * a.prix; o.prix = true; } l.set(k, o); }
-      const lignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.vol, u: 'm³' })));
+      const lignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
       return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Utilisé</th><th class="r">Coût</th></tr>${lignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
-    ${aPrix ? `<p class="note-prix">Prix indicatifs HT, réglables dans Matières en stock${manque ? " (les panneaux sans prix sont comptés à 0)" : ''}. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l'épaisseur du plot.</p>` : ''}
+    ${aPrix ? `<p class="note-prix">Prix indicatifs HT, réglables dans Matières en stock${manque ? " (les panneaux sans prix sont comptés à 0)" : ''}. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l'épaisseur du plot.</p><p class="note-prix">Massif : volume majoré de la perte réglée dans les surcotes (défauts du bois, chutes de débit).</p>` : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
   for (const { g, r } of res) {
@@ -3970,7 +3974,7 @@ document.addEventListener('change', e => {
     if (l && l.matLibre) { changerMatiere(l, t.value); return; } }
   if (e.target.dataset.mnom !== undefined) { changerNomStock(e.target); return; }   // essence modifiée dans « Matières en stock » : toutes les pièces de ce groupe changent d'essence
   if (e.target.dataset.ovk !== undefined) { const t = e.target, l = t.dataset.i !== undefined ? S.pieces[+t.dataset.i]?.lig : S.fiche?.lignes[+t.dataset.ml]; majDebits(t.closest('tr'), l, t.dataset.i !== undefined, true); return; }
-  const k = { 'sur-pan': 'pan', 'sur-mw': 'mw', 'sur-mll': 'mll', 'sur-me': 'me' }[e.target.id]; if (!k) return;
+  const k = { 'sur-pan': 'pan', 'sur-mw': 'mw', 'sur-mll': 'mll', 'sur-me': 'me', 'sur-perte': 'perte' }[e.target.id]; if (!k) return;
   const v = +e.target.value; S.sur[k] = isFinite(v) && v >= 0 && e.target.value !== '' ? v : SUR_DEFAUT[k];
   recalculerFiche(); tout();
 });
