@@ -162,6 +162,7 @@ button.act.icone.tourne svg { animation: tourne .6s linear; }
 @keyframes tourne { to { transform: rotate(360deg); } }
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); z-index: 90; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; box-shadow: 0 10px 30px rgba(29,53,87,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
+#toast.ancre { left: auto; bottom: auto; transform: translate(8px, -50%); text-align: right; } #toast.ancre.on { transform: translate(0, -50%); }
 button.act:hover:not(:disabled) { transform: translateY(-1px); }
 .menu-wrap { position: relative; }
 button.act .chev { width: 14px; height: 14px; margin-left: -2px; }
@@ -201,7 +202,7 @@ button.act:disabled { opacity: 0.45; cursor: default; }
 button.act.primary svg { color: currentColor; }
 button.act.danger svg { color: var(--bad); }
 button.act.primary { background: var(--bad); color: #fff; }
-#btn-fichier.act.primary { background: #e2434d; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
+#btn-fichier.act.primary, #btn-pdf.act.primary { background: #e2434d; }   /* même rouge que « Ouvrir un fichier » de l'accueil */
 #btn-menu { display: none; }
 td.resume { display: none; }
 button.act.save { background: #2a9d8f; color: #fff; }
@@ -235,21 +236,27 @@ dialog#dlg-fbx { border: 0; border-radius: 22px; padding: 0; width: min(520px, 9
 dialog#dlg-fbx .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; } dialog#dlg-fbx .mat-pied { margin-top: 16px; display: flex; justify-content: flex-end; }
 #fbx-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); } #fbx-close svg { width: 22px; height: 22px; } #fbx-close:hover { color: var(--bad); background: transparent; transform: none; }
 dialog#dlg-export { border: 0; border-radius: 22px; padding: 0; overflow: auto; max-height: 92vh; width: min(600px, 94vw); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
+dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--line); }
+:root[data-theme="dark"] dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); } }
 dialog#dlg-export::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-export[open] { display: flex; flex-direction: column; }
 dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 #exp-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); }
 #exp-close svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible { color: var(--bad); background: transparent; transform: none; }
 .coord-aide { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; } .coord-grille .coord-large { grid-column: 1 / -1; }
+.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .coord-grille .coord-large { grid-column: 1 / -1; }
+.coord-grille > h3 { grid-column: 1 / -1; } .pbloc.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 16px; } @media (max-width: 560px) { .pbloc.coord-grille { grid-template-columns: 1fr; } }
+.coord-grille label { display: inline-flex; align-items: center; gap: 8px; } .coord-grille label svg { width: 18px; height: 18px; flex: none; }
+.pbloc .field > input[type=text] { flex: 1; min-width: 0; width: 100%; padding: 6px 0; background: transparent !important; border: 0 !important; border-radius: 0; text-align: left; font-size: 13px; box-shadow: none; }
 dialog#dlg-export .mat-pied { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
 .coord-ok { margin-left: 10px; padding: 2px 9px; border: 1px solid #2a9d8f; border-radius: 999px; color: #2a9d8f; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; vertical-align: 1px; } .coord-ok[hidden] { display: none; }
 .ast { margin-left: 2px; } .coord-bas .ast { margin: 0 4px 0 0; }
-.coord-bas { margin: 12px 0 0; font-size: 12.5px; }
+.coord-bas { margin: 12px 0 0; font-size: 12.5px; } .coord-bas + .coord-bas { margin-top: 6px; }
 #dlg-export button.presta-dispano { background: #0b5cab; color: #fff; } #dlg-export button.presta-socoda { background: #6d6e71; color: #fff; }
 #dlg-export button.act svg { color: currentColor; }
 .exp-titre { margin: 0 0 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); } .exp-titre + .coord-aide { margin-top: 0; } .coord-bas + .exp-titre { margin-top: 26px; } .exp-titre { margin-bottom: 12px; }
-.exp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .exp-actions .act { justify-content: flex-start; min-height: 44px; } @media (max-width: 560px) { dialog#dlg-export { width: 96vw; max-height: 90vh; } #dlg-export .mat-corps { padding: 14px 16px 18px; } .coord-grille { gap: 10px 10px; } .coord-grille .field { min-width: 0; } .coord-grille input { width: 100%; min-width: 0; box-sizing: border-box; } #dlg-export .mat-tete { padding: 14px 16px 0; } .coord-grille .field:nth-child(1), .coord-grille .field:nth-child(4) { grid-column: 1 / -1; } .exp-actions { gap: 8px; } .exp-actions .act { min-height: 42px; padding: 8px 10px; min-width: 0; font-size: 13px; gap: 8px; } .exp-actions .act svg { flex: none; width: 18px; height: 18px; } .coord-bas { font-size: 12px; margin-top: 10px; } .coord-bas + .exp-titre { margin-top: 18px; } }
+.exp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; } .exp-actions .ast { margin-left: -5px; } .exp-actions .act { justify-content: flex-start; min-height: 44px; } @media (max-width: 560px) { dialog#dlg-export { width: 96vw; max-height: 90vh; } #dlg-export .mat-corps { padding: 14px 16px 18px; } .coord-grille { gap: 10px 10px; } .coord-grille .field { min-width: 0; } .coord-grille input { width: 100%; min-width: 0; box-sizing: border-box; } #dlg-export .mat-tete { padding: 14px 16px 0; } .coord-grille .field:nth-child(1), .coord-grille .field:nth-child(4) { grid-column: 1 / -1; } .exp-actions { gap: 8px; } .exp-actions .act { min-height: 42px; padding: 8px 10px; min-width: 0; font-size: 13px; gap: 8px; } .exp-actions .act svg { flex: none; width: 18px; height: 18px; } .coord-bas { font-size: 12px; margin-top: 10px; } .coord-bas + .exp-titre { margin-top: 18px; } }
 .menu hr.sep { border: 0; border-top: 1px solid rgba(255,255,255,.28); margin: 6px 4px; }
 dialog#dlg-mat { border: 0; border-radius: 22px; padding: 0; overflow: hidden; width: min(1320px, 96vw); max-height: 90vh; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
 dialog#dlg-mat::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
@@ -400,7 +407,7 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 #cal-pop .cal-j.sel { background: var(--accent); color: var(--accent-ink); opacity: 1; font-weight: 600; } :root[data-theme="dark"] #cal-pop .cal-j.sel { background: #fff; color: #1d3557; }
 #cal-pop .cal-pied { display: flex; justify-content: center; margin-top: 10px; } #cal-pop .cal-auj { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--panel2); color: var(--ink); font: 600 12px/1 var(--font); cursor: pointer; } #cal-pop .cal-auj:hover { background: var(--accent-soft); }
 
-.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); gap: 4px; padding: 3px; } .pbloc .mini:has(#coupe) .coupe-sw::before { left: 3px; top: 3px; width: 24px; height: 24px; } .pbloc .mini:has(#coupe) .coupe-sw[data-libre="1"]::before { transform: translateX(28px); } .pbloc .mini:has(#coupe) .coupe-sw svg { width: 24px; height: 24px; padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
+.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); align-self: center; justify-self: auto; } .pbloc .mini:has(#coupe) .coupe-sw svg { padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
 
 #coupe-nom { font-weight: 400; color: var(--muted); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
@@ -981,6 +988,11 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <symbol id="i-matieres" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-libre" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-longueur" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-societe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M2.5 21h19M8 8h3M8 12h3M8 16h3"/></g></symbol>
+    <symbol id="i-contact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></g></symbol>
+    <symbol id="i-adresse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></g></symbol>
     <symbol id="i-lame" viewBox="0 0 24 24"><g transform="rotate(-90 12 12)"><path d="M7.0 2.0 L8.2 4.3 L10.1 2.5 L10.5 5.1 L12.9 3.9 L12.5 6.5 L15.1 6.1 L13.9 8.5 L16.5 8.9 L14.7 10.8 L17.0 12.0 L14.7 13.2 L16.5 15.1 L13.9 15.5 L15.1 17.9 L12.5 17.5 L12.9 20.1 L10.5 18.9 L10.1 21.5 L8.2 19.7 L7.0 22.0 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 10a2 2 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g></symbol>
     <symbol id="i-cube-iso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
     <symbol id="i-cube-persp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h12v11H3z"/><path d="M3 10l3-3h11l-2 3M17 7v9.5L15 21"/></g></symbol>
@@ -1080,23 +1092,22 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
-    <h3 class="exp-titre">Mes coordonnées<span class="ast" aria-hidden="true">*</span> <span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
-    <div class="coord-grille">
-      <div class="field"><label for="co-nom">Société</label><input type="text" id="co-nom" data-co="nom" autocomplete="organization"></div>
-      <div class="field"><label for="co-contact">Contact</label><input type="text" id="co-contact" data-co="contact" autocomplete="name"></div>
-      <div class="field"><label for="co-tel">Téléphone</label><input type="text" id="co-tel" data-co="tel" autocomplete="tel"></div>
-      <div class="field"><label for="co-mail">E-mail</label><input type="text" id="co-mail" data-co="mail" autocomplete="email"></div>
-      <div class="field coord-large"><label for="co-adresse">Adresse</label><input type="text" id="co-adresse" data-co="adresse" autocomplete="street-address"></div>
+    <div class="coord-grille pbloc">
+      <h3><svg><use href="#i-contact"/></svg><span>Mes coordonnées<span class="ast" aria-hidden="true">*</span></span><span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
+      <div class="field"><label for="co-nom"><svg><use href="#i-societe"/></svg>Société</label><input type="text" id="co-nom" data-co="nom" autocomplete="organization"></div>
+      <div class="field"><label for="co-contact"><svg><use href="#i-contact"/></svg>Contact</label><input type="text" id="co-contact" data-co="contact" autocomplete="name"></div>
+      <div class="field"><label for="co-tel"><svg><use href="#i-tel"/></svg>Téléphone</label><input type="text" id="co-tel" data-co="tel" autocomplete="tel"></div>
+      <div class="field"><label for="co-mail"><svg><use href="#i-mail"/></svg>E-mail</label><input type="text" id="co-mail" data-co="mail" autocomplete="email"></div>
+      <div class="field coord-large"><label for="co-adresse"><svg><use href="#i-adresse"/></svg>Adresse</label><input type="text" id="co-adresse" data-co="adresse" autocomplete="street-address"></div>
     </div>
-    <p class="coord-aide coord-bas"><span class="ast" aria-hidden="true">*</span> Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.</p>
-    <h3 class="exp-titre">Exporter</h3>
     <div class="exp-actions">
       <button type="button" class="act jaune" id="btn-save"><svg><use href="#i-buche"/></svg>Projet Noko</button>
       <button type="button" class="act primary" id="btn-pdf"><svg><use href="#i-pdf"/></svg>PDF</button>
-      <button type="button" class="act presta-dispano" data-presta="dispano"><svg><use href="#i-xls"/></svg>Dispano</button>
-      <button type="button" class="act presta-socoda" data-presta="jeanhue"><svg><use href="#i-xls"/></svg>Jean Hue &amp; Socoda</button>
+      <button type="button" class="act presta-dispano" data-presta="dispano"><svg><use href="#i-xls"/></svg>Dispano<span class="ast" aria-hidden="true">**</span></button>
+      <button type="button" class="act presta-socoda" data-presta="jeanhue"><svg><use href="#i-xls"/></svg>Jean Hue &amp; Socoda<span class="ast" aria-hidden="true">**</span></button>
     </div>
-    <p class="coord-aide coord-bas">Dans les fiches prestataires, la référence du panneau reste à compléter par vos soins ; chez Dispano, la référence du chant aussi (les chants plaqués sont marqués d'une croix). Chez Jean Hue &amp; Socoda, la lettre du chant est déduite du type de chant choisi (ABS, PVC, bois, stratifié, kraft…) : pensez à la vérifier.</p>
+    <p class="coord-aide coord-bas"><span class="ast" aria-hidden="true">*</span> Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.</p>
+    <p class="coord-aide coord-bas"><span class="ast" aria-hidden="true">**</span> Version bêta : vérifiez les fiches prestataires et ajoutez-y les références produits.</p>
   </div>
 </dialog>
 <dialog id="dlg-mat">
@@ -2568,6 +2579,7 @@ const EN_EXACT = {
   'Dispano': 'Dispano',
   'Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.': 'Your details are added to the supplier sheets. They are stored only in your browser.',
   'Mes coordonnées': 'My details',
+  'Version bêta : vérifiez les fiches prestataires et ajoutez-y les références produits.': 'Beta version: check the supplier sheets and add the product references.',
   'Ces informations apparaissent sur les fiches prestataires. Elles sont enregistrées uniquement dans ce navigateur : elles ne sont jamais envoyées ni ajoutées au projet.': 'This information appears on supplier sheets. It is stored only in this browser: it is never sent anywhere or added to the project.',
   'Société': 'Company',
   'Contact': 'Contact',
@@ -4400,7 +4412,17 @@ const idb = (mode, fn) => new Promise((ok, ko) => { try { const r = indexedDB.op
 const memoriserSource = (h, f) => { SOURCE = h ? { h, modif: f.lastModified, taille: f.size } : null; idb('readwrite', s => h ? s.put(h, 'source') : s.delete('source')).catch(() => {}); };
 idb('readonly', s => s.get('source')).then(h => { if (h && !SOURCE) SOURCE = { h, modif: 0, taille: 0 }; }).catch(() => {});
 let toastT = 0;
-function toast(m) { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m, ancre) {
+  let t = document.getElementById('toast'), neuf = !t;
+  if (neuf) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); }
+  t.textContent = m;
+  const avant = t.classList.contains('ancre'), el = ancre && document.getElementById(ancre), r = el && el.getBoundingClientRect();
+  if (r && r.left > 220) { t.classList.add('ancre'); t.style.top = (r.top + r.height / 2) + 'px'; t.style.right = (innerWidth - r.left + 10) + 'px'; t.style.maxWidth = (r.left - 24) + 'px'; }   // à gauche du bouton qui l'a déclenché
+  else { t.classList.remove('ancre'); t.style.top = t.style.right = t.style.maxWidth = ''; }
+  if (neuf) document.body.appendChild(t);
+  else if (avant !== t.classList.contains('ancre')) { t.style.transition = 'none'; void t.offsetWidth; t.style.transition = ''; }
+  void t.offsetWidth;
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 const lireFichier = async (f, h) => { if (!f) return; await ouvrir(f); memoriserSource(h || null, f); };
 input.addEventListener('change', () => { lireFichier(input.files[0]); input.value = ''; });
 async function choisirFichier() {
@@ -4417,10 +4439,10 @@ async function actualiser() {
     const h = SOURCE.h;
     if (h.queryPermission && await h.queryPermission({ mode: 'read' }) !== 'granted' && await h.requestPermission({ mode: 'read' }) !== 'granted') return;
     const f = await h.getFile();
-    if (SOURCE.modif && f.lastModified === SOURCE.modif && f.size === SOURCE.taille) { toast('Déjà à jour : ' + f.name); return; }
+    if (SOURCE.modif && f.lastModified === SOURCE.modif && f.size === SOURCE.taille) { toast('Déjà à jour : ' + f.name, 'btn-refresh'); return; }
     await ouvrir(f, true); memoriserSource(h, f);
-    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')');
-  } catch (e) { memoriserSource(null); toast('Fichier d\'origine introuvable : choisis-le à nouveau.'); choisirFichier(); }
+    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')', 'btn-refresh');
+  } catch (e) { memoriserSource(null); toast('Fichier d\'origine introuvable : choisis-le à nouveau.', 'btn-refresh'); choisirFichier(); }
 }
 // dépôt d'un fichier n'importe où dans la page
 const zone = () => document.getElementById('zone-depot');
