@@ -372,6 +372,19 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .mini .inp input { padding: 6px 26px 6px 9px; font-size: 13px; border-radius: 9px; background: var(--panel); }
 .mini .inp span { right: 8px; font-size: 11px; }
 .mini[hidden] { display: none; }
+/* Paramètres : un seul cadre par réglage, de gauche à droite : icône · fonction · valeur · unité */
+.pbloc .mini, .pbloc .field { flex-direction: row; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; background: var(--panel); border: 1px solid transparent; border-radius: 10px; transition: background .15s, border-color .15s; }
+.pbloc .mini:hover, .pbloc .field:hover { border-color: var(--line); } .pbloc .mini:focus-within, .pbloc .field:focus-within { background: var(--panel2); border-color: transparent; }
+.pbloc .mini label, .pbloc .field label { flex: none; margin: 0; }
+.pbloc .mini .inp, .pbloc .field .inp { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; position: static; }
+.pbloc .mini .inp input, .pbloc .field .inp input { flex: 1; min-width: 0; width: 100%; padding: 6px 0; background: transparent !important; border: 0 !important; border-radius: 0; text-align: right; font-size: 13px; box-shadow: none; }
+.pbloc .mini .inp input[type=number] { -moz-appearance: textfield; } .pbloc .mini .inp input::-webkit-outer-spin-button, .pbloc .mini .inp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pbloc .mini .inp span { position: static; transform: none; flex: none; font-size: 11px; min-width: 20px; text-align: left; }
+.pbloc .field .inp input[type=text] { text-align: left; } .pbloc .field .inp input[type=date] { text-align: right; padding-right: 0 !important; }
+.pbloc .field label { white-space: nowrap; }
+.pbloc .mini:has(#coupe) { grid-column: 1 / -1; justify-content: space-between; padding-right: 4px; } .pbloc .mini:has(#sur-pan) { grid-column: 1 / -1; }
+.pbloc .mini:has(#coupe) .coupe-sw { background: transparent; }
+
 #lb-libre b { font-weight: 600; color: var(--ink); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
 .coupe-sw { position: relative; display: inline-flex; justify-self: start; align-self: start; width: fit-content !important; flex: none; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }
