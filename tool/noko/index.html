@@ -425,9 +425,9 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 .resume dt { color: var(--muted); font-size: 12.5px; }
 .resume dd { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 500; }
 .card { background: var(--panel); border: 0; border-radius: 22px; padding: 22px; min-width: 0; }
-.card:not(.welcome) { box-shadow: 0 0 0 1px var(--line); }
-:root[data-theme="dark"] .card:not(.welcome) { box-shadow: 0 0 0 1px rgba(140, 175, 220, .12); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card:not(.welcome) { box-shadow: 0 0 0 1px rgba(140, 175, 220, .12); } }
+.card:not(.welcome):not(#card-vue), .group { box-shadow: 0 0 0 1px var(--line); }
+:root[data-theme="dark"] .card:not(.welcome):not(#card-vue), :root[data-theme="dark"] .group { box-shadow: 0 0 0 1px rgba(140, 175, 220, .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card:not(.welcome):not(#card-vue), :root:not([data-theme="light"]) .group { box-shadow: 0 0 0 1px rgba(140, 175, 220, .12); } }
 h2 { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 input, select, button { font: inherit; color: inherit; }
 input[type="text"], input[type="number"], input[type="date"] {
@@ -533,7 +533,7 @@ table.ventil td { padding: 3px 0; border-top: 1px solid var(--line); }
   #card-vue #vue3d { touch-action: pan-y; }
   input, select { font-size: 16px; }
 }
-#card-vue { position: relative; overflow: hidden; display: flex; flex-direction: column; height: var(--vue-h, 460px); max-height: calc(100vh - 24px); box-shadow: 0 12px 32px rgba(20, 42, 74, .22); background: var(--grad-hero); color: #fff; }
+#card-vue { position: relative; overflow: hidden; display: flex; flex-direction: column; height: var(--vue-h, 460px); max-height: calc(100vh - 24px); box-shadow: 0 12px 32px rgba(20, 42, 74, .22), 0 0 0 1px rgba(140, 175, 220, .12); background: var(--grad-hero); color: #fff; }
 #card-vue > h2, #card-vue > .legende, #card-vue > .hint { position: relative; z-index: 1; pointer-events: none; }
 #card-vue > .legende { margin-top: auto; max-width: calc(100% - 100px); }
 .vue-opts { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: flex; gap: 8px; }
