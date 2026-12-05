@@ -315,8 +315,8 @@ dialog#dlg-mat button.act:not(.primary):not(.save) { background: var(--panel2); 
 * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
 /* grille sur 12 colonnes : paramètres (1/3) + aperçu 3D (2/3) ; matières en stock (2/3) + synthèse (1/3) ; fiche de débit sur toute la largeur ; calepinage (2/3) */
-.layout { display: flex; flex-direction: column; gap: 18px; }
-.page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.layout { display: flex; flex-direction: column; gap: 10px; }
+.page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 .page > * { min-width: 0; }
 #card-params { grid-area: 1 / 1 / 2 / 5; align-self: start; }
 #card-vue, #vue-fantome { grid-area: 1 / 5 / 2 / 13; }
@@ -330,7 +330,7 @@ dialog#dlg-mat button.act:not(.primary):not(.save) { background: var(--panel2); 
 .layout.vide .page > :not(#resultats) { display: none; }
 .layout.vide #resultats { grid-area: 1 / 1 / 2 / 13; }
 @media (max-width: 1000px) {
-  .page { display: flex; flex-direction: column; gap: 18px; }
+  .page { display: flex; flex-direction: column; gap: 10px; }
   #card-vue { height: auto; min-height: 420px; max-height: none; }
 }
 .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -385,9 +385,24 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .pbloc .mini:has(#coupe) { justify-content: flex-start; flex-wrap: wrap; gap: 4px 7px; padding: 0 0 0 4px; min-width: 0; background: none; border-color: transparent; } .pbloc .mini:has(#coupe):hover, .pbloc .mini:has(#coupe):focus-within { background: none; border-color: transparent; }
 @media (max-width: 1400px) { .pbloc > .pg { grid-template-columns: minmax(0, 1fr); } }   /* colonne étroite : un cadre par ligne, pour que la valeur reste lisible */
 .pbloc .mini .inp input { min-width: 34px; }
-.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); gap: 4px; padding: 3px; } .pbloc .mini:has(#coupe) .coupe-sw::before { left: 3px; top: 3px; width: 24px; height: 24px; } .pbloc .mini:has(#coupe) .coupe-sw[data-libre="1"]::before { transform: translateX(28px); } .pbloc .mini:has(#coupe) .coupe-sw svg { width: 24px; height: 24px; padding: 4px; } .pbloc .mini:has(#coupe) label { font-size: 11px; } #coupe-nom { font-size: 12.5px; }
+/* sélecteur de date aux couleurs de l'outil (remplace le calendrier du navigateur) */
+input[type=date]::-webkit-calendar-picker-indicator { display: none; }
+.cal-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: color .15s, background .15s; } .cal-btn:hover { color: var(--ink); background: var(--panel2); } .cal-btn svg { width: 18px; height: 18px; }
+#cal-pop { position: fixed; z-index: 90; width: 268px; padding: 14px; border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: 0 12px 40px rgba(10, 20, 40, .35), 0 0 0 1px var(--line); font: 500 13px/1 var(--font); }
+#cal-pop[hidden] { display: none; }
+#cal-pop .cal-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+#cal-pop .cal-mois { font-weight: 600; font-size: 14px; text-transform: capitalize; }
+#cal-pop .cal-nav { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--panel2); color: var(--ink); cursor: pointer; } #cal-pop .cal-nav:hover { background: var(--accent-soft); } #cal-pop .cal-nav svg { width: 16px; height: 16px; }
+#cal-pop .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+#cal-pop .cal-sem { padding: 4px 0 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#cal-pop .cal-j { height: 32px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: background .12s, color .12s; } #cal-pop .cal-j:hover { background: var(--accent-soft); }
+#cal-pop .cal-j.autre { color: var(--muted); opacity: .55; } #cal-pop .cal-j.auj { border-color: var(--accent); }
+#cal-pop .cal-j.sel { background: var(--accent); color: var(--accent-ink); opacity: 1; font-weight: 600; } :root[data-theme="dark"] #cal-pop .cal-j.sel { background: #fff; color: #1d3557; }
+#cal-pop .cal-pied { display: flex; justify-content: center; margin-top: 10px; } #cal-pop .cal-auj { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--panel2); color: var(--ink); font: 600 12px/1 var(--font); cursor: pointer; } #cal-pop .cal-auj:hover { background: var(--accent-soft); }
 
-#coupe-nom { font-weight: 600; color: var(--ink); }
+.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); gap: 4px; padding: 3px; } .pbloc .mini:has(#coupe) .coupe-sw::before { left: 3px; top: 3px; width: 24px; height: 24px; } .pbloc .mini:has(#coupe) .coupe-sw[data-libre="1"]::before { transform: translateX(28px); } .pbloc .mini:has(#coupe) .coupe-sw svg { width: 24px; height: 24px; padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
+
+#coupe-nom { font-weight: 400; color: var(--muted); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
 .coupe-sw { position: relative; display: inline-flex; justify-self: start; align-self: start; width: fit-content !important; flex: none; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }
 .coupe-sw::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #e2434d; transform: translateX(0); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1), background-color .3s ease; }   /* pastille qui glisse : rouge = guillotine, jaune = libre */
@@ -1009,8 +1024,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
       <div class="pbloc"><h3>Informations générales</h3>
         <div class="pg">
           <div class="field"><label for="projet">Projet</label><div class="inp"><input type="text" id="projet" placeholder="Nom du projet" autocomplete="off" style="padding-right:12px"></div></div>
-          <div class="field"><label for="client">Client<i class="info" title="Affiché sur la page de garde du PDF." aria-label="Information">i</i></label><div class="inp"><input type="text" id="client" placeholder="Client" autocomplete="off" style="padding-right:12px"></div></div>
-          <div class="field"><label for="date">Date</label><div class="inp"><input type="date" id="date" style="padding-right:8px; width:100%"></div></div>
+          <div class="field" title="Affiché sur la page de garde du PDF."><label for="client">Client</label><div class="inp"><input type="text" id="client" placeholder="Client" autocomplete="off" style="padding-right:12px"></div></div>
+          <div class="field"><label for="date">Date</label><div class="inp"><input type="date" id="date" style="width:100%"><button type="button" class="cal-btn" id="cal-btn" aria-label="Choisir une date" title="Choisir une date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div></div>
           <div class="field" hidden><label id="lb-unites">Unités</label><div class="unites" role="group" aria-labelledby="lb-unites"><button type="button" data-unite="mm" aria-pressed="true" title="Système métrique (mm, m², m³)"><svg aria-hidden="true"><use href="#i-regle-mm"/></svg>mm</button><button type="button" data-unite="in" aria-pressed="false" title="Système impérial (pouces, pieds)"><svg aria-hidden="true"><use href="#i-regle-in"/></svg>in</button></div></div>
         </div>
       </div>
@@ -2619,6 +2634,11 @@ const EN_EXACT = {
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
   'Utilisé': 'Used',
+  "Aujourd'hui": 'Today',
+  'Choisir une date': 'Pick a date',
+  'Calendrier': 'Calendar',
+  'Mois précédent': 'Previous month',
+  'Mois suivant': 'Next month',
   'Quantité': 'Quantity',
   'Coût': 'Cost',
   'Prix indicatifs HT, réglables dans Matières en stock. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l\'épaisseur du plot.': 'Indicative prices excl. tax, adjustable in Stock materials. Panels: used areas, no offcuts; solid wood: area of the parts at the plank thickness.',
@@ -2922,6 +2942,38 @@ function poserLangue(l, depart) {
   if (!depart) { try { localStorage.setItem('tori-lang', LANG); } catch (e) {} if (typeof tout === 'function') tout(); if (typeof afficherMats === 'function') afficherMats(); }
 }
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lien-legal');if(a&&document.documentElement.lang==='en')a.href='https://www.ateliertori.com/en/legal-notice';},true);
+/** Sélecteur de date maison (même habillage que le reste de l'outil) : ouvert par l'icône du champ Date. */
+(() => {
+  const btn = document.getElementById('cal-btn'), champ = document.getElementById('date'); if (!btn || !champ) return;
+  const pop = document.createElement('div'); pop.id = 'cal-pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Calendrier'); document.body.appendChild(pop);
+  let an = 0, mois = 0;
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const fleche = g => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (g ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+  const dessiner = () => {
+    const loc = LANG === 'en' ? 'en-GB' : 'fr-FR', sel = champ.value, auj = iso(new Date());
+    const premier = new Date(an, mois, 1), decal = (premier.getDay() + 6) % 7;   // semaine du lundi au dimanche
+    const jours = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(loc, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i)));
+    let h = '<div class="cal-tete"><button type="button" class="cal-nav" data-d="-1" aria-label="Mois précédent">' + fleche(true) + '</button><span class="cal-mois">' + new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(premier) + '</span><button type="button" class="cal-nav" data-d="1" aria-label="Mois suivant">' + fleche(false) + '</button></div><div class="cal-grille">';
+    h += jours.map(j => '<span class="cal-sem">' + j + '</span>').join('');
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(an, mois, 1 - decal + i), v = iso(d);
+      h += '<button type="button" class="cal-j' + (d.getMonth() !== mois ? ' autre' : '') + (v === auj ? ' auj' : '') + (v === sel ? ' sel' : '') + '" data-v="' + v + '">' + d.getDate() + '</button>';
+    }
+    pop.innerHTML = h + '</div><div class="cal-pied"><button type="button" class="cal-auj" data-v="' + auj + '">Aujourd\'hui</button></div>';
+  };
+  const placer = () => { const r = champ.closest('.field').getBoundingClientRect(), h = pop.offsetHeight || 330; let x = Math.min(Math.max(8, r.left), innerWidth - pop.offsetWidth - 8), y = r.bottom + 8; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8); pop.style.left = x + 'px'; pop.style.top = y + 'px'; };
+  const fermer = () => { pop.hidden = true; };
+  const ouvrir = () => { const d = /^\d{4}-\d{2}-\d{2}$/.test(champ.value) ? new Date(champ.value + 'T12:00:00') : new Date(); an = d.getFullYear(); mois = d.getMonth(); dessiner(); pop.hidden = false; placer(); };
+  btn.addEventListener('click', e => { e.stopPropagation(); pop.hidden ? ouvrir() : fermer(); });
+  pop.addEventListener('click', e => {
+    e.stopPropagation(); const n = e.target.closest('.cal-nav'), j = e.target.closest('[data-v]');
+    if (n) { const d = new Date(an, mois + (+n.dataset.d), 1); an = d.getFullYear(); mois = d.getMonth(); dessiner(); return; }
+    if (j) { champ.value = j.dataset.v; champ.dispatchEvent(new Event('input', { bubbles: true })); champ.dispatchEvent(new Event('change', { bubbles: true })); fermer(); }
+  });
+  document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) fermer(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { fermer(); btn.focus(); } });
+  addEventListener('resize', () => { if (!pop.hidden) placer(); });
+})();
 const VERSION = 'bêta';   // version du projet, affichée à côté du titre et dans l'onglet
 (() => {   // onglet du navigateur : titre avec la version (le favicon est déclaré dans l'en-tête : logo noir en thème clair, blanc en thème sombre)
   document.title = 'Atelier Tori | Noko';
