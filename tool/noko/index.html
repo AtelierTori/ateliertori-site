@@ -243,16 +243,8 @@ dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--
 dialog#dlg-export::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-export[open] { display: flex; flex-direction: column; }
 dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-dialog#dlg-ch { border: 0; border-radius: 22px; padding: 0; overflow: auto; max-height: 92vh; width: min(600px, 94vw); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
-dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--line); }
-:root[data-theme="dark"] dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); } }
-dialog#dlg-ch::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
-dialog#dlg-ch[open] { display: flex; flex-direction: column; }
-dialog#dlg-ch .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-dialog#dlg-ch { width: min(460px, 94vw); } dialog#dlg-ch .mat-corps p { margin: 0; font-size: 14px; line-height: 1.5; } dialog#dlg-ch .exp-actions { margin-top: 20px; } dialog#dlg-ch .exp-actions .act { justify-content: center; } dialog#dlg-ch button.act.primary { background: #e2434d; color: #fff; }
-#exp-close, #ch-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); }
-#exp-close svg, #ch-close svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible, #ch-close:hover, #ch-close:focus-visible { color: var(--bad); background: transparent; transform: none; }
+#exp-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); }
+#exp-close svg svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible:hover:focus-visible { color: var(--bad); background: transparent; transform: none; }
 .coord-aide { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .coord-grille .coord-large { grid-column: 1 / -1; }
 .coord-grille > h3 { grid-column: 1 / -1; } .pbloc.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 16px; } @media (max-width: 560px) { .pbloc.coord-grille { grid-template-columns: 1fr; } }
@@ -418,6 +410,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .pbloc .field .inp input[type=text] { text-align: left; } .pbloc .field .inp input[type=date] { text-align: right; padding-right: 0 !important; }
 .pbloc .field label { white-space: nowrap; }
 .pbloc .mini:has(#coupe) { justify-content: flex-start; flex-wrap: wrap; gap: 4px 7px; padding: 0 0 0 4px; min-width: 0; background: none; border-color: transparent; } .pbloc .mini:has(#coupe):hover, .pbloc .mini:has(#coupe):focus-within { background: none; border-color: transparent; }
+.pbloc .mini:has(#chsous) { justify-content: flex-start; flex-wrap: wrap; gap: 4px 7px; padding: 0 0 0 4px; min-width: 0; background: none; border-color: transparent; } .pbloc .mini:has(#chsous):hover, .pbloc .mini:has(#chsous):focus-within { background: none; border-color: transparent; }
 @media (max-width: 1400px) { .pbloc > .pg { grid-template-columns: minmax(0, 1fr); } }   /* colonne étroite : un cadre par ligne, pour que la valeur reste lisible */
 .pbloc .mini .inp input { min-width: 34px; }
 /* sélecteur de date aux couleurs de l'outil (remplace le calendrier du navigateur) */
@@ -436,8 +429,10 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 #cal-pop .cal-pied { display: flex; justify-content: center; margin-top: 10px; } #cal-pop .cal-auj { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--panel2); color: var(--ink); font: 600 12px/1 var(--font); cursor: pointer; } #cal-pop .cal-auj:hover { background: var(--accent-soft); }
 
 .pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); align-self: center; justify-self: auto; } .pbloc .mini:has(#coupe) .coupe-sw svg { padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
+.pbloc .mini:has(#chsous) .coupe-sw { background: var(--panel); align-self: center; justify-self: auto; } .pbloc .mini:has(#chsous) .coupe-sw svg { padding: 4px; } .pbloc .mini:has(#chsous) label, #chsous-nom { font-size: 11.5px; }
 
 #coupe-nom { font-weight: 400; color: var(--muted); }
+#chsous-nom { font-weight: 400; color: var(--muted); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
 .coupe-sw { position: relative; display: inline-flex; justify-self: start; align-self: start; width: fit-content !important; flex: none; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }
 .coupe-sw::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #e2434d; transform: translateX(0); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1), background-color .3s ease; }   /* pastille qui glisse : rouge = guillotine, jaune = libre */
@@ -820,9 +815,13 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .card > .plier { top: 7px; right: 12px; } .group > .plier { top: 13px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
   #card-params .pbloc > .pg:not(.pg-info) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux paramètres par ligne */
   #card-params .pbloc > .pg > .mini:has(#coupe) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
+  #card-params .pbloc > .pg > .mini:has(#chsous) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
   #card-params .mini:has(#coupe) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
+  #card-params .mini:has(#chsous) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
   #card-params .mini:has(#coupe) #coupe-nom { grid-area: 2 / 1; font-size: 11px; line-height: 1.15; align-self: start; }
+  #card-params .mini:has(#chsous) #chsous-nom { grid-area: 2 / 1; font-size: 11px; line-height: 1.15; align-self: start; }
   #card-params .mini:has(#coupe) #coupe { grid-area: 1 / 2 / 3 / 3; }
+  #card-params .mini:has(#chsous) #chsous { grid-area: 1 / 2 / 3 / 3; }
   #card-params .pg:not(.pg-info) .mini { padding-inline: 8px 12px; gap: 6px; }
   #card-params .pg:not(.pg-info) .mini label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #card-params .pg:not(.pg-info) .mini .inp { flex: 1 1 0; min-width: 0; }
@@ -1029,6 +1028,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <symbol id="i-buche" viewBox="0.8 -3.34 24.6 29.94"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></symbol>
     <symbol id="i-regle-mm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 7v4.6M8.5 7v2.6M11.5 7v4.6M14.5 7v2.6M17.5 7v4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-regle-in" viewBox="0 0 24 24"><path d="M4 3.5h5v11h11.5v5.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h-2.2M9 10h-1.4M9 13h-2.2M12.5 14.5v2.2M15.5 14.5v1.4M18.5 14.5v2.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-chs-off" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/></symbol>
+    <symbol id="i-chs-on" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
     <symbol id="i-libre-off" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M9 3v18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
     <symbol id="i-libre-on" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v18M12 12h9M16.5 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
     <symbol id="i-xls" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 12h7M8.5 15h7M8.5 18h7M12 11.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
@@ -1112,6 +1113,11 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="sur-perte" title="Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l'estimation du prix"><svg><use href="#i-trash"/></svg>Perte</label><div class="inp"><input type="number" id="sur-perte" min="0" max="200" step="1" value="25"><span>%</span></div></div>
         </div>
       </div>
+      <div class="pbloc"><h3><svg><use href="#i-chant"/></svg>Chants</h3>
+        <div class="pg">
+          <div class="mini"><label id="lb-chsous"><span>Soustraire l'épaisseur</span></label><button type="button" id="chsous" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-chs-off"/></svg><svg class="c-l"><use href="#i-chs-on"/></svg></button><b id="chsous-nom">Non</b></div>
+        </div>
+      </div>
     </aside>
     <section class="card" id="card-vue" hidden>
       <h2>Aperçu 3D</h2>
@@ -1140,13 +1146,6 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 </main>
 <footer class="site-footer pied-app"><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></footer>
 </div>
-<dialog id="dlg-ch">
-  <header class="mat-tete"><h2>Export PDF</h2><button type="button" id="ch-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="mat-corps">
-    <p>Des chants sont posés sur certaines pièces. Soustraire l'épaisseur des chants aux dimensions finies dans le PDF ?</p>
-    <div class="exp-actions"><button type="button" class="act" id="ch-non">Non</button><button type="button" class="act primary" id="ch-oui">Oui</button></div>
-  </div>
-</dialog>
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
@@ -1206,20 +1205,20 @@ const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
 /** Chute de panneau jugée réutilisable sur un autre projet : au moins 500 mm sur chacun des deux côtés (plus petite, elle est comptée comme perte et facturée). */
 const CHUTE_MIN = 500;
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5, perte: 25 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
-const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
+const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, chSous: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
 
 /* ------------------------------------------------------------ stockage local */
 const CLE = 'calepinage-atelier-v2';
 function sauver() {
-  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, sur2: S.sur, presets: S.presets, chants: S.chants })); } catch (e) { /* stockage indisponible : on continue sans */ }
+  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, chSous: S.chSous, sur2: S.sur, presets: S.presets, chants: S.chants })); } catch (e) { /* stockage indisponible : on continue sans */ }
 }
 function charger() {
   try {
     const raw = localStorage.getItem(CLE);
     if (!raw) return;
     const d = JSON.parse(raw);
-    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
+    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.chSous = d.chSous === true; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
   } catch (e) { /* ignoré */ }
 }
 
@@ -1313,7 +1312,7 @@ function enregistrerProjet() {
   const r3 = a => Array.from(a, x => Math.round(x * 1000) / 1000);
   const d = {
     format: 'noko-projet', version: 1, enregistre: new Date().toISOString(),
-    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, sur: S.sur,
+    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, chSous: S.chSous, sur: S.sur,
     fiche: S.fiche, stock: S.stock, massifs: S.massifs, manuel: S.manuel, chants: S.chants, prix: PRIX, fbx: S.fbx === true, ses: S.ses || [],
     pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 })),
     vue: (S.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: r3(b.P), idx: Array.from(b.idx) })),
@@ -1327,7 +1326,7 @@ function enregistrerProjet() {
 }
 function restaurerProjet(d) {
   if (!d || d.format !== 'noko-projet' && d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
-  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.chants = []; S.chantDernier = d.chantDernier || 0; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur) Object.assign(S.sur, d.sur);
+  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.chSous = d.chSous === true; S.chants = []; S.chantDernier = d.chantDernier || 0; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur) Object.assign(S.sur, d.sur);
   S.fiche = d.fiche || null; marquerExclus(S.fiche); for (const l of S.fiche ? S.fiche.lignes : []) if (l.matLibre && l.mat && !matReconnue(l.mat) && (l.kind === 'panneau' || l.kind === 'massif')) TYPE_LIBRE[norm(l.mat)] = l.kind === 'massif' ? 'e' : 'p';   // matières créées à la main : leur genre est conservé
   S.stock = d.stock || []; S.massifs = Array.isArray(d.massifs) ? d.massifs : []; S.manuel = d.manuel === true; S.nouvelles = []; S.fbx = d.fbx === true; S.ses = Array.isArray(d.ses) ? d.ses : [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
@@ -1667,12 +1666,13 @@ function recapDe(lignes) {
   return recap.map(r => ({ type: LIBELLE[r.kind], ep: fmtc(r.ep, 2), mat: r.mat, total: fmtc(r.total, DEC_RECAP[r.kind]), unite: UNITE[r.kind] }));
 }
 /** Recalcule une ligne de la fiche (dimensions de débit, quantité) depuis ses dimensions finies et les majorations en vigueur ; les valeurs de débit saisies à la main (l.ov) priment. */
+const dedCh = l => { if (!S.chSous || !l || (l.kind !== 'panneau' && l.kind !== 'placage')) return [0, 0]; const z = S.pieces.find(p => p.lig === l); return z ? deductionChants(z) : [0, 0]; };   // épaisseur des chants à retrancher (mode « Chants » des paramètres)
 function majLigne(l) {
   if (!l.kind) return;
   l.exclu = (l.kind === 'massif' || l.kind === 'panneau') && !!(l.mat || '').trim() && norm(l.mat) !== 'non defini' && !matReconnue(l.mat);   // matériau étranger au bois : pas pris en compte
   if (l.exclu) l.off = true;
   l.incomplet = !!l.neuf && !(String(l.nom || '').trim() && +l.qt > 0 && String(l.mat || '').trim() && norm(l.mat) !== 'non defini' && +l.L > 0 && +l.W > 0 && +l.E > 0);   // pièce créée à la main : tant que tout n'est pas renseigné, elle n'est comptée nulle part
-  const [a, b, c] = majorer(l.nom, l.kind, [l.L, l.W, l.E], []), ov = l.ov || {};
+  const [a, b, c] = majorer(l.nom, l.kind, [l.L - dedCh(l)[0], l.W - dedCh(l)[1], l.E], []), ov = l.ov || {};
   const mL = ov.mL ?? a, mW = b === null ? null : (ov.mW ?? b), mE = c === null ? null : (ov.mE ?? c), q = quantite(l.kind, +l.qt || 1, mL, mW, mE);
   Object.assign(l, { mL: r2(mL), mW: mW === null ? null : r2(mW), mE: mE === null ? null : r2(mE), _q: q,
     m3: l.kind === 'massif' ? fmtc(q, 5) : '', m2: l.kind === 'panneau' || l.kind === 'placage' ? fmtc(q, 4) : '', ml: l.kind === 'chant' ? fmtc(q, 2) : '' });
@@ -1682,7 +1682,7 @@ const majRecap = () => { if (S.fiche && S.fiche.lignes.every(l => l.kind)) S.fic
 const surPiece = p => /placage/i.test(p.mat) ? 10 : S.sur.pan;
 function majPiece(p) {
   if (p.lig && p.lig.kind) { p.L = p.lig.mL; p.W = p.lig.mW; }
-  else if (p.fL > 0 && p.fW > 0) { p.L = r2(p.fL + surPiece(p)); p.W = r2(p.fW + surPiece(p)); }
+  else if (p.fL > 0 && p.fW > 0) { p.L = r2(p.fL - (S.chSous ? deductionChants(p)[0] : 0) + surPiece(p)); p.W = r2(p.fW - (S.chSous ? deductionChants(p)[1] : 0) + surPiece(p)); }
 }
 /** Chaque pièce du tableau a sa ligne dans la fiche (celle du PDF) : créée au besoin, puis alignée sur la pièce. */
 function ligDe(p) {
@@ -2638,9 +2638,8 @@ const EN_EXACT = {
   'Dispano': 'Dispano',
   'Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.': 'Your details are added to the supplier sheets. They are stored only in your browser.',
   'Mes coordonnées': 'My details',
-  'Export PDF': 'PDF export',
-  "Des chants sont posés sur certaines pièces. Soustraire l'épaisseur des chants aux dimensions finies dans le PDF ?": 'Edge banding is applied to some parts. Subtract the banding thickness from the finished dimensions in the PDF?',
-  'Oui': 'Yes', 'Non': 'No',
+  'Chants': 'Edges', 'Oui': 'Yes', 'Non': 'No',
+  "Soustraire l'épaisseur": 'Subtract thickness',
   'Version bêta : vérifiez les fiches prestataires et ajoutez-y les références produits.': 'Beta version: check the supplier sheets and add the product references.',
   'Ces informations apparaissent sur les fiches prestataires. Elles sont enregistrées uniquement dans ce navigateur : elles ne sont jamais envoyées ni ajoutées au projet.': 'This information appears on supplier sheets. It is stored only in this browser: it is never sent anywhere or added to the project.',
   'Société': 'Company',
@@ -3080,7 +3079,7 @@ function tableaux() {
   document.getElementById('projet').value = S.projet || ''; document.getElementById('date').value = S.date || '';
   const actives = S.pieces.filter(actif);
   document.getElementById('kerf').value = S.kerf;
-  document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande; majLibre(); appliquerPlisCartes();
+  document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande; majLibre(); majChSous(); appliquerPlisCartes();
   for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me'], ['sur-perte', 'perte']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
@@ -3102,8 +3101,8 @@ function tableaux() {
       <td class="nomc"><input type="text" data-t="pieces" data-i="${i}" data-k="nom" value="${esc(p.nom)}" placeholder="Nom" aria-label="Désignation" >${fleche('data-autres', i, p.lig)}</td>
       <td><input type="number" class="s" min="1" step="1" data-t="pieces" data-i="${i}" data-k="qty" value="${p.qty || ''}" placeholder="Qt" aria-label="Quantité"></td>
       <td class="matc"><svg aria-hidden="true"><use href="#i-panneau"/></svg><input type="text" data-t="pieces" data-i="${i}" data-k="mat" value="${esc(p.mat)}" placeholder="Matière" aria-label="Matière" ></td>
-      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fL" value="${l.neuf && !p.fL ? '' : p.fL ?? p.L}" placeholder="Long" aria-label="Longueur finie"></td>
-      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fW" value="${l.neuf && !p.fW ? '' : p.fW ?? p.W}" placeholder="Larg" aria-label="Largeur finie"></td>
+      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fL" value="${l.neuf && !p.fL ? '' : r2((p.fL ?? p.L) - (S.chSous && p.fL ? deductionChants(p)[0] : 0))}" placeholder="Long" aria-label="Longueur finie"></td>
+      <td><input type="number" class="n" step="any" data-t="pieces" data-i="${i}" data-k="fW" value="${l.neuf && !p.fW ? '' : r2((p.fW ?? p.W) - (S.chSous && p.fW ? deductionChants(p)[1] : 0))}" placeholder="Larg" aria-label="Largeur finie"></td>
       <td><input type="number" class="s" step="any" data-t="pieces" data-i="${i}" data-k="ep" value="${p.ep || ''}" placeholder="Ep" aria-label="Épaisseur"></td>
       <td><input type="number" class="n deb${p.lig?.ov?.mL != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="L" data-ovk="mL" value="${l.incomplet ? '' : p.L}" aria-label="Longueur de débit"></td>
       <td><input type="number" class="n deb${p.lig?.ov?.mW != null ? ' ov' : ''}" step="any" data-i="${i}" data-deb="W" data-ovk="mW" value="${l.incomplet ? '' : p.W}" aria-label="Largeur de débit"></td>
@@ -3612,7 +3611,7 @@ function pagesFiche(pages) {
     if (l.autres && l.autres.length) p.texte(xs[1] + 5 + lw(nomPdf, 8.5) + 3, by - 0.5, 9, true, ACC, '+');   // plusieurs désignations dans cette ligne
     p.centre(xs[2] + L[2] / 2, by, 8.5, false, INK, l.qt);
     iconeMatPDF(p, xs[3] + 11, cy, massif); p.texte(xs[3] + 5 + 18, by, 8.5, false, INK, tronq(l.mat, 8.5, L[3] - 26));
-    const pcd = DEDUIRE_CH ? S.pieces.find(z => z.lig === (l._src || l)) : null, dch = pcd && l.mL !== null && l.mW !== null && l.mE === null ? deductionChants(pcd) : [0, 0];   // option choisie à l'export : épaisseur des chants retranchée (PDF seulement)
+    const pcd = S.chSous ? S.pieces.find(z => z.lig === (l._src || l)) : null, dch = pcd && l.mL !== null && l.mW !== null && l.mE === null ? deductionChants(pcd) : [0, 0];   // option choisie à l'export : épaisseur des chants retranchée (PDF seulement)
     [[4, l.L - dch[0]], [5, l.W - dch[1]], [6, l.E]].forEach(([i, v]) => p.centre(xs[i] + L[i] / 2, by, 8.5, false, MUTED, f1(v)));
     [[7, l.mL], [8, l.mW], [9, l.mE ?? l.E]].forEach(([i, v]) => p.centre(xs[i] + L[i] / 2, by, 8.5, true, INK, f1(v)));
     const qt = l.m3 ? l.m3 + ' m³' : l.m2 ? l.m2 + ' m²' : l.ml ? l.ml + ' ml' : '';
@@ -3921,6 +3920,19 @@ function appliquerPlisCartes() {
     b.setAttribute('aria-expanded', !p); b.title = p ? 'Déplier' : 'Replier'; b.setAttribute('aria-label', b.title);
   });
 }
+function majChSous() { const b = document.getElementById('chsous'); if (!b) return; const o = S.chSous === true; b.dataset.libre = o ? '1' : '0'; b.setAttribute('aria-checked', o ? 'true' : 'false'); const n = document.getElementById('chsous-nom'); if (n) n.textContent = tr(o ? 'Oui' : 'Non'); }
+/** Recalcule dimensions finies et de débit de toutes les pièces (épaisseur des chants retranchée ou non) et met à jour les champs du tableau. */
+function appliquerChants() {
+  for (const p of S.pieces) { if (p.lig && p.lig.kind) { majLigne(p.lig); p.L = p.lig.mL; p.W = p.lig.mW; } else majPiece(p); }
+  majRecap();
+  const act = document.activeElement;
+  document.querySelectorAll('#t-pieces input[data-t="pieces"][data-k="fL"], #t-pieces input[data-t="pieces"][data-k="fW"], #t-pieces input[data-deb="L"], #t-pieces input[data-deb="W"]').forEach(inp => {
+    if (inp === act) return; const p = S.pieces[+inp.dataset.i]; if (!p) return;
+    const k = inp.dataset.k || ('deb' + inp.dataset.deb); let v;
+    if (k === 'fL') v = (p.fL ?? p.L) - (S.chSous && p.fL ? deductionChants(p)[0] : 0); else if (k === 'fW') v = (p.fW ?? p.W) - (S.chSous && p.fW ? deductionChants(p)[1] : 0); else if (p.lig && p.lig.incomplet) return; else v = inp.dataset.deb === 'L' ? p.L : p.W;
+    if (v != null && !isNaN(v)) inp.value = r2(v);
+  });
+}
 function majLibre() { const b = document.getElementById('coupe'); if (!b) return; const l = S.libre === true; b.dataset.libre = l ? '1' : '0'; b.setAttribute('aria-checked', l ? 'true' : 'false'); b.title = l ? "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer en guillotine." : 'Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.'; const n = document.getElementById('coupe-nom'); if (n) n.textContent = l ? 'Libre' : 'Guillotine'; }
 const CLE_COORD = 'tori-coordonnees-v1';
 const PRESTA = { nom: '', contact: '', tel: '', mail: '', adresse: '' };   // coordonnées de l'utilisateur : propres à son navigateur, vides tant qu'il ne les a pas saisies
@@ -4106,27 +4118,15 @@ async function exporterXLSX(id) {
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
 }
 
-let DEDUIRE_CH = false;
 const epChant = z => { const c = S.chants[(z.chType || 0) - 1]; return c && +c.ep > 0 ? +c.ep : 0; };
 const chantsAvecEp = z => aChants(z) && epChant(z) > 0;
 /** Épaisseur de chant à retrancher des dimensions finies [longueur, largeur] : Av/Ar = chants posés sur les côtés de la longueur (ils s'ajoutent à la largeur), G/D = chants des côtés de la largeur (ils s'ajoutent à la longueur). */
 const deductionChants = z => { const e = epChant(z); return [e * ((z.cG ? 1 : 0) + (z.cD ? 1 : 0)), e * ((z.cAv ? 1 : 0) + (z.cAr ? 1 : 0))]; };
-function demanderDeductionChants() {   // true = oui, false = non, null = fenêtre fermée
-  return new Promise(res => {
-    const d = document.getElementById('dlg-ch'); let r = null;
-    const fin = v => { r = v; d.close(); };
-    d.querySelector('#ch-oui').onclick = () => fin(true); d.querySelector('#ch-non').onclick = () => fin(false); d.querySelector('#ch-close').onclick = () => fin(null);
-    d.addEventListener('close', () => res(r), { once: true });
-    d.showModal();
-  });
-}
 async function exporterPDF() {
   if (!TELECHARGEMENT_OK) {
     alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Exporter en PDF » y enregistre le PDF directement.");
     return;
   }
-  DEDUIRE_CH = S.pieces.some(z => actif(z) && chantsAvecEp(z)) ? await demanderDeductionChants() : false;
-  if (DEDUIRE_CH === null) { DEDUIRE_CH = false; return; }   // fenêtre fermée : export annulé
   IMG_PDF = await imagePDF();
   const octets = genererPDF();
   if (!octets) { alerte('Rien à exporter.'); return; }
@@ -4140,7 +4140,7 @@ async function exporterPDF() {
 
 /* ------------------------------------------------------------------ événements */
 let minuterie = null;
-function planifier() { clearTimeout(minuterie); minuterie = setTimeout(() => { synchroStock(); calculer(); sauver(); }, 120); }
+function planifier() { clearTimeout(minuterie); minuterie = setTimeout(() => { appliquerChants(); synchroStock(); calculer(); sauver(); }, 120); }
 
 (function () {   /* téléphone : le menu déroulant regroupe les actions de l'en-tête */
   const bm = document.getElementById('btn-menu'), nav = document.querySelector('.actions');
@@ -4210,6 +4210,7 @@ document.addEventListener('input', e => {
     o[k] = t.value;
     if (k === 'mat' && tab === 'pieces') { o.mode = modeDefaut(o.mat); majSens(t.closest('tr'), o.mode); }
   }
+  if (tab === 'pieces' && S.chSous && (k === 'fL' || k === 'fW') && o[k] > 0) o[k] = r2(o[k] + deductionChants(o)[k === 'fL' ? 0 : 1]);   // la valeur saisie est celle affichée (chants retranchés) : on mémorise la cote du fichier
   if (tab === 'pieces' && ['fL', 'fW', 'ep', 'qty', 'mat', 'rep', 'nom', 'obs'].includes(k)) {   // la ligne de la fiche (PDF) suit la pièce ; les dimensions de débit sont recalculées
     syncLig(o); majDebits(t.closest('tr'), o.lig, true);
   }
@@ -4466,6 +4467,7 @@ document.addEventListener('click', e => {
   const fermerExport = () => { const d = document.getElementById('dlg-export'); if (d.open) d.close(); };
   if (b.id === 'btn-export' || b.closest('#btn-export')) { ouvrirExport(); return; }
   if (b.dataset.plier) { const k = b.dataset.plier; PLIS.has(k) ? PLIS.delete(k) : PLIS.add(k); try { localStorage.setItem(CLE_PLIS, JSON.stringify([...PLIS])); } catch (e) {} appliquerPlisCartes(); return; }
+  if (b.id === 'chsous' || b.closest('#chsous')) { S.chSous = S.chSous !== true; majChSous(); appliquerChants(); sauver(); planifier(); return; }
   if (b.id === 'coupe' || b.closest('#coupe')) { S.libre = S.libre !== true; majLibre(); sauver(); setTimeout(planifier, 400); return; }   // le calcul attend la fin de l'animation de l'interrupteur
   if (b.id === 'btn-pdf') { fermerExport(); exporterPDF(); return; }
   if (b.id === 'btn-save') { fermerExport(); enregistrerProjet(); return; }
