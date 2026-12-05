@@ -571,12 +571,13 @@ table.ventil td { padding: 3px 0; border-top: 1px solid var(--line); }
 #card-vue h2 { color: #fff; }
 .card h2 { color: var(--ink); }
 .card.avec-plier, #card-params, #card-stock, #card-pieces, #synthese .card { position: relative; }
-.plier { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, background .15s; }
+.plier { position: absolute; top: 15px; right: 16px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, background .15s; }
 .plier svg { width: 20px; height: 20px; color: currentColor; transition: transform .2s; }
 .plier:hover, .plier:focus-visible { color: var(--ink); background: var(--panel2); }
 .card.plie .plier svg { transform: rotate(-90deg); }
 .card.plie > :not(h2):not(.plier) { display: none !important; }
 .card.plie > h2 { margin-bottom: 0; }
+.group.plie > :not(h2):not(.plier) { display: none !important; } .group.plie > h2 { margin-bottom: 0; } .group.plie .plier svg { transform: rotate(-90deg); }
 
 /* ---- chants : bibliothèque et pastille ---- */
 .stock-sous { margin: 22px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
@@ -645,7 +646,7 @@ tr.se label { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .buy { width: 100%; margin-top: 12px; }
 .buy td, .buy th { padding: 5px 6px; border-top: 1px solid var(--line); } .buy th { border-top: 0; } .buy tr:last-child td { border-bottom: 1px solid var(--line); }
 .buy td.r, .buy th.r { text-align: right; font-family: var(--mono); }
-.group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 14px 28px; align-items: start; background: var(--panel); border-radius: 22px; padding: 22px; min-width: 0; }
+.group { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 14px 28px; align-items: start; background: var(--panel); border-radius: 22px; padding: 22px; min-width: 0; }
 .group > h2, .group > .group-head { grid-column: 1 / -1; }
 .group > .sheet { min-width: 0; }
 .group-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
@@ -796,10 +797,15 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #card-vue { order: -1; height: 46svh; min-height: 270px; max-height: 420px; padding: 14px 12px; }
   #vue-fantome { order: -1; }
   .page { gap: 10px; }
+  #card-stock, #card-pieces, #synthese, #synthese > .card, .group { align-self: stretch !important; width: 100%; }
+  .group { padding: 20px 16px; }
   #card-params { gap: 12px; padding: 14px 12px 12px; align-self: stretch !important; width: 100%; }   /* pleine largeur, repliée ou non */
-  #card-params .plier { top: 10px; right: 10px; }
+  .card > .plier, .group > .plier { top: 7px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
   #card-params .pbloc > .pg:not(.pg-info) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux paramètres par ligne */
-  #card-params .pbloc > .pg > .mini:has(#coupe) { grid-column: 1 / -1; }
+  #card-params .pbloc > .pg > .mini:has(#coupe) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
+  #card-params .mini:has(#coupe) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
+  #card-params .mini:has(#coupe) #coupe-nom { grid-area: 2 / 1; font-size: 11px; line-height: 1.15; align-self: start; }
+  #card-params .mini:has(#coupe) #coupe { grid-area: 1 / 2 / 3 / 3; }
   #card-params .pg:not(.pg-info) .mini { padding-inline: 8px 12px; gap: 6px; }
   #card-params .pg:not(.pg-info) .mini label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #card-params .pg:not(.pg-info) .mini .inp { flex: 1 1 0; min-width: 0; }
@@ -3265,7 +3271,7 @@ function calculer() {
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
   for (const { g, r } of res) {
-    out.push(`<section class="group"><h2>Calepinage</h2><div class="group-head"><div class="gh-l"><h3>${esc(g.mat)} · ${fr(g.ep, 1)} mm</h3>
+    out.push(`<section class="group${cartePliee('cal') ? ' plie' : ''}"><h2>Calepinage</h2><button type="button" class="plier" data-plier="cal" aria-expanded="${!cartePliee('cal')}" title="${cartePliee('cal') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('cal') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button><div class="group-head"><div class="gh-l"><h3>${esc(g.mat)} · ${fr(g.ep, 1)} mm</h3>
       <span class="tag">${r.feuilles.length} panneau${r.feuilles.length > 1 ? 'x' : ''} · lame ${fr(kerf, 1)} mm · rive ${fr(trim)} mm</span></div><div class="hover-info" aria-live="polite"></div></div>
       ${r.feuilles.map((f, i) => {
         const u = f.placees.reduce((s, p) => s + p.w * p.h, 0) / (f.L * f.W) * 100;
@@ -3880,7 +3886,7 @@ const PLIS = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE_P
 const cartePliee = k => PLIS.has(k);
 function appliquerPlisCartes() {
   document.querySelectorAll('[data-plier]').forEach(b => {
-    const p = PLIS.has(b.dataset.plier), c = b.closest('.card');
+    const p = PLIS.has(b.dataset.plier), c = b.closest('.card, .group');
     if (c) c.classList.toggle('plie', p);
     b.setAttribute('aria-expanded', !p); b.title = p ? 'Déplier' : 'Replier'; b.setAttribute('aria-label', b.title);
   });
