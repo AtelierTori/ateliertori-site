@@ -722,11 +722,6 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome .act:not(.primary):not(.jaune) svg { color: #1d3557; }
 .welcome .act.primary { background: #e2434d; color: #fff; }
 .welcome .act.primary svg { color: #fff; }
-/* liseré dégradé (haut gauche clair → bas droit sombre) : léger effet de relief */
-.welcome .act.primary { position: relative; }
-.welcome .act.primary::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 45%, rgba(90,10,20,.12) 60%, rgba(90,10,20,.38) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .welcome .acts { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------ téléphone : tout est plus grand, les tableaux deviennent des fiches */
