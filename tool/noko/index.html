@@ -4413,11 +4413,15 @@ const memoriserSource = (h, f) => { SOURCE = h ? { h, modif: f.lastModified, tai
 idb('readonly', s => s.get('source')).then(h => { if (h && !SOURCE) SOURCE = { h, modif: 0, taille: 0 }; }).catch(() => {});
 let toastT = 0;
 function toast(m, ancre) {
-  let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  let t = document.getElementById('toast'), neuf = !t;
+  if (neuf) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); }
   t.textContent = m;
-  const el = ancre && document.getElementById(ancre), r = el && el.getBoundingClientRect();
+  const avant = t.classList.contains('ancre'), el = ancre && document.getElementById(ancre), r = el && el.getBoundingClientRect();
   if (r && r.left > 220) { t.classList.add('ancre'); t.style.top = (r.top + r.height / 2) + 'px'; t.style.right = (innerWidth - r.left + 10) + 'px'; t.style.maxWidth = (r.left - 24) + 'px'; }   // à gauche du bouton qui l'a déclenché
   else { t.classList.remove('ancre'); t.style.top = t.style.right = t.style.maxWidth = ''; }
+  if (neuf) document.body.appendChild(t);
+  else if (avant !== t.classList.contains('ancre')) { t.style.transition = 'none'; void t.offsetWidth; t.style.transition = ''; }
+  void t.offsetWidth;
   t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 const lireFichier = async (f, h) => { if (!f) return; await ouvrir(f); memoriserSource(h || null, f); };
 input.addEventListener('change', () => { lireFichier(input.files[0]); input.value = ''; });
