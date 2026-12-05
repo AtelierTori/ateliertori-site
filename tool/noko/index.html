@@ -407,7 +407,7 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 #cal-pop .cal-j.sel { background: var(--accent); color: var(--accent-ink); opacity: 1; font-weight: 600; } :root[data-theme="dark"] #cal-pop .cal-j.sel { background: #fff; color: #1d3557; }
 #cal-pop .cal-pied { display: flex; justify-content: center; margin-top: 10px; } #cal-pop .cal-auj { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--panel2); color: var(--ink); font: 600 12px/1 var(--font); cursor: pointer; } #cal-pop .cal-auj:hover { background: var(--accent-soft); }
 
-.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); gap: 4px; padding: 3px; } .pbloc .mini:has(#coupe) .coupe-sw::before { left: 3px; top: 3px; width: 24px; height: 24px; } .pbloc .mini:has(#coupe) .coupe-sw[data-libre="1"]::before { transform: translateX(28px); } .pbloc .mini:has(#coupe) .coupe-sw svg { width: 24px; height: 24px; padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
+.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); align-self: center; justify-self: auto; } .pbloc .mini:has(#coupe) .coupe-sw svg { padding: 4px; } .pbloc .mini:has(#coupe) label, #coupe-nom { font-size: 11.5px; }
 
 #coupe-nom { font-weight: 400; color: var(--muted); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
