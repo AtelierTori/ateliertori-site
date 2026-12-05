@@ -235,6 +235,9 @@ dialog#dlg-fbx { border: 0; border-radius: 22px; padding: 0; width: min(520px, 9
 dialog#dlg-fbx .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; } dialog#dlg-fbx .mat-pied { margin-top: 16px; display: flex; justify-content: flex-end; }
 #fbx-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); } #fbx-close svg { width: 22px; height: 22px; } #fbx-close:hover { color: var(--bad); background: transparent; transform: none; }
 dialog#dlg-export { border: 0; border-radius: 22px; padding: 0; overflow: auto; max-height: 92vh; width: min(600px, 94vw); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
+dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--line); }
+:root[data-theme="dark"] dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); } }
 dialog#dlg-export::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-export[open] { display: flex; flex-direction: column; }
 dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
