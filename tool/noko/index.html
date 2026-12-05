@@ -245,7 +245,7 @@ dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; 
 #exp-close svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible { color: var(--bad); background: transparent; transform: none; }
 .coord-aide { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .coord-grille .coord-large { grid-column: 1 / -1; }
-.pbloc.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; } @media (max-width: 560px) { .pbloc.coord-grille { grid-template-columns: 1fr; } }
+.coord-grille > h3 { grid-column: 1 / -1; } .pbloc.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 16px; } @media (max-width: 560px) { .pbloc.coord-grille { grid-template-columns: 1fr; } }
 .coord-grille label { display: inline-flex; align-items: center; gap: 8px; } .coord-grille label svg { width: 18px; height: 18px; flex: none; }
 .pbloc .field > input[type=text] { flex: 1; min-width: 0; width: 100%; padding: 6px 0; background: transparent !important; border: 0 !important; border-radius: 0; text-align: left; font-size: 13px; box-shadow: none; }
 dialog#dlg-export .mat-pied { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
@@ -1091,8 +1091,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
-    <h3 class="exp-titre">Mes coordonnées<span class="ast" aria-hidden="true">*</span> <span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
     <div class="coord-grille pbloc">
+      <h3><svg><use href="#i-contact"/></svg><span>Mes coordonnées<span class="ast" aria-hidden="true">*</span></span><span id="coord-msg" class="coord-ok" hidden>Enregistré</span></h3>
       <div class="field"><label for="co-nom"><svg><use href="#i-societe"/></svg>Société</label><input type="text" id="co-nom" data-co="nom" autocomplete="organization"></div>
       <div class="field"><label for="co-contact"><svg><use href="#i-contact"/></svg>Contact</label><input type="text" id="co-contact" data-co="contact" autocomplete="name"></div>
       <div class="field"><label for="co-tel"><svg><use href="#i-tel"/></svg>Téléphone</label><input type="text" id="co-tel" data-co="tel" autocomplete="tel"></div>
