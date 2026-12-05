@@ -382,10 +382,10 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .pbloc .mini .inp span { position: static; transform: none; flex: none; font-size: 11px; min-width: 20px; text-align: left; }
 .pbloc .field .inp input[type=text] { text-align: left; } .pbloc .field .inp input[type=date] { text-align: right; padding-right: 0 !important; }
 .pbloc .field label { white-space: nowrap; }
-.pbloc .mini:has(#coupe) { grid-column: 1 / -1; justify-content: space-between; padding-right: 4px; } .pbloc .mini:has(#sur-pan) { grid-column: 1 / -1; }
-.pbloc .mini:has(#coupe) .coupe-sw { background: transparent; }
+.pbloc .mini:has(#coupe) { grid-column: 1 / -1; justify-content: flex-start; gap: 12px; padding: 0 0 0 12px; background: none; border-color: transparent; } .pbloc .mini:has(#coupe):hover, .pbloc .mini:has(#coupe):focus-within { background: none; border-color: transparent; } .pbloc .mini:has(#sur-pan) { grid-column: 1 / -1; }
+.pbloc .mini:has(#coupe) .coupe-sw { background: var(--panel); }
 
-#lb-libre b { font-weight: 600; color: var(--ink); }
+#coupe-nom { font-size: 13px; font-weight: 600; color: var(--ink); }
 /* interrupteur Guillotine / Libre : même aspect que les boutons clair-sombre et FR-EN */
 .coupe-sw { position: relative; display: inline-flex; justify-self: start; align-self: start; width: fit-content !important; flex: none; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }
 .coupe-sw::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #e2434d; transform: translateX(0); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1), background-color .3s ease; }   /* pastille qui glisse : rouge = guillotine, jaune = libre */
@@ -1018,7 +1018,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="trim" title="Bord de chaque panneau laissé inutilisé"><svg><use href="#i-diese"/></svg>Rive</label><div class="inp"><input type="number" id="trim" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini"><label for="sur-pan" title="Majoration ajoutée à la longueur et à la largeur finies de chaque panneau"><svg><use href="#i-rive"/></svg>Surcote</label><div class="inp"><input type="number" id="sur-pan" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini" hidden><label for="bande" title="Largeur maximale d'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée."><svg><use href="#i-largeur"/></svg>Bande max</label><div class="inp"><input type="number" id="bande" min="0" step="10" value="800"><span>mm</span></div></div>
-          <div class="mini"><label id="lb-libre"><span>Type de coupe</span> : <b id="coupe-nom">Guillotine</b></label><button type="button" id="coupe" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><svg class="c-g"><use href="#i-libre-off"/></svg><svg class="c-l"><use href="#i-libre-on"/></svg></button></div>
+          <div class="mini"><label id="lb-libre"><span>Type de coupe</span></label><button type="button" id="coupe" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><svg class="c-g"><use href="#i-libre-off"/></svg><svg class="c-l"><use href="#i-libre-on"/></svg></button><b id="coupe-nom">Guillotine</b></div>
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-massif"/></svg>Massif<span class="h3-fin">Surcote</span></h3>
