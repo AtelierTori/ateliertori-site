@@ -799,6 +799,11 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .page { gap: 10px; }
   #card-stock, #card-pieces, #synthese, #synthese > .card, .group { align-self: stretch !important; width: 100%; }
   .group { padding: 20px 16px; }
+  /* fenêtres repliées : toutes identiques à « Paramètres » (même hauteur, même arrondi, même marge du titre, même flèche) */
+  #card-params.plie, #card-stock.plie, #card-pieces.plie, #synthese > .card.plie, .group.plie { padding: 14px 12px 12px; border-radius: 22px; min-height: 0; }
+  :is(#card-params, #card-stock, #card-pieces, #synthese > .card, .group).plie > h2 { margin: 0; padding: 0; line-height: 18px; min-height: 18px; font-size: 13px; }
+  :is(#card-params, #card-stock, #card-pieces, #synthese > .card, .group).plie > .plier { top: 8px; right: 12px; }
+  .col { gap: 10px; }
   #card-params { gap: 12px; padding: 14px 12px 12px; align-self: stretch !important; width: 100%; }   /* pleine largeur, repliée ou non */
   .card > .plier { top: 7px; right: 12px; } .group > .plier { top: 13px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
   #card-params .pbloc > .pg:not(.pg-info) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux paramètres par ligne */
