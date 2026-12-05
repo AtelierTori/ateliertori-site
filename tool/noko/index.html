@@ -162,6 +162,7 @@ button.act.icone.tourne svg { animation: tourne .6s linear; }
 @keyframes tourne { to { transform: rotate(360deg); } }
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); z-index: 90; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; box-shadow: 0 10px 30px rgba(29,53,87,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
+#toast.ancre { left: auto; bottom: auto; transform: translate(8px, -50%); text-align: right; } #toast.ancre.on { transform: translate(0, -50%); }
 button.act:hover:not(:disabled) { transform: translateY(-1px); }
 .menu-wrap { position: relative; }
 button.act .chev { width: 14px; height: 14px; margin-left: -2px; }
@@ -4411,7 +4412,13 @@ const idb = (mode, fn) => new Promise((ok, ko) => { try { const r = indexedDB.op
 const memoriserSource = (h, f) => { SOURCE = h ? { h, modif: f.lastModified, taille: f.size } : null; idb('readwrite', s => h ? s.put(h, 'source') : s.delete('source')).catch(() => {}); };
 idb('readonly', s => s.get('source')).then(h => { if (h && !SOURCE) SOURCE = { h, modif: 0, taille: 0 }; }).catch(() => {});
 let toastT = 0;
-function toast(m) { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m, ancre) {
+  let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = m;
+  const el = ancre && document.getElementById(ancre), r = el && el.getBoundingClientRect();
+  if (r && r.left > 220) { t.classList.add('ancre'); t.style.top = (r.top + r.height / 2) + 'px'; t.style.right = (innerWidth - r.left + 10) + 'px'; t.style.maxWidth = (r.left - 24) + 'px'; }   // à gauche du bouton qui l'a déclenché
+  else { t.classList.remove('ancre'); t.style.top = t.style.right = t.style.maxWidth = ''; }
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 const lireFichier = async (f, h) => { if (!f) return; await ouvrir(f); memoriserSource(h || null, f); };
 input.addEventListener('change', () => { lireFichier(input.files[0]); input.value = ''; });
 async function choisirFichier() {
@@ -4428,10 +4435,10 @@ async function actualiser() {
     const h = SOURCE.h;
     if (h.queryPermission && await h.queryPermission({ mode: 'read' }) !== 'granted' && await h.requestPermission({ mode: 'read' }) !== 'granted') return;
     const f = await h.getFile();
-    if (SOURCE.modif && f.lastModified === SOURCE.modif && f.size === SOURCE.taille) { toast('Déjà à jour : ' + f.name); return; }
+    if (SOURCE.modif && f.lastModified === SOURCE.modif && f.size === SOURCE.taille) { toast('Déjà à jour : ' + f.name, 'btn-refresh'); return; }
     await ouvrir(f, true); memoriserSource(h, f);
-    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')');
-  } catch (e) { memoriserSource(null); toast('Fichier d\'origine introuvable : choisis-le à nouveau.'); choisirFichier(); }
+    toast('Actualisé : ' + f.name + ' (enregistré à ' + new Date(f.lastModified).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')', 'btn-refresh');
+  } catch (e) { memoriserSource(null); toast('Fichier d\'origine introuvable : choisis-le à nouveau.', 'btn-refresh'); choisirFichier(); }
 }
 // dépôt d'un fichier n'importe où dans la page
 const zone = () => document.getElementById('zone-depot');
