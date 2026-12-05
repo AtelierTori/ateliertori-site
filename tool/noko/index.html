@@ -800,7 +800,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   #card-stock, #card-pieces, #synthese, #synthese > .card, .group { align-self: stretch !important; width: 100%; }
   .group { padding: 20px 16px; }
   #card-params { gap: 12px; padding: 14px 12px 12px; align-self: stretch !important; width: 100%; }   /* pleine largeur, repliée ou non */
-  .card > .plier, .group > .plier { top: 7px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
+  .card > .plier { top: 7px; right: 12px; } .group > .plier { top: 13px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
   #card-params .pbloc > .pg:not(.pg-info) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux paramètres par ligne */
   #card-params .pbloc > .pg > .mini:has(#coupe) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
   #card-params .mini:has(#coupe) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
