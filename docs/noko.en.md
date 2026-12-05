@@ -141,6 +141,8 @@ The *Summary*, *Stock materials* and *Cutting list* windows collapse with the sm
 
 Key figures of the project: number of **parts**, **subassemblies** and **materials**, then, once the nesting is calculated, the number of **panels to buy**, the **share of material used** and, if you entered prices, the **estimated total excl. tax**.
 
+**Estimate excl. tax.** For **panels**, Noko counts each whole sheet bought minus the **reusable offcuts** (at least 500 mm on each side): the trimmed edge, saw kerfs and small offcuts, which you cannot reuse on another project, are therefore charged to the project. For **solid wood**, the volume is increased by the **loss** set in the Settings. The table shows, per material and thickness, the quantity counted and the cost.
+
 ## Window: Stock materials
 
 List of the panels and solid wood **taken from the project**: one line per material, thickness and format. You do not add or delete any: the list follows the parts of the model.
