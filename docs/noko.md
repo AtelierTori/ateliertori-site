@@ -133,7 +133,7 @@ Les fenêtres *Synthèse*, *Matières en stock* et *Fiche de débit* se replient
 
 Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **matières**, puis, une fois le calepinage calculé, le nombre de **panneaux à acheter**, le **taux de matière utilisée** et, si tu as saisi des prix, le **total HT estimatif**.
 
-**Estimation HT.** Pour les **panneaux**, Noko compte chaque feuille entière achetée, moins les **chutes réutilisables** (au moins 300 mm sur chaque côté) : la rive, les traits de scie et les petites chutes, que tu ne pourras pas revendre sur un autre projet, sont donc facturés au projet. Pour le **massif**, le volume est majoré de la **perte** réglée dans les Paramètres. Le tableau indique, par matière et épaisseur, la quantité comptée et le coût.
+**Estimation HT.** Pour les **panneaux**, Noko compte chaque feuille entière achetée, moins les **chutes réutilisables** (au moins 500 mm sur chaque côté) : la rive, les traits de scie et les petites chutes, que tu ne pourras pas revendre sur un autre projet, sont donc facturés au projet. Pour le **massif**, le volume est majoré de la **perte** réglée dans les Paramètres. Le tableau indique, par matière et épaisseur, la quantité comptée et le coût.
 
 ## Fenêtre : Matières en stock
 

@@ -1091,8 +1091,8 @@ function formatDefaut(mat) {
   return [2500, 1220];
 }
 const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
-/** Chute de panneau jugée réutilisable sur un autre projet : au moins 300 mm sur chacun des deux côtés (plus petite, elle est comptée comme perte et facturée). */
-const CHUTE_MIN = 300;
+/** Chute de panneau jugée réutilisable sur un autre projet : au moins 500 mm sur chacun des deux côtés (plus petite, elle est comptée comme perte et facturée). */
+const CHUTE_MIN = 500;
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5, perte: 25 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
 const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
