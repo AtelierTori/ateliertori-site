@@ -693,6 +693,8 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome.over .cadre { border-color: #fff; }
 .welcome svg { width: 80px; height: 80px; color: #fff; }
 .welcome svg.logo-b { box-sizing: content-box; width: 84px; height: auto; padding: 18px 30px; display: block; margin: -18px auto 0; overflow: visible; position: relative; z-index: 1; }
+.welcome .acts button.act.exemple { color: #fff; }
+.welcome .acts button.act.exemple svg.logo-b { width: 22px; height: 27px; margin: 0; padding: 0; overflow: visible; --d: 3.4px; color: #fff; }
 .logo-b .b-pieces { opacity: 0; }
 .logo-b .b-cuts { opacity: 0; }
 .logo-b.joue .b-full { animation: bFull 2300ms both; }
@@ -3172,7 +3174,7 @@ function accueil() {
     <h2>Glisse, dépose ton projet <span class="fmt">(.sc, .fbx ou .skp)</span></h2></div>
     <div class="acts">
       <button type="button" class="act primary" data-act="ouvrir" aria-label="Ouvrir un fichier"><svg><use href="#i-open"/></svg><span class="lbl">Ouvrir un fichier</span></button>
-      <button type="button" class="act jaune" data-act="exemple" aria-label="Essayer avec un exemple"><svg><use href="#i-buche"/></svg><span class="lbl">Essayer avec un exemple</span></button>
+      <button type="button" class="act jaune exemple" data-act="exemple" aria-label="Essayer avec un exemple"><svg class="logo-b mini" viewBox="0.8 -3.34 24.6 29.94" style="--d:3.6px" aria-hidden="true" focusable="false"><defs><clipPath id="bcT2"><polygon points="-30.00,-30.00 60.00,-30.00 60.00,13.10 10.34,13.10 -19.66,8.24"/></clipPath><clipPath id="bcM2"><polygon points="-19.66,8.24 10.34,13.10 60.00,13.10 60.00,17.70 10.34,17.70 -19.66,12.84"/></clipPath><clipPath id="bcB2"><polygon points="-19.66,12.84 10.34,17.70 60.00,17.70 60.00,60.00 -30.00,60.00"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="b-full"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="b-onde" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><g class="b-cuts"><path class="b-dash" style="--i:0" d="M2.60 13.1h.85"/><path class="b-dash" style="--i:1" d="M4.20 13.1h.85"/><path class="b-dash" style="--i:2" d="M5.80 13.1h.85"/><path class="b-dash" style="--i:3" d="M7.40 13.1h.85"/><path class="b-dash" style="--i:4" d="M9.00 13.1h.85"/><path class="b-dash" style="--i:5" d="M10.60 13.1h.85"/><path class="b-dash" style="--i:6" d="M12.20 13.1h.85"/><path class="b-dash" style="--i:7" d="M13.80 13.1h.85"/><path class="b-dash" style="--i:8" d="M15.40 13.1h.85"/><path class="b-dash" style="--i:9" d="M17.00 13.1h.85"/><path class="b-dash" style="--i:10" d="M18.60 13.1h.85"/><path class="b-dash" style="--i:11" d="M20.20 13.1h.85"/><path class="b-dash" style="--i:12" d="M21.80 13.1h.85"/><path class="b-dash" style="--i:13" d="M23.40 13.1h.85"/><path class="b-dash" style="--i:0" d="M2.60 17.7h.85"/><path class="b-dash" style="--i:1" d="M4.20 17.7h.85"/><path class="b-dash" style="--i:2" d="M5.80 17.7h.85"/><path class="b-dash" style="--i:3" d="M7.40 17.7h.85"/><path class="b-dash" style="--i:4" d="M9.00 17.7h.85"/><path class="b-dash" style="--i:5" d="M10.60 17.7h.85"/><path class="b-dash" style="--i:6" d="M12.20 17.7h.85"/><path class="b-dash" style="--i:7" d="M13.80 17.7h.85"/><path class="b-dash" style="--i:8" d="M15.40 17.7h.85"/><path class="b-dash" style="--i:9" d="M17.00 17.7h.85"/><path class="b-dash" style="--i:10" d="M18.60 17.7h.85"/><path class="b-dash" style="--i:11" d="M20.20 17.7h.85"/><path class="b-dash" style="--i:12" d="M21.80 17.7h.85"/><path class="b-dash" style="--i:13" d="M23.40 17.7h.85"/></g><g class="b-pieces"><g class="b-top"><g clip-path="url(#bcT2)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L10.34 13.10L24.54 13.10"/></g><g class="b-mid"><g clip-path="url(#bcM2)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M2.34 12.14L16.54 12.14L24.54 13.10L10.34 13.10ZM1.88 16.68L10.34 17.70L24.54 17.70"/></g><g class="b-bot"><g clip-path="url(#bcB2)"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g><path d="M1.88 16.68L16.08 16.68L24.54 17.70L10.34 17.70Z"/></g></g></g></svg><span class="lbl">Essayer avec un exemple</span></button>
       ${EDITION_LIBRE ? '<button type="button" class="act" data-act="manuel" aria-label="Saisir les pièces à la main"><svg><use href="#i-crayon"/></svg><span class="lbl">Saisir les pièces à la main</span></button>' : ''}
       ${MATHEQUE_ACTIVE ? '<button type="button" class="act jaune" data-act="materiaux" aria-label="Matériauthèque"><svg><use href="#i-massif"/></svg><span class="lbl">Matériauthèque</span></button>' : ''}
     </div>${msg}</div></div>
@@ -5378,12 +5380,39 @@ tout();
   const fin = () => { type = null; valeur = null; };
   document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin);
 })();
+/* bouton « Essayer avec un exemple » : au survol il se déploie et la bûche se coupe en trois ; tranches écartées tant que la souris reste dessus, elle se recolle quand le curseur part */
+(function () {
+  let enCours = false, dessus = false;
+  const bt = el => (el && el.closest && el.closest('[data-act="exemple"]')) || null;
+  function jouer() {
+    const b = document.querySelector('[data-act="exemple"]'), sv = b && b.querySelector('svg.logo-b.mini');
+    if (!sv || enCours || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    enCours = true; sv.classList.remove('joue'); void sv.getBoundingClientRect(); sv.classList.add('joue');
+    const anims = sv.getAnimations({ subtree: true }), ref = anims.find(a => a.effect && a.effect.target && a.effect.target.classList.contains('b-top'));
+    let fige = false, libreDepuis = 0;
+    const garder = () => dessus || b.matches(':hover');
+    (function pas() {
+      if (!sv.isConnected || !ref || ref.playState === 'finished' || ref.currentTime >= 2300) { sv.classList.remove('joue'); enCours = false; if (sv.isConnected && garder()) setTimeout(jouer, 30); return; }
+      const t = ref.currentTime || 0, g = garder();
+      if (!fige && t >= 850 && t < 1500 && g) { fige = true; libreDepuis = 0; sv.getAnimations({ subtree: true }).forEach(a => a.pause()); }
+      else if (fige) {
+        if (g) libreDepuis = 0;
+        else if (!libreDepuis) libreDepuis = performance.now();
+        else if (performance.now() - libreDepuis > 120) { fige = false; sv.getAnimations({ subtree: true }).forEach(a => { a.currentTime = 1500; a.play(); }); }
+      }
+      requestAnimationFrame(pas);
+    })();
+  }
+  document.addEventListener('pointerover', e => { if (bt(e.target)) { dessus = true; if (!bt(e.relatedTarget)) jouer(); } });
+  document.addEventListener('pointerout', e => { if (bt(e.target) && !bt(e.relatedTarget)) dessus = false; });
+  window.addEventListener('blur', () => { dessus = false; });
+})();
 /* logo de l'accueil : la bûche se découpe en tranches (vue éclatée) puis se recompose ; rejoué au survol, et figé tranches écartées tant que la souris reste dans la zone (ou qu'un fichier est glissé sur la page) */
 (function () {
   let enCours = false, dernierDrag = 0, dessus = false;
-  const dans = el => !!(el && el.closest && el.closest('svg.logo-b'));
+  const dans = el => !!(el && el.closest && el.closest('svg.logo-b:not(.mini)'));
   function jouer() {
-    const sv = document.querySelector('svg.logo-b');
+    const sv = document.querySelector('svg.logo-b:not(.mini)');
     if (!sv || enCours || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     enCours = true; sv.classList.remove('joue'); void sv.getBoundingClientRect(); sv.classList.add('joue');
     const anims = sv.getAnimations({ subtree: true }), ref = anims.find(a => a.effect && a.effect.target && a.effect.target.classList.contains('b-top'));
