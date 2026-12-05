@@ -365,8 +365,16 @@ button.plus { transition: color .12s; } button.plus:hover { background: transpar
 .brand { gap: 16px; }
 .brand > div { border-left: 0; padding-left: 0; min-height: 36px; }
 .brand h1 { font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
-header.topbar .brand h1 .ver { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); text-transform: uppercase; font-size: 9px; font-weight: 700; letter-spacing: .18em; line-height: 1; margin-left: 8px; vertical-align: middle; }   /* « BÊTA » à la verticale, lue de bas en haut */
-.brand h1 .tori-mini { width: 17px; height: 20px; margin-left: 9px; vertical-align: -3px; color: #fff; opacity: .9; flex: none; }
+.brand h1 .ver { margin-left: 4px; font-size: 9px; font-weight: 700; letter-spacing: .14em; vertical-align: 8px; }   /* « BÊTA » à l'endroit, en exposant */
+/* NOKO ↔ bûche : les lettres se rassemblent et se fondent en icône, en boucle */
+.brand h1 .morph { display: inline-grid; place-items: center; vertical-align: middle; }
+.brand h1 .morph > * { grid-area: 1 / 1; }
+.brand h1 .mot { display: inline-flex; }
+.brand h1 .mot i { font-style: normal; display: inline-block; animation: lettre 9s ease-in-out infinite; }
+.brand h1 .tori-mini { width: 22px; height: 27px; margin: 0; color: #fff; opacity: 0; animation: buche 9s ease-in-out infinite; }
+@keyframes lettre { 0%, 38% { transform: none; opacity: 1; filter: blur(0); } 48%, 86% { transform: translateX(calc(var(--k) * -.62em)) scale(.2); opacity: 0; filter: blur(3px); } 96%, 100% { transform: none; opacity: 1; filter: blur(0); } }
+@keyframes buche { 0%, 38% { opacity: 0; transform: scale(.5) rotate(-12deg); filter: blur(3px); } 48%, 86% { opacity: .95; transform: none; filter: blur(0); } 96%, 100% { opacity: 0; transform: scale(.5) rotate(12deg); filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { .brand h1 .mot i, .brand h1 .tori-mini { animation: none; } }
 #t-pieces tr.off:hover > td:nth-last-child(-n+3) { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }   /* ligne masquée : les cellules œil / suppression restent pleinement opaques, leur survol suit la teinte atténuée du reste de la ligne */
 #t-pieces tr.sous td.s-rep { padding-left: 15px; } #t-pieces tr.sous td.s-nom { padding-left: 14px; } #t-pieces tr.sous td.s-nom::before { content: "↳ "; color: var(--muted); } #t-pieces tr.sous td.s-qt { text-align: center; }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1015,7 +1023,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1>Noko<small class="ver" id="version"></small><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" aria-hidden="true" focusable="false"><use href="#i-buche"/></svg></h1></div></div>
+  <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1 aria-label="Noko"><span class="morph" aria-hidden="true"><span class="mot"><i style="--k:-1.5">N</i><i style="--k:-.5">o</i><i style="--k:.5">k</i><i style="--k:1.5">o</i></span><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" focusable="false"><use href="#i-buche"/></svg></span><small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
     <button type="button" class="act icone" id="btn-refresh" disabled title="Recharger le projet depuis le fichier d'origine" aria-label="Recharger le projet depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Recharger le projet</span></button>
