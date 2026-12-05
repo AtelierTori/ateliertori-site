@@ -185,11 +185,16 @@ button.act .chev { width: 14px; height: 14px; margin-left: -2px; }
 .menu .submenu[hidden] { display: none; }
 .menu .sub-wrap:hover > .submenu[hidden], .menu .sub-wrap:focus-within > .submenu[hidden] { display: block !important; }
 .menu button .chev { width: 12px; height: 12px; margin-left: auto; vertical-align: -1px; color: var(--accent); transform: rotate(-90deg); }
-.theme { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--ink); }
-.theme svg { width: 28px; height: 28px; padding: 6px; border-radius: 50%; color: var(--muted); transition: background .15s, color .15s; }
-.theme .sun { background: var(--accent); color: var(--accent-ink); }
-:root[data-theme="dark"] .theme .sun { background: none; color: var(--muted); }
-:root[data-theme="dark"] .theme .moon { background: #fff; color: #1d3557; }
+/* interrupteurs clair / sombre et FR / EN : une pastille glisse d'un côté à l'autre (jaune = mode clair, blanche = mode sombre) */
+.theme, .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }
+.theme::before, .lang::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); transform: translateX(0); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1), background-color .3s ease; }
+.theme::before { background: #e9b44c; }
+:root[data-theme="dark"] .theme::before, :root[data-theme="dark"] .lang::before { background: #fff; }
+:root[data-theme="dark"] .theme::before { transform: translateX(34px); }
+:root[lang="en"] .lang::before { transform: translateX(34px); }
+.theme svg { position: relative; width: 28px; height: 28px; padding: 6px; border-radius: 50%; color: var(--muted); background: none; transition: color .3s ease; }
+:root:not([data-theme="dark"]) .theme .sun, :root[data-theme="dark"] .theme .moon { color: #1d3557; }
+@media (prefers-reduced-motion: reduce) { .theme::before, .lang::before, .theme svg, .lang span { transition: none; } }
 .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 40px; }
 button.act:disabled { opacity: 0.45; cursor: default; }
 
@@ -883,10 +888,10 @@ body:has(#layout.vide) .pied-app { display: none; }
 .unites button[data-unite="in"][aria-pressed="true"] { background: #e2434d; color: #fff; }
 .unites button[aria-pressed="true"]:hover { color: inherit; }
 .pbloc .pg > .field > label { display: flex; align-items: center; min-height: 22px; }
-.lang { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); font: 600 11px/1 var(--font); }
-.lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 5px; border-radius: 999px; transition: background .15s, color .15s; }
-:root[lang="fr"] .lang .l-fr, :root[lang="en"] .lang .l-en { background: var(--accent); color: var(--accent-ink); }
-:root[data-theme="dark"][lang="fr"] .lang .l-fr, :root[data-theme="dark"][lang="en"] .lang .l-en { background: #fff; color: #1d3557; }
+.lang { font: 600 11px/1 var(--font); }
+.lang span { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 999px; transition: color .3s ease; }
+:root[lang="fr"] .lang .l-fr, :root[lang="en"] .lang .l-en { color: var(--accent-ink); }
+:root[data-theme="dark"][lang="fr"] .lang .l-fr, :root[data-theme="dark"][lang="en"] .lang .l-en { color: #1d3557; }
 
 /* FBX : sous-ensembles à la main, glisser-déposer des pièces */
 .se-barre { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 10px; } .se-barre .nouv-chant { margin: 0; } .se-aide { font-size: 12.5px; color: var(--muted); }
@@ -5331,6 +5336,6 @@ tout();
 
 (() => {   // langue : traduction du texte affiché + bouton FR / EN
   demarrerTraduction(); poserLangue(LANG, true);
-  document.getElementById('btn-lang').addEventListener('click', e => { e.stopPropagation(); poserLangue(LANG === 'en' ? 'fr' : 'en'); });
+  document.getElementById('btn-lang').addEventListener('click', e => { e.stopPropagation(); const l = LANG === 'en' ? 'fr' : 'en'; document.documentElement.lang = l; setTimeout(() => poserLangue(l), 400); });   // la traduction attend la fin de l'animation de l'interrupteur
 })();
 </script>
