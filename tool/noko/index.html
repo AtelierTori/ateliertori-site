@@ -349,6 +349,10 @@ button.plus { transition: color .12s; } button.plus:hover { background: transpar
 #t-pieces tr.sous td { background: transparent; font-size: 13px; color: color-mix(in srgb, var(--ink) 62%, transparent); padding: 4px 8px; border-bottom: 1px solid var(--line); }
 #t-pieces td.vide { padding: 0; }
 #t-pieces tr.sous:hover td { background: var(--accent-soft); }
+/* Typographie de l'en-tête identique à celle du site ateliertori.com (NOKO en capitales espacées) */
+.brand { gap: 16px; }
+.brand > div { border-left: 0; padding-left: 0; min-height: 36px; }
+.brand h1 { font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
 header.topbar .brand h1 .ver { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); text-transform: uppercase; font-size: 9px; font-weight: 700; letter-spacing: .18em; line-height: 1; margin-left: 8px; vertical-align: middle; }   /* « BÊTA » à la verticale, lue de bas en haut */
 .brand h1 .tori-mini { width: 17px; height: 20px; margin-left: 9px; vertical-align: -3px; color: #fff; opacity: .9; flex: none; }
 #t-pieces tr.off:hover > td:nth-last-child(-n+3) { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }   /* ligne masquée : les cellules œil / suppression restent pleinement opaques, leur survol suit la teinte atténuée du reste de la ligne */
