@@ -1091,6 +1091,8 @@ function formatDefaut(mat) {
   return [2500, 1220];
 }
 const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
+/** Chute de panneau jugée réutilisable sur un autre projet : au moins 300 mm sur chacun des deux côtés (plus petite, elle est comptée comme perte et facturée). */
+const CHUTE_MIN = 300;
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5, perte: 25 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
 const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
@@ -2592,6 +2594,7 @@ const EN_EXACT = {
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
   'Utilisé': 'Used',
+  'Quantité': 'Quantity',
   'Coût': 'Cost',
   'Prix indicatifs HT, réglables dans Matières en stock. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l\'épaisseur du plot.': 'Indicative prices excl. tax, adjustable in Stock materials. Panels: used areas, no offcuts; solid wood: area of the parts at the plank thickness.',
   // stock
@@ -3104,7 +3107,9 @@ function calculer() {
       if (f.fil && f.fil !== 'aucun') for (const p of f.placees) for (const nm of nomsDe(p.it.ref || p.it)) GRAIN3D.set(String(p.it.se || '') + '|' + nm, (f.fil === 'long') !== !!p.t ? 'L' : 'W');
       nbFeuilles++; aireStock += f.L * f.W; airePieces += f.placees.reduce((s, p) => s + p.w * p.h, 0);
       const k = `${g.mat}|${g.ep}|${f.L}|${f.W}`, pm2 = prixPanneau(g.mat, g.ep), au = f.placees.reduce((s, p) => s + p.w * p.h, 0) / 1e6, a0 = achats.get(k);
-      achats.set(k, { mat: g.mat, ep: g.ep, L: f.L, W: f.W, n: (a0?.n || 0) + 1, prix: pm2, util: (a0?.util || 0) + au });
+      // surface facturée : la feuille entière moins les chutes réutilisables (au moins CHUTE_MIN sur chaque côté) ; la rive, les traits de scie et les petites chutes restent à la charge du projet
+      const fa = (f.L * f.W - f.libres.filter(q => q.w >= CHUTE_MIN && q.h >= CHUTE_MIN).reduce((t, q) => t + q.w * q.h, 0)) / 1e6;
+      achats.set(k, { mat: g.mat, ep: g.ep, L: f.L, W: f.W, n: (a0?.n || 0) + 1, prix: pm2, util: (a0?.util || 0) + au, fact: (a0?.fact || 0) + fa });
     }
   }
   if (problemes.length) out.push(`<div class="warn"><b>À vérifier</b><ul>${problemes.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`);
@@ -3112,13 +3117,13 @@ function calculer() {
   DERNIER = { res, achats, kerf, trim, taux, nbFeuilles, aireStock };
   if (typeof dessinerVue === 'function' && S.vueBox) dessinerVue();   // le fil des pièces a pu changer
   const lignesAch = [...achats.values()];
-  const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.util * a.prix : 0), 0);
+  const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.fact * a.prix : 0), 0);
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
   let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep, m.cle); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
   const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
   const l = new Map();   // estimation : une ligne par matière et épaisseur (panneaux en m², massif en m³ avec la perte)
   // une ligne par matière et épaisseur
-      for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.util; if (a.prix) { o.cout += a.util * a.prix; o.prix = true; } l.set(k, o); }
+      for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.fact; if (a.prix) { o.cout += a.fact * a.prix; o.prix = true; } l.set(k, o); }
       const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
   DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif, aPrix, manque };
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
@@ -3133,9 +3138,8 @@ function calculer() {
       ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
     ${aPrix ? (() => {
-      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Utilisé</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
+      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
-    ${aPrix ? `<p class="note-prix">Prix indicatifs HT, réglables dans Matières en stock${manque ? " (les panneaux sans prix sont comptés à 0)" : ''}. Panneaux : surfaces utilisées, sans chute ; massif : surface des pièces à l'épaisseur du plot.</p><p class="note-prix">Massif : volume majoré de la perte réglée dans les surcotes (défauts du bois, chutes de débit).</p>` : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
   for (const { g, r } of res) {
@@ -3533,7 +3537,7 @@ function tableEstimationPDF(pages, p, y) {
   const mx = [MG, MG + 460, MG + 640, MG + 782];
   if (y + 60 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); }
   titreSection(p, y, 'Estimation HT'); y += 10;
-  const tete = () => { teteBande(p, mx[0], y, mx[3] - mx[0], 17); p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Matière et épaisseur'); p.droite(mx[2] - 8, y + 12, 8, true, INK, 'Utilisé'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Coût HT'); y += 17; };
+  const tete = () => { teteBande(p, mx[0], y, mx[3] - mx[0], 17); p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Matière et épaisseur'); p.droite(mx[2] - 8, y + 12, 8, true, INK, 'Quantité'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Coût HT'); y += 17; };
   tete();
   for (const o of E.lignes) {
     if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); tete(); }
@@ -3544,9 +3548,6 @@ function tableEstimationPDF(pages, p, y) {
     y += 17; p.ligne(mx[0], y, mx[3], y, 0.4, LINE);
   }
   y += 14;
-  if (E.aPrix) {
-    p.texte(MG, y, 7.5, false, MUTED, 'Prix indicatifs HT, réglables dans Matières en stock' + (E.manque ? ' (les panneaux sans prix sont comptés à 0)' : '') + '. Massif : volume majoré de la perte réglée dans les surcotes (' + fr(+S.sur.perte || 0) + ' %).'); y += 12;
-  }
   return [p, y];
 }
 function pagesCalepinage(pages) {
