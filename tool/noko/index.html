@@ -366,15 +366,25 @@ button.plus { transition: color .12s; } button.plus:hover { background: transpar
 .brand > div { border-left: 0; padding-left: 0; min-height: 36px; }
 .brand h1 { font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
 .brand h1 .ver { margin-left: 4px; font-size: 9px; font-weight: 700; letter-spacing: .14em; vertical-align: 8px; }   /* « BÊTA » à l'endroit, en exposant */
-/* NOKO ↔ bûche : les lettres se rassemblent et se fondent en icône, en boucle */
+/* NOKO ↔ bûche : rotation continue sur l'axe vertical ; les lettres basculent en cascade, la bûche se dessine trait après trait */
 .brand h1 .morph { display: inline-grid; place-items: center; vertical-align: middle; }
 .brand h1 .morph > * { grid-area: 1 / 1; }
 .brand h1 .mot { display: inline-flex; }
-.brand h1 .mot i { font-style: normal; display: inline-block; animation: lettre 9s ease-in-out infinite; }
-.brand h1 .tori-mini { width: 22px; height: 27px; margin: 0; color: #fff; opacity: 0; animation: buche 9s ease-in-out infinite; }
-@keyframes lettre { 0%, 38% { transform: none; opacity: 1; filter: blur(0); } 48%, 86% { transform: translateX(calc(var(--k) * -.62em)) scale(.2); opacity: 0; filter: blur(3px); } 96%, 100% { transform: none; opacity: 1; filter: blur(0); } }
-@keyframes buche { 0%, 38% { opacity: 0; transform: scale(.5) rotate(-12deg); filter: blur(3px); } 48%, 86% { opacity: .95; transform: none; filter: blur(0); } 96%, 100% { opacity: 0; transform: scale(.5) rotate(12deg); filter: blur(3px); } }
-@media (prefers-reduced-motion: reduce) { .brand h1 .mot i, .brand h1 .tori-mini { animation: none; } }
+.brand h1 .mot i { font-style: normal; display: inline-block; transform-origin: 50% 50%; animation: lettre 10s infinite; animation-delay: calc((var(--k) + 1.5) * .07s); will-change: transform, opacity; }
+.brand h1 .tori-mini { width: 22px; height: 27px; margin: 0; color: #fff; opacity: 0; transform-origin: 50% 50%; animation: buche 10s infinite; will-change: transform, opacity; }
+.brand h1 .tori-mini .d { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: trait 10s infinite; animation-delay: calc(var(--n) * .05s); }
+@keyframes lettre {
+  0%, 36% { transform: perspective(260px) rotateY(0); opacity: 1; animation-timing-function: cubic-bezier(.55, .05, .85, .35); }
+  45% { transform: perspective(260px) rotateY(90deg); opacity: 0; }
+  45.01%, 90% { transform: perspective(260px) rotateY(-90deg); opacity: 0; animation-timing-function: cubic-bezier(.15, .65, .3, 1); }
+  100% { transform: perspective(260px) rotateY(0); opacity: 1; } }
+@keyframes buche {
+  0%, 45% { transform: perspective(260px) rotateY(-90deg) scale(.9); opacity: 0; animation-timing-function: cubic-bezier(.15, .65, .3, 1); }
+  57% { transform: perspective(260px) rotateY(0) scale(1); opacity: 1; }
+  80% { transform: perspective(260px) rotateY(0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.55, .05, .85, .35); }
+  90%, 100% { transform: perspective(260px) rotateY(90deg) scale(.9); opacity: 0; } }
+@keyframes trait { 0%, 46% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); } 62%, 90% { stroke-dashoffset: 0; } 90.01%, 100% { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .brand h1 .mot i, .brand h1 .tori-mini, .brand h1 .tori-mini .d { animation: none; } .brand h1 .tori-mini { display: none; } }
 #t-pieces tr.off:hover > td:nth-last-child(-n+3) { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }   /* ligne masquée : les cellules œil / suppression restent pleinement opaques, leur survol suit la teinte atténuée du reste de la ligne */
 #t-pieces tr.sous td.s-rep { padding-left: 15px; } #t-pieces tr.sous td.s-nom { padding-left: 14px; } #t-pieces tr.sous td.s-nom::before { content: "↳ "; color: var(--muted); } #t-pieces tr.sous td.s-qt { text-align: center; }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
@@ -1023,7 +1033,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1 aria-label="Noko"><span class="morph" aria-hidden="true"><span class="mot"><i style="--k:-1.5">N</i><i style="--k:-.5">o</i><i style="--k:.5">k</i><i style="--k:1.5">o</i></span><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" focusable="false"><use href="#i-buche"/></svg></span><small class="ver" id="version"></small></h1></div></div>
+  <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1 aria-label="Noko"><span class="morph" aria-hidden="true"><span class="mot"><i style="--k:-1.5">N</i><i style="--k:-.5">o</i><i style="--k:.5">k</i><i style="--k:1.5">o</i></span><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="d" style="--n:0" pathLength="1" d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse class="d" style="--n:1" pathLength="1" cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse class="d" style="--n:2" pathLength="1" cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="d" style="--n:3" pathLength="1" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path class="d" style="--n:4" pathLength="1" d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path class="d" style="--n:5" pathLength="1" d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path class="d" style="--n:6" pathLength="1" d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></svg></span><small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
     <button type="button" class="act icone" id="btn-refresh" disabled title="Recharger le projet depuis le fichier d'origine" aria-label="Recharger le projet depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Recharger le projet</span></button>
