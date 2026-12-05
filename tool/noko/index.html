@@ -243,8 +243,16 @@ dialog#dlg-export { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--
 dialog#dlg-export::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
 dialog#dlg-export[open] { display: flex; flex-direction: column; }
 dialog#dlg-export .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-#exp-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); }
-#exp-close svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible { color: var(--bad); background: transparent; transform: none; }
+dialog#dlg-ch { border: 0; border-radius: 22px; padding: 0; overflow: auto; max-height: 92vh; width: min(600px, 94vw); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(29,53,87,.35); }
+dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--line); }
+:root[data-theme="dark"] dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog#dlg-ch { box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px rgba(140, 175, 220, .12); } }
+dialog#dlg-ch::backdrop { background: rgba(29,53,87,.45); backdrop-filter: blur(3px); }
+dialog#dlg-ch[open] { display: flex; flex-direction: column; }
+dialog#dlg-ch .mat-tete h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+dialog#dlg-ch { width: min(460px, 94vw); } dialog#dlg-ch .mat-corps p { margin: 0; font-size: 14px; line-height: 1.5; } dialog#dlg-ch .exp-actions { margin-top: 20px; } dialog#dlg-ch .exp-actions .act { justify-content: center; } dialog#dlg-ch button.act.primary { background: #e2434d; color: #fff; }
+#exp-close, #ch-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--muted); }
+#exp-close svg, #ch-close svg { width: 22px; height: 22px; } #exp-close:hover, #exp-close:focus-visible, #ch-close:hover, #ch-close:focus-visible { color: var(--bad); background: transparent; transform: none; }
 .coord-aide { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .coord-grille .coord-large { grid-column: 1 / -1; }
 .coord-grille > h3 { grid-column: 1 / -1; } .pbloc.coord-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 16px; } @media (max-width: 560px) { .pbloc.coord-grille { grid-template-columns: 1fr; } }
@@ -647,7 +655,11 @@ tr.se label { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .buy td, .buy th { padding: 5px 6px; border-top: 1px solid var(--line); } .buy th { border-top: 0; } .buy tr:last-child td { border-bottom: 1px solid var(--line); }
 .buy td.r, .buy th.r { text-align: right; font-family: var(--mono); }
 .group { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 14px 28px; align-items: start; background: var(--panel); border-radius: 22px; padding: 22px; min-width: 0; }
-.group > h2, .group > .group-head { grid-column: 1 / -1; }
+.group > h2 { grid-column: 1 / -1; }
+.mat-bloc { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 14px 28px; align-items: start; min-width: 0; }
+.mat-bloc > .group-head { grid-column: 1 / -1; }
+.mat-bloc + .mat-bloc { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--line); }
+.group.plie > .mat-bloc { display: none !important; }
 .group > .sheet { min-width: 0; }
 .group-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .group-head { align-items: center; }
@@ -791,7 +803,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .welcome .act { min-height: 38px; padding: 6px 12px; font-size: 14px; gap: 8px; }
   .welcome .act svg { width: 18px; height: 18px; }
   .card { padding: 20px 16px; border-radius: 22px; }
-  .card h2 { font-size: 13px; }
+  .card h2, .group > h2 { font-size: 13px; }
   input, select { min-height: 48px; }
   input[type=checkbox] { min-height: 0; width: 24px; height: 24px; }
   #card-vue { order: -1; height: 46svh; min-height: 270px; max-height: 420px; padding: 14px 12px; }
@@ -872,7 +884,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   td button.ghost { background: var(--panel); }
   /* ---- téléphone, v2 : lignes compactes dépliables (stock, fiche de débit) et synthèse resserrée ---- */
   #card-stock, #card-pieces, #synthese .card { padding: 14px 12px 8px; border-radius: 18px; }
-  #card-stock h2, #card-pieces h2, #synthese .card h2 { font-size: 11.5px; margin: 0 0 8px 3px; }
+  #card-stock h2, #card-pieces h2, #synthese .card h2 { font-size: 13px; margin: 0 0 8px; }
   .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; } .kpis > :last-child:nth-child(odd) { grid-column: auto; }
   .kpi { padding: 8px 10px; gap: 8px; border-radius: 12px; } .kpi svg { width: 20px; height: 20px; } .kpi b { font-size: 16px; line-height: 1.1; } .kpi span { font-size: 10.5px; line-height: 1.2; }
   .grid-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -1128,6 +1140,13 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 </main>
 <footer class="site-footer pied-app"><a href="https://www.ateliertori.com/" target="_blank" rel="noopener">© 2026 Atelier Tori</a> · <a href="https://github.com/AtelierTori/ateliertori-site/blob/main/tool/noko/LICENSE" target="_blank" rel="noopener">Licence MIT</a> · <a class="lien-legal" href="https://www.ateliertori.com/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></footer>
 </div>
+<dialog id="dlg-ch">
+  <header class="mat-tete"><h2>Export PDF</h2><button type="button" id="ch-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="mat-corps">
+    <p>Des chants sont posés sur certaines pièces. Soustraire l'épaisseur des chants aux dimensions finies dans le PDF ?</p>
+    <div class="exp-actions"><button type="button" class="act" id="ch-non">Non</button><button type="button" class="act primary" id="ch-oui">Oui</button></div>
+  </div>
+</dialog>
 <dialog id="dlg-export">
   <header class="mat-tete"><h2>Exporter</h2><button type="button" id="exp-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="mat-corps">
@@ -2619,6 +2638,9 @@ const EN_EXACT = {
   'Dispano': 'Dispano',
   'Les coordonnées sont ajoutées sur les fiches prestataires. Elles sont enregistrées uniquement dans votre navigateur.': 'Your details are added to the supplier sheets. They are stored only in your browser.',
   'Mes coordonnées': 'My details',
+  'Export PDF': 'PDF export',
+  "Des chants sont posés sur certaines pièces. Soustraire l'épaisseur des chants aux dimensions finies dans le PDF ?": 'Edge banding is applied to some parts. Subtract the banding thickness from the finished dimensions in the PDF?',
+  'Oui': 'Yes', 'Non': 'No',
   'Version bêta : vérifiez les fiches prestataires et ajoutez-y les références produits.': 'Beta version: check the supplier sheets and add the product references.',
   'Ces informations apparaissent sur les fiches prestataires. Elles sont enregistrées uniquement dans ce navigateur : elles ne sont jamais envoyées ni ajoutées au projet.': 'This information appears on supplier sheets. It is stored only in this browser: it is never sent anywhere or added to the project.',
   'Société': 'Company',
@@ -3275,14 +3297,16 @@ function calculer() {
     })() : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
+  const blocs = [];
   for (const { g, r } of res) {
-    out.push(`<section class="group${cartePliee('cal') ? ' plie' : ''}"><h2>Calepinage</h2><button type="button" class="plier" data-plier="cal" aria-expanded="${!cartePliee('cal')}" title="${cartePliee('cal') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('cal') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button><div class="group-head"><div class="gh-l"><h3>${esc(g.mat)} · ${fr(g.ep, 1)} mm</h3>
+    blocs.push(`<div class="mat-bloc"><div class="group-head"><div class="gh-l"><h3>${esc(g.mat)} · ${fr(g.ep, 1)} mm</h3>
       <span class="tag">${r.feuilles.length} panneau${r.feuilles.length > 1 ? 'x' : ''} · lame ${fr(kerf, 1)} mm · rive ${fr(trim)} mm</span></div><div class="hover-info" aria-live="polite"></div></div>
       ${r.feuilles.map((f, i) => {
         const u = f.placees.reduce((s, p) => s + p.w * p.h, 0) / (f.L * f.W) * 100;
         return `<div class="sheet"><div class="sheet-head"><b>Panneau ${i + 1} / ${r.feuilles.length}</b><span>${fr(f.L)} × ${fr(f.W)} mm</span><span>${f.placees.length} pièce${f.placees.length > 1 ? 's' : ''}</span>${(() => { const pm = prixPanneau(g.mat, g.ep), au = f.placees.reduce((s, p) => s + p.w * p.h, 0) / 1e6; return pm ? `<span>${fr(au, 2)} m² utilisés · <b>${eur(au * pm)}</b> HT</span>` : ''; })()}${sousEns(f) ? `<span>sous-ens. ${sousEns(f)}</span>` : ''}${f.fil !== 'aucun' ? `<span>fil ${f.fil === 'long' ? 'long' : 'court'}</span>` : ''}<span>${fr(u)} % utilisé</span></div>${planSVG(f, g, trim)}</div>`;
-      }).join('')}</section>`);
+      }).join('')}</div>`);
   }
+  if (blocs.length) out.push(`<section class="group${cartePliee('cal') ? ' plie' : ''}"><h2>Calepinage</h2><button type="button" class="plier" data-plier="cal" aria-expanded="${!cartePliee('cal')}" title="${cartePliee('cal') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('cal') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>${blocs.join('')}</section>`);
   document.getElementById('resultats').innerHTML = out.join('');
 }
 
@@ -3337,7 +3361,7 @@ function survL(l, corps = null, pastilles = true) {
   infoVue3D(l, pis);
   if (pastilles) {   // l'encart de détail du calepinage suit aussi un survol venu d'ailleurs (vue 3D, liste des pièces)
     document.querySelectorAll('.hover-info').forEach(b => b.classList.remove('on'));
-    if (l) for (const grp of document.querySelectorAll('#resultats .group')) { const g = grp.querySelector('g.p.surv'), b = grp.querySelector('.hover-info'); if (g && b) { try { remplirPastille(b, g); } catch (_) { /* donnée absente */ } } }
+    if (l) for (const grp of document.querySelectorAll('#resultats .mat-bloc')) { const g = grp.querySelector('g.p.surv'), b = grp.querySelector('.hover-info'); if (g && b) { try { remplirPastille(b, g); } catch (_) { /* donnée absente */ } } }
   }
 }
 /** Corps masqué dans la 3D : sa ligne de la fiche est masquée (œil fermé), comme pour la fiche, le PDF et le calepinage. */
@@ -3367,7 +3391,7 @@ const surbrillance3D = (p, pastilles) => p ? survL(p.lig || null, null, pastille
   const zone = document.getElementById('resultats');
   const cache = box => { if (box) box.classList.remove('on'); };
   zone.addEventListener('pointerover', e => {
-    const g = e.target.closest && e.target.closest('g.p'), grp = e.target.closest && e.target.closest('.group');
+    const g = e.target.closest && e.target.closest('g.p'), grp = e.target.closest && e.target.closest('.mat-bloc');
     if (!grp) return;
     const box = grp.querySelector('.hover-info'); if (!box) return;
     if (!g) { cache(box); surbrillance3D(null); return; }
@@ -3588,7 +3612,8 @@ function pagesFiche(pages) {
     if (l.autres && l.autres.length) p.texte(xs[1] + 5 + lw(nomPdf, 8.5) + 3, by - 0.5, 9, true, ACC, '+');   // plusieurs désignations dans cette ligne
     p.centre(xs[2] + L[2] / 2, by, 8.5, false, INK, l.qt);
     iconeMatPDF(p, xs[3] + 11, cy, massif); p.texte(xs[3] + 5 + 18, by, 8.5, false, INK, tronq(l.mat, 8.5, L[3] - 26));
-    [[4, l.L], [5, l.W], [6, l.E]].forEach(([i, v]) => p.centre(xs[i] + L[i] / 2, by, 8.5, false, MUTED, f1(v)));
+    const pcd = DEDUIRE_CH ? S.pieces.find(z => z.lig === (l._src || l)) : null, dch = pcd && l.mL !== null && l.mW !== null && l.mE === null ? deductionChants(pcd) : [0, 0];   // option choisie à l'export : épaisseur des chants retranchée (PDF seulement)
+    [[4, l.L - dch[0]], [5, l.W - dch[1]], [6, l.E]].forEach(([i, v]) => p.centre(xs[i] + L[i] / 2, by, 8.5, false, MUTED, f1(v)));
     [[7, l.mL], [8, l.mW], [9, l.mE ?? l.E]].forEach(([i, v]) => p.centre(xs[i] + L[i] / 2, by, 8.5, true, INK, f1(v)));
     const qt = l.m3 ? l.m3 + ' m³' : l.m2 ? l.m2 + ' m²' : l.ml ? l.ml + ' ml' : '';
     p.centre(xs[10] + L[10] / 2, by, 8, false, MUTED, qt);
@@ -4081,11 +4106,27 @@ async function exporterXLSX(id) {
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
 }
 
+let DEDUIRE_CH = false;
+const epChant = z => { const c = S.chants[(z.chType || 0) - 1]; return c && +c.ep > 0 ? +c.ep : 0; };
+const chantsAvecEp = z => aChants(z) && epChant(z) > 0;
+/** Épaisseur de chant à retrancher des dimensions finies [longueur, largeur] : Av/Ar = chants posés sur les côtés de la longueur (ils s'ajoutent à la largeur), G/D = chants des côtés de la largeur (ils s'ajoutent à la longueur). */
+const deductionChants = z => { const e = epChant(z); return [e * ((z.cG ? 1 : 0) + (z.cD ? 1 : 0)), e * ((z.cAv ? 1 : 0) + (z.cAr ? 1 : 0))]; };
+function demanderDeductionChants() {   // true = oui, false = non, null = fenêtre fermée
+  return new Promise(res => {
+    const d = document.getElementById('dlg-ch'); let r = null;
+    const fin = v => { r = v; d.close(); };
+    d.querySelector('#ch-oui').onclick = () => fin(true); d.querySelector('#ch-non').onclick = () => fin(false); d.querySelector('#ch-close').onclick = () => fin(null);
+    d.addEventListener('close', () => res(r), { once: true });
+    d.showModal();
+  });
+}
 async function exporterPDF() {
   if (!TELECHARGEMENT_OK) {
     alerte("Le téléchargement est bloqué dans la page publiée. Ouvre le fichier optimiseur-calepinage.html enregistré sur ton Mac (double-clic) : le bouton « Exporter en PDF » y enregistre le PDF directement.");
     return;
   }
+  DEDUIRE_CH = S.pieces.some(z => actif(z) && chantsAvecEp(z)) ? await demanderDeductionChants() : false;
+  if (DEDUIRE_CH === null) { DEDUIRE_CH = false; return; }   // fenêtre fermée : export annulé
   IMG_PDF = await imagePDF();
   const octets = genererPDF();
   if (!octets) { alerte('Rien à exporter.'); return; }
