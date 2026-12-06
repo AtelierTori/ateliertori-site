@@ -362,6 +362,8 @@ dialog#dlg-mat button.act:not(.primary):not(.save) { background: var(--panel2); 
 .params, #card-params { display: flex; flex-direction: column; gap: 20px; }
 .pg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; } .pg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
 .span2 { grid-column: 1 / -1; }
+:root:not([data-theme="dark"]) .pbloc { --panel2: #e3e9f1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pbloc { --panel2: #264468; } }
 .pbloc { background: var(--panel2); border-radius: 16px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
 .pbloc h3 { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
 .pbloc h3 svg { width: 23px; height: 23px; padding: 0; border-radius: 0; background: none; color: var(--muted); }
@@ -1140,7 +1142,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="trim" title="Bord de chaque panneau laissé inutilisé"><svg><use href="#i-diese"/></svg>Rive</label><div class="inp"><input type="number" id="trim" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini"><label for="sur-pan" title="Majoration ajoutée à la longueur et à la largeur finies de chaque panneau"><svg><use href="#i-rive"/></svg>Surcote</label><div class="inp"><input type="number" id="sur-pan" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini" hidden><label for="bande" title="Largeur maximale d'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée."><svg><use href="#i-largeur"/></svg>Bande max</label><div class="inp"><input type="number" id="bande" min="0" step="10" value="800"><span>mm</span></div></div>
-          <div class="mini"><label id="lb-libre"><span>Découpe</span></label><button type="button" id="coupe" class="dec-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Par bandes : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><span data-v="0"><svg><use href="#i-libre-off"/></svg>Par bandes</span><span data-v="1"><svg><use href="#i-libre-on"/></svg>Libre</span></button></div>
+          <div class="mini"><label id="lb-libre"><span>Découpe</span></label><button type="button" id="coupe" class="dec-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><span data-v="0"><svg><use href="#i-libre-off"/></svg>Guillotine</span><span data-v="1"><svg><use href="#i-libre-on"/></svg>Libre</span></button></div>
           <div class="mini"><label id="lb-chsous"><span>Chants déduits</span></label><button type="button" id="chsous" class="chs-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-croix"/></svg><svg class="c-l"><use href="#i-coche"/></svg></button></div>
         </div>
       </div>
@@ -2678,7 +2680,7 @@ const EN_EXACT = {
   'Matériauthèque': 'Material library',
   'Exporter': 'Export',
   'Type de coupe': 'Cut type',
-  'Découpe': 'Cutting', 'Par bandes': 'By strips', 'Libre': 'Free', 'Chants déduits': 'Edges deducted', 'Guillotine': 'Guillotine', 'Coupe guillotine': 'Guillotine cut', 'Coupe libre': 'Free cut', 'Arasage chant On': 'Edge trimming On', 'Arasage chant Off': 'Edge trimming Off',
+  'Découpe': 'Cutting', 'Libre': 'Free', 'Chants déduits': 'Edges deducted', 'Guillotine': 'Guillotine', 'Coupe guillotine': 'Guillotine cut', 'Coupe libre': 'Free cut', 'Arasage chant On': 'Edge trimming On', 'Arasage chant Off': 'Edge trimming Off',
   'Types de chant': 'Edge types',
   'Épaisseurs': 'Thicknesses',
   'Chants courants': 'Common edges',
@@ -2695,8 +2697,8 @@ const EN_EXACT = {
   'Replier': 'Collapse',
   'Déplier': 'Expand',
   'Libre': 'Free',
-  'Par bandes : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.': 'Guillotine: cuts along the length of the panel, then across its width. Click to switch to free cutting.',
-  "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer par bandes.": 'Free: cuts along the length or the width of the panel, in whichever order saves the most material. Click to switch to guillotine.',
+  'Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.': 'Guillotine: cuts along the length of the panel, then across its width. Click to switch to free cutting.',
+  "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer en guillotine.": 'Free: cuts along the length or the width of the panel, in whichever order saves the most material. Click to switch to guillotine.',
   'Projet Noko': 'Noko project',
   'PDF': 'PDF',
   'Dispano': 'Dispano',
@@ -4530,7 +4532,7 @@ document.addEventListener('click', e => {
   if (b.id === 'btn-export' || b.closest('#btn-export')) { ouvrirExport(); return; }
   if (b.dataset.plier) { const k = b.dataset.plier; PLIS.has(k) ? PLIS.delete(k) : PLIS.add(k); try { localStorage.setItem(CLE_PLIS, JSON.stringify([...PLIS])); } catch (e) {} appliquerPlisCartes(); return; }
   if (b.id === 'chsous' || b.closest('#chsous')) { S.chSous = S.chSous !== true; majChSous(); appliquerChants(); sauver(); planifier(); return; }
-  if (b.id === 'coupe' || b.closest('#coupe')) { const op = e.target.closest && e.target.closest('#coupe [data-v]'); S.libre = op ? op.dataset.v === '1' : S.libre !== true; majLibre(); sauver(); setTimeout(planifier, 400); return; }   // le calcul attend la fin de l'animation de l'interrupteur
+  if (b.id === 'coupe' || b.closest('#coupe')) { S.libre = S.libre !== true; majLibre(); sauver(); setTimeout(planifier, 400); return; }   // le calcul attend la fin de l'animation de l'interrupteur
   if (b.id === 'btn-pdf') { fermerExport(); exporterPDF(); return; }
   if (b.id === 'btn-save') { fermerExport(); enregistrerProjet(); return; }
   if (b.dataset.presta) { fermerExport(); exporterXLSX(b.dataset.presta); return; }
