@@ -456,6 +456,20 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 .coupe-sw[data-libre="0"] .c-g { color: #fff; } .coupe-sw[data-libre="1"] .c-l { color: #1d3557; }
 @media (prefers-reduced-motion: reduce) { .coupe-sw::before, .coupe-sw svg { transition: none; } }
 .coupe-sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Découpe (bandes / libre) et Chants déduits : même pastille que FR / EN (blanche en sombre) */
+.dec-sw, .chs-sw { position: relative; display: inline-grid; align-items: center; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); flex: none; justify-self: auto; align-self: center; }
+.dec-sw { grid-template-columns: 1fr 1fr; } .chs-sw { grid-template-columns: 28px 28px; gap: 6px; }
+.dec-sw::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1); }
+.chs-sw::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1); }
+:root[data-theme="dark"] .dec-sw::before, :root[data-theme="dark"] .chs-sw::before { background: #fff; }
+.dec-sw[data-libre="1"]::before { transform: translateX(100%); } .chs-sw[data-libre="1"]::before { transform: translateX(34px); }
+.dec-sw > span { position: relative; display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; padding: 0 12px 0 10px; font-size: 11.5px; white-space: nowrap; color: var(--muted); transition: color .3s ease; }
+.dec-sw svg { width: 18px; height: 18px; flex: none; } .chs-sw svg { position: relative; width: 28px; height: 28px; padding: 5px; color: var(--muted); transition: color .3s ease; pointer-events: none; }
+.dec-sw[data-libre="0"] > span:first-child, .dec-sw[data-libre="1"] > span:last-child, .chs-sw[data-libre="0"] .c-g, .chs-sw[data-libre="1"] .c-l { color: var(--accent-ink); }
+:root[data-theme="dark"] .dec-sw[data-libre="0"] > span:first-child, :root[data-theme="dark"] .dec-sw[data-libre="1"] > span:last-child, :root[data-theme="dark"] .chs-sw[data-libre="0"] .c-g, :root[data-theme="dark"] .chs-sw[data-libre="1"] .c-l { color: #1d3557; }
+.dec-sw:focus-visible, .chs-sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dec-sw::before, .chs-sw::before { transition: none; } }
+
 .pbloc h3 .h3-fin { order: 3; font-weight: 400; letter-spacing: .06em; color: var(--muted); } .pbloc h3::after { order: 2; }
 .params h2 { margin: 0; }
 .field[hidden] { display: none; }
@@ -1050,6 +1064,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <symbol id="i-buche" viewBox="0.8 -3.34 24.6 29.94"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></symbol>
     <symbol id="i-regle-mm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 7v4.6M8.5 7v2.6M11.5 7v4.6M14.5 7v2.6M17.5 7v4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-regle-in" viewBox="0 0 24 24"><path d="M4 3.5h5v11h11.5v5.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h-2.2M9 10h-1.4M9 13h-2.2M12.5 14.5v2.2M15.5 14.5v1.4M18.5 14.5v2.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-croix" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chs-off" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/></symbol>
     <symbol id="i-chs-on" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
     <symbol id="i-libre-off" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M9 3v18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -1124,8 +1140,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="trim" title="Bord de chaque panneau laissé inutilisé"><svg><use href="#i-diese"/></svg>Rive</label><div class="inp"><input type="number" id="trim" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini"><label for="sur-pan" title="Majoration ajoutée à la longueur et à la largeur finies de chaque panneau"><svg><use href="#i-rive"/></svg>Surcote</label><div class="inp"><input type="number" id="sur-pan" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini" hidden><label for="bande" title="Largeur maximale d'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée."><svg><use href="#i-largeur"/></svg>Bande max</label><div class="inp"><input type="number" id="bande" min="0" step="10" value="800"><span>mm</span></div></div>
-          <div class="mini"><label id="lb-libre"><span id="coupe-nom">Coupe guillotine</span></label><button type="button" id="coupe" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><svg class="c-g"><use href="#i-libre-off"/></svg><svg class="c-l"><use href="#i-libre-on"/></svg></button></div>
-          <div class="mini"><label id="lb-chsous"><span id="chsous-nom">Arasage chant Off</span></label><button type="button" id="chsous" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-chs-off"/></svg><svg class="c-l"><use href="#i-chs-on"/></svg></button></div>
+          <div class="mini"><label id="lb-libre"><span>Découpe</span></label><button type="button" id="coupe" class="dec-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Par bandes : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><span data-v="0"><svg><use href="#i-libre-off"/></svg>Par bandes</span><span data-v="1"><svg><use href="#i-libre-on"/></svg>Libre</span></button></div>
+          <div class="mini"><label id="lb-chsous"><span>Chants déduits</span></label><button type="button" id="chsous" class="chs-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-croix"/></svg><svg class="c-l"><use href="#i-coche"/></svg></button></div>
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-massif"/></svg>Massif<span class="h3-fin">Surcote</span></h3>
@@ -2662,7 +2678,7 @@ const EN_EXACT = {
   'Matériauthèque': 'Material library',
   'Exporter': 'Export',
   'Type de coupe': 'Cut type',
-  'Guillotine': 'Guillotine', 'Coupe guillotine': 'Guillotine cut', 'Coupe libre': 'Free cut', 'Arasage chant On': 'Edge trimming On', 'Arasage chant Off': 'Edge trimming Off',
+  'Découpe': 'Cutting', 'Par bandes': 'By strips', 'Libre': 'Free', 'Chants déduits': 'Edges deducted', 'Guillotine': 'Guillotine', 'Coupe guillotine': 'Guillotine cut', 'Coupe libre': 'Free cut', 'Arasage chant On': 'Edge trimming On', 'Arasage chant Off': 'Edge trimming Off',
   'Types de chant': 'Edge types',
   'Épaisseurs': 'Thicknesses',
   'Chants courants': 'Common edges',
@@ -2679,8 +2695,8 @@ const EN_EXACT = {
   'Replier': 'Collapse',
   'Déplier': 'Expand',
   'Libre': 'Free',
-  'Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.': 'Guillotine: cuts along the length of the panel, then across its width. Click to switch to free cutting.',
-  "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer en guillotine.": 'Free: cuts along the length or the width of the panel, in whichever order saves the most material. Click to switch to guillotine.',
+  'Par bandes : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.': 'Guillotine: cuts along the length of the panel, then across its width. Click to switch to free cutting.',
+  "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer par bandes.": 'Free: cuts along the length or the width of the panel, in whichever order saves the most material. Click to switch to guillotine.',
   'Projet Noko': 'Noko project',
   'PDF': 'PDF',
   'Dispano': 'Dispano',
@@ -4514,7 +4530,7 @@ document.addEventListener('click', e => {
   if (b.id === 'btn-export' || b.closest('#btn-export')) { ouvrirExport(); return; }
   if (b.dataset.plier) { const k = b.dataset.plier; PLIS.has(k) ? PLIS.delete(k) : PLIS.add(k); try { localStorage.setItem(CLE_PLIS, JSON.stringify([...PLIS])); } catch (e) {} appliquerPlisCartes(); return; }
   if (b.id === 'chsous' || b.closest('#chsous')) { S.chSous = S.chSous !== true; majChSous(); appliquerChants(); sauver(); planifier(); return; }
-  if (b.id === 'coupe' || b.closest('#coupe')) { S.libre = S.libre !== true; majLibre(); sauver(); setTimeout(planifier, 400); return; }   // le calcul attend la fin de l'animation de l'interrupteur
+  if (b.id === 'coupe' || b.closest('#coupe')) { const op = e.target.closest && e.target.closest('#coupe [data-v]'); S.libre = op ? op.dataset.v === '1' : S.libre !== true; majLibre(); sauver(); setTimeout(planifier, 400); return; }   // le calcul attend la fin de l'animation de l'interrupteur
   if (b.id === 'btn-pdf') { fermerExport(); exporterPDF(); return; }
   if (b.id === 'btn-save') { fermerExport(); enregistrerProjet(); return; }
   if (b.dataset.presta) { fermerExport(); exporterXLSX(b.dataset.presta); return; }
