@@ -229,6 +229,16 @@ button.plus-mat .pl { font-size: 30px; font-weight: 300; line-height: 1; width: 
 button.addlib { width: 28px; height: 28px; padding: 0; border-radius: 7px; background: #2a9d8f; color: #fff; display: inline-grid; place-items: center; } button.addlib:hover { background: #23857a; color: #fff; } button.addlib svg { width: 17px; height: 17px; } button.addlib:disabled { background: var(--panel2); color: var(--muted); cursor: not-allowed; opacity: .6; }
 #t-stock tr.stock-nv td { border-bottom: 1px solid var(--line); } #t-stock tr.stock-nv input.manque:not(:focus) { box-shadow: inset 0 0 0 1px var(--bad); } #t-stock tr.stock-nv input.manque::placeholder { color: var(--bad); opacity: 1; }
 #t-pieces input[data-k="mat"]:placeholder-shown:not(.mat-vide), #t-pieces input[data-k="ep"]:placeholder-shown { box-shadow: inset 0 0 0 1px var(--bad); } #t-pieces input[data-k="mat"]:placeholder-shown:not(.mat-vide)::placeholder, #t-pieces input[data-k="ep"]:placeholder-shown::placeholder { color: var(--bad); opacity: 1; }
+.matc .gsw { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 1; display: inline-flex; align-items: center; gap: 6px; width: auto !important; height: auto !important; padding: 4px; border: 0; border-radius: 999px; background: var(--panel); cursor: pointer; color: var(--muted); }   /* même interrupteur que FR / EN */
+.matc .gsw::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); transition: transform .38s cubic-bezier(.34, 1.45, .5, 1), background-color .3s ease; }
+:root[data-theme="dark"] .matc .gsw::before { background: #fff; }
+.matc .gsw[data-genre="e"]::before { transform: translateX(34px); }
+.matc .gsw svg { position: relative !important; left: auto !important; top: auto !important; bottom: auto !important; transform: none !important; width: 28px !important; height: 28px !important; padding: 5px; overflow: visible; border-radius: 50%; color: var(--muted); transition: color .3s ease; pointer-events: none; }
+.matc .gsw[data-genre="p"] svg:first-child, .matc .gsw[data-genre="e"] svg:last-child { color: var(--accent-ink); }
+:root[data-theme="dark"] .matc .gsw[data-genre="p"] svg:first-child, :root[data-theme="dark"] .matc .gsw[data-genre="e"] svg:last-child { color: #1d3557; }
+#t-stock td.matc:has(.gsw) > input { padding-left: 84px !important; } #t-stock tr.exclu .gsw { pointer-events: none; opacity: .5; }
+#card-stock .pbloc + .pbloc { margin-top: 12px; } #card-stock .pbloc th { background: var(--panel2); } #card-stock .pbloc .scroll { margin: 0 -4px; }
+@media (prefers-reduced-motion: reduce) { .matc .gsw::before, .matc .gsw svg { transition: none; } }
 #menu-genre { position: fixed; z-index: 60; display: flex; flex-direction: column; min-width: 150px; padding: 5px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
 #menu-genre button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
 #menu-genre button svg { width: 20px; height: 20px; flex: none; color: var(--muted); } #menu-genre button:hover { background: var(--panel2); }
@@ -479,7 +489,7 @@ td { padding: 2px 3px; vertical-align: middle; }
 #t-stock, #t-pieces { table-layout: fixed; }
 #t-stock td, #t-pieces td { padding: 2px 4px; }
 #t-stock td input.n, #t-stock td input.s, #t-pieces td input.n, #t-pieces td input.s, #t-pieces td input.rep { width: 100%; min-width: 0; }
-#t-stock th:nth-child(4) { width: 60px } #t-stock th:nth-child(2), #t-stock th:nth-child(3) { width: 80px } #t-stock th:nth-child(5) { width: 54px } #t-stock th:nth-child(6) { width: 120px } #t-stock th:nth-child(7) { width: 136px } #t-stock th:nth-child(8) { width: 124px }
+#t-stock th:nth-child(4) { width: 60px } #t-stock th:nth-child(2), #t-stock th:nth-child(3) { width: 80px } #t-stock th:nth-child(5) { width: 54px } #t-stock th:nth-child(6) { width: 120px } #t-stock th:nth-child(7) { width: 140px } #t-stock th:nth-child(8) { width: 24px }
 .px { position: relative; } .px input { text-align: center; padding-left: 38px !important; padding-right: 38px !important; min-width: 0; width: 100%; } .px i { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 11px; color: var(--muted); pointer-events: none; }
 #t-pieces { min-width: 1140px; }
 /* tableaux allégés : texte simple sur des lignes fines, sans pastilles */
@@ -881,7 +891,7 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
   .seg svg, .seg.chants svg { width: 22px; height: 22px; }
   button.ghost { min-width: 46px; min-height: 46px; font-size: 18px; }
   .info { width: 20px; height: 20px; }
-  .matc svg { top: auto; bottom: 15px; transform: none; } button.plus { top: auto; bottom: 12px; transform: none; width: 28px; height: 28px; right: 10px; }
+  .matc svg { top: auto; bottom: 15px; transform: none; } #t-stock td.matc .gsw { top: 34px; left: 7px; } #t-stock td.matc:has(.gsw) > input { padding-left: 88px !important; } button.plus { top: auto; bottom: 12px; transform: none; width: 28px; height: 28px; right: 10px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .kpi b { font-size: 22px; } .kpi span { font-size: 13px; }
   section.group { overflow-x: auto; } svg.plan { min-width: 720px; }
@@ -1135,9 +1145,11 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <div id="synthese"></div>
     <section class="card" id="card-stock">
       <h2>Matières en stock</h2><button type="button" class="plier" data-plier="stock" aria-expanded="true" title="Replier" aria-label="Replier"><svg><use href="#i-chev"/></svg></button>
-      <div class="scroll"><table id="t-stock"></table></div>
-      <div style="margin-top:6px"><button type="button" id="add-mat" class="plus-mat" aria-haspopup="menu"><span class="pl" aria-hidden="true">+</span><span>Ajouter une matière</span></button></div>
-      <div id="chants-bloc" hidden><h3 class="stock-sous">Chants</h3><div class="scroll"><table id="t-chants"></table></div><div style="margin-top:8px"><button type="button" id="add-chant" class="nouv-chant"><span class="chpast plus">+</span><span>Nouveau chant</span></button></div><datalist id="dl-chants"><option value="ABS"><option value="PVC"><option value="Bois"><option value="Stratifié"><option value="Mélaminé"></datalist></div>
+      <div class="pbloc" id="mat-bloc"><h3><svg><use href="#i-panneau"/></svg>Matière</h3>
+        <div class="scroll"><table id="t-stock"></table></div>
+        <div><button type="button" id="add-mat" class="plus-mat" aria-haspopup="menu"><span class="pl" aria-hidden="true">+</span><span>Ajouter une matière</span></button></div>
+      </div>
+      <div class="pbloc" id="chants-bloc" hidden><h3><svg><use href="#i-chant"/></svg>Chants</h3><div class="scroll"><table id="t-chants"></table></div><div style="margin-top:8px"><button type="button" id="add-chant" class="nouv-chant"><span class="chpast plus">+</span><span>Nouveau chant</span></button></div><datalist id="dl-chants"><option value="ABS"><option value="PVC"><option value="Bois"><option value="Stratifié"><option value="Mélaminé"></datalist></div>
     </section>
 
     <section class="card" id="card-pieces">
@@ -1769,6 +1781,8 @@ function ajouterALaMatheque(nom) {
 /* ------------------------------------------- « Matières en stock » : éditer une matière directement sur sa ligne
    Une ligne de stock = un groupe de pièces (panneau : matière + épaisseur ; massif : essence + plot). Changer son nom rebascule toutes ses pièces ;
    l'icône ouvre un petit menu pour choisir le genre (panneau / massif) ; un bouton en fin de ligne enregistre la matière dans la matériauthèque. */
+/** Interrupteur panneau / massif à la place de l'icône de la matière (même principe que le choix de coupe). */
+const switchGenre = g => `<button type="button" class="gsw" data-gsw role="switch" aria-checked="${g === 'e'}" data-genre="${g}" aria-label="Type de matière : panneau ou massif" title="${g === 'p' ? 'Panneau : cliquer pour passer en bois massif' : 'Bois massif : cliquer pour passer en panneau'}"><svg aria-hidden="true"><use href="#i-panneau"/></svg><svg aria-hidden="true"><use href="#i-massif"/></svg></button>`;
 function refStock(t) {
   if (t.dataset.mnom !== undefined) {
     const cle = t.dataset.mnom, m = massifsStock().get(cle); if (!m) return null;
@@ -1780,6 +1794,7 @@ function refStock(t) {
 }
 let stockEnCours = false;
 function appliquerStock(ref, nom, genre) {
+  remplaceStock = cleStock(ref.nom, ref.ep);
   stockEnCours = true; try { appliquerStock1(ref, nom, genre); } finally { stockEnCours = false; }
 }
 function appliquerStock1(ref, nom, genre) {
@@ -1810,9 +1825,6 @@ function appliquerStock1(ref, nom, genre) {
       if (lb && +lb.L > 0 && +lb.W > 0) { s.L = +lb.L; s.W = +lb.W; }
       if (S.stock.some(x => x !== s && cleGroupe(x.mat, x.ep) === cleGroupe(nom, s.ep))) S.stock.splice(S.stock.indexOf(s), 1);   // même matière que la ligne d'à côté : les deux fusionnent
       else memoFormat(s);
-      const ep = S.pieces.filter(p => norm(p.mat) === k).map(p => +p.ep);
-      const eps = MATS.filter(m => catMat(m) === 'p' && nomM(m) === k && +m.ep > 0).map(m => +m.ep);
-      if (!genre && eps.length && ep.length && !eps.some(e => Math.abs(e - ep[0]) < 0.5)) toast(LANG === 'en' ? '“' + nom + '” exists in the library in ' + eps.map(fmtEp).join(' / ') + ' mm; the parts are ' + fmtEp(ep[0]) + ' mm.' : '« ' + nom + ' » existe en ' + eps.map(fmtEp).join(' / ') + ' mm dans la matériauthèque ; les pièces font ' + fmtEp(ep[0]) + ' mm.');
     }
   }
   synchroStock(); tout(); planifier();
@@ -1853,7 +1865,12 @@ function menuGenre(ic) {
   m.addEventListener('click', e => { const b = e.target.closest('button[data-genre]'); if (!b) return; m.remove(); if (b.dataset.genre !== ref.genre) appliquerStock(ref, ref.nom, b.dataset.genre); });
 }
 document.addEventListener('click', e => {
-  const ic = e.target.closest('#t-stock td.matc > svg'); if (ic) { menuGenre(ic); return; }
+  const gs = e.target.closest('#t-stock .gsw'); if (gs) {
+    const inp = gs.parentElement.querySelector('input'), g = gs.dataset.genre === 'p' ? 'e' : 'p';
+    if (inp && inp.dataset.nv !== undefined) { const o = S.nouvelles[+inp.dataset.nv]; if (o) { o.genre = g; tableaux(); } return; }
+    const ref = inp && refStock(inp); if (ref && ref.nom) appliquerStock(ref, ref.nom, g);
+    return;
+  }
   if (!e.target.closest('#menu-genre, #add-mat')) { const m = document.getElementById('menu-genre'); if (m) m.remove(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('menu-genre'); if (m) m.remove(); } });
@@ -1880,7 +1897,7 @@ function htmlNouvelles() {
   return S.nouvelles.map((o, i) => {
     const m = nvManque(o), p = o.genre === 'p', c = k => m[k] ? ' manque' : '';
     const ico = p ? 'i-panneau' : 'i-massif';
-    return `<tr class="stock-nv ouvert${p ? '' : ' mas'}" data-nv="${i}"><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#${ico}"/></svg><input type="text" class="${c('mat').trim()}" data-nv="${i}" data-nk="mat" value="${esc(o.mat)}" placeholder="Nom de la matière" aria-label="Nom de la matière" autocomplete="off"></td>`
+    return `<tr class="stock-nv ouvert${p ? '' : ' mas'}" data-nv="${i}"><td class="matc">${switchGenre(p ? 'p' : 'e')}<input type="text" class="${c('mat').trim()}" data-nv="${i}" data-nk="mat" value="${esc(o.mat)}" placeholder="Nom de la matière" aria-label="Nom de la matière" autocomplete="off"></td>`
       + (p ? `<td><input type="number" class="n${c('L')}" step="any" min="0" data-nv="${i}" data-nk="L" value="${o.L || ''}" placeholder="Long" aria-label="Longueur"></td><td><input type="number" class="n${c('W')}" step="any" min="0" data-nv="${i}" data-nk="W" value="${o.W || ''}" placeholder="Larg" aria-label="Largeur"></td>` : '<td></td><td></td>')
       + `<td><input type="number" class="s${c('ep')}" step="any" min="0" data-nv="${i}" data-nk="ep" value="${o.ep || ''}" placeholder="Ep" aria-label="${p ? 'Épaisseur' : 'Épaisseur du plot'}"></td><td></td><td></td>`
       + `<td class="px"><input type="number" min="0" step="0.01" data-nv="${i}" data-nk="prix" value="${o.prix || ''}" placeholder="—" aria-label="Prix HT (facultatif)" title="Prix HT, facultatif"><i>${p ? '€/m²' : '€/m³'}</i></td>`
@@ -2515,8 +2532,22 @@ function lignesAvecMassif(rows) {   // rangs des pièces ; chaque ligne massif p
   }
   return out;
 }
+/** Ordre des lignes de « Matières en stock » : une matière qui change de type (panneau ↔ massif) garde sa place dans le tableau. */
+const ordreStock = []; let remplaceStock = null;
+const cleStock = (mat, ep) => norm(mat || '') + '|' + r2(+ep || 0);
+function ordonnerStock(lignes) {   // lignes : [{ k, h }] ; renvoie le HTML dans l'ordre mémorisé
+  const presentes = lignes.map(x => x.k);
+  if (remplaceStock) {
+    const nouvelles = presentes.filter(k => !ordreStock.includes(k)), i = ordreStock.indexOf(remplaceStock);
+    if (i >= 0 && !presentes.includes(remplaceStock) && nouvelles.length) ordreStock.splice(i, 1, ...nouvelles);
+    remplaceStock = null;
+  }
+  for (let i = ordreStock.length - 1; i >= 0; i--) if (!presentes.includes(ordreStock[i])) ordreStock.splice(i, 1);
+  for (const k of presentes) if (!ordreStock.includes(k)) ordreStock.push(k);
+  return [...lignes].sort((a, b) => ordreStock.indexOf(a.k) - ordreStock.indexOf(b.k)).map(x => x.h).join('');
+}
 function htmlStockMassif() {
-  return [...massifsStock().values()].map(m => `<tr class="stock-massif" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-massif"/></svg><input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive"></td><td colspan="2" class="mvol"></td><td><input type="number" class="s ep-fixe" readonly tabindex="-1" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.cle)}" value="${prixMassif(m.mat, m.ep, m.cle) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('e', m.cle)}<button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button>` : ''}</td></tr>`).join('');
+  return [...massifsStock().values()].map(m => ({ k: cleStock(m.mat, m.ep), h: `<tr class="stock-massif" data-sk="${esc(cleStock(m.mat, m.ep))}" title="Bois massif : n'intervient pas dans le calepinage. Épaisseur du plot à utiliser modifiable ; le prix au m³ se règle dans la colonne Prix HT."><td class="matc">${switchGenre('e')}<input type="text" data-mnom="${esc(m.cle)}" value="${esc(m.mat)}" aria-label="Essence massive"></td><td colspan="2" class="mvol"></td><td><input type="number" class="s ep-fixe" readonly tabindex="-1" min="0" step="1" data-epm="${esc(m.cle)}" value="${m.ep}" aria-label="Épaisseur du plot pour ${esc(m.mat)}"></td><td colspan="2"></td><td class="px"><input type="number" min="0" step="1" data-pxm="${esc(m.cle)}" value="${prixMassif(m.mat, m.ep, m.cle) ?? ''}" placeholder="—" aria-label="Prix HT au m³ de ${esc(m.mat)}" title="Prix HT au m³, modifiable"><i>€/m³</i></td><td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('e', m.cle)}<button type="button" class="ghost" data-delmg="${esc(m.cle)}" aria-label="Retirer cette matière" title="Retirer cette matière (masque ses lignes dans la fiche de débit)">✕</button>` : ''}</td></tr>` }));
 }
 function majDebits(tr, l, piece = false, force = false) {   // recopie les dimensions de débit d'une ligne dans sa rangée, sans toucher au champ en cours de saisie
   if (!tr || !l) return;
@@ -2529,7 +2560,12 @@ function majDebits(tr, l, piece = false, force = false) {   // recopie les dimen
 }
 function majMassifStock() {
   setTimeout(majResumes, 0);
-  const t = document.getElementById('t-stock'); t.querySelectorAll('tr.stock-massif').forEach(r => r.remove()); t.insertAdjacentHTML('beforeend', htmlStockMassif());
+  const t = document.getElementById('t-stock'); t.querySelectorAll('tr.stock-massif').forEach(r => r.remove());
+  for (const x of htmlStockMassif()) {   // chaque ligne massif retrouve sa place dans l'ordre mémorisé
+    if (!ordreStock.includes(x.k)) ordreStock.push(x.k);
+    const apres = [...t.querySelectorAll('tr[data-sk]')].find(r => ordreStock.indexOf(r.dataset.sk) > ordreStock.indexOf(x.k));
+    if (apres) apres.insertAdjacentHTML('beforebegin', x.h); else { const nv = t.querySelector('tr.stock-nv'); if (nv) nv.insertAdjacentHTML('beforebegin', x.h); else t.insertAdjacentHTML('beforeend', x.h); }
+  }
 }
 /* ------------------------------------------------ téléphone : résumé d'une ligne et dépliage (stock, fiche de débit) */
 const OUVERTS = new Set();
@@ -3088,16 +3124,15 @@ function tableaux() {
   for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me'], ['sur-perte', 'perte']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th>Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix HT</th><th></th></tr>' +
-    S.stock.map((s, i) => masqueStock(s) ? '' : `<tr>
-      <td class="matc"><svg role="img" aria-label="Modifier la matière"><title>Modifier la matière</title><use href="#i-panneau"/></svg><input type="text" data-t="stock" data-i="${i}" data-k="mat" value="${esc(s.mat)}" aria-label="Matière"></td>
+    ordonnerStock([...S.stock.map((s, i) => masqueStock(s) ? null : { k: cleStock(s.mat, s.ep), h: `<tr data-sk="${esc(cleStock(s.mat, s.ep))}">
+      <td class="matc">${switchGenre('p')}<input type="text" data-t="stock" data-i="${i}" data-k="mat" value="${esc(s.mat)}" aria-label="Matière"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="L" value="${s.L}" aria-label="Longueur"></td>
       <td><input type="number" class="n" step="any" data-t="stock" data-i="${i}" data-k="W" value="${s.W}" aria-label="Largeur"></td>
       <td><input type="number" class="s ep-fixe" readonly tabindex="-1" step="any" data-t="stock" data-i="${i}" data-k="ep" value="${s.ep}" aria-label="Épaisseur" title="Épaisseur induite par les pièces du projet : non modifiable"></td>
       <td><input type="number" class="s" min="0" step="1" placeholder="∞" data-t="stock" data-i="${i}" data-k="qty" value="${s.qty ?? ''}" aria-label="Quantité"></td>
       <td><div class="seg" role="group" aria-label="Sens du fil">${FILS.map(([v, t]) => `<button type="button" data-i="${i}" data-fil="${v}" class="${(s.fil || 'aucun') === v ? 'on' : ''}" title="${t}" aria-label="${t}" aria-pressed="${(s.fil || 'aucun') === v}">${ico('fil-' + v)}</button>`).join('')}</div></td>
       <td class="px"><input type="number" min="0" step="0.01" data-pxs="${i}" value="${prixPanneau(s.mat, s.ep) ?? ''}" placeholder="—" aria-label="Prix HT au m² de ${esc(s.mat)}" title="Prix HT au m², modifiable"><i>€/m²</i></td>
-      <td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('p', i)}<button type="button" class="ghost" data-del="stock" data-i="${i}" aria-label="Supprimer ce panneau">✕</button>` : ''}</td></tr>`).join('') +
-    htmlStockMassif() + htmlNouvelles();
+      <td class="fin">${MATHEQUE_ACTIVE ? `${boutonLib('p', i)}<button type="button" class="ghost" data-del="stock" data-i="${i}" aria-label="Supprimer ce panneau">✕</button>` : ''}</td></tr>` }).filter(Boolean), ...htmlStockMassif()]) + htmlNouvelles();
   document.getElementById('t-pieces').innerHTML =
     '<colgroup><col style="width:50px"><col style="width:calc(140px + clamp(0px, (100vw - 1460px) / 2, 165px))"><col style="width:40px"><col style="width:calc(130px + clamp(0px, (100vw - 1460px) / 3, 110px))"><col style="width:60px"><col style="width:60px"><col style="width:42px"><col style="width:94px"><col style="width:62px"><col style="width:56px"><col style="width:60px"><col style="width:54px"><col style="width:52px"><col style="width:108px"><col style="width:150px"><col><col style="width:36px"><col style="width:36px"><col style="width:34px"></colgroup><tr class="grp"><th>Rep</th><th class="tg">Désignation</th><th>Qt</th><th class="tg tgm">Matière</th><th>Long</th><th>Larg</th><th>Ep</th><th class="deb c8" title="Longueur de débit : longueur finie + majoration réglée dans les paramètres">Long +</th><th class="deb" title="Largeur de débit : largeur finie + majoration réglée dans les paramètres">Larg +</th><th class="deb" title="Épaisseur de débit : épaisseur commerciale supérieure la plus proche">Ep +</th><th colspan="3" class="qh" title="Quantités : m³ pour le massif, m² pour les panneaux, ml pour les chants">m³ / m² / ml</th><th>Sens fil</th><th>Chants<i class="info" title="Côtés à plaquer, repris tels quels sur les fiches prestataires : Av et Ar = les deux côtés de la première cote (L1 / L2), G et D = les deux côtés de la seconde cote (l1 / l2).">i</i></th><th class="tg" title="Observations : reprises telles quelles dans la fiche de débit du PDF">Observations</th><th colspan="3" title="Afficher ou masquer la ligne (une ligne masquée n\'apparaît ni dans le PDF ni chez les prestataires) · supprimer la ligne"></th></tr>' +
     '<tr class="esp"><td colspan="19"></td></tr>' +
@@ -3148,7 +3183,6 @@ function tableaux() {
   document.querySelectorAll('#t-stock input[data-k="mat"], #t-stock input[data-mnom]').forEach(i => {   // matière en stock non définie : même fantôme rouge que dans la fiche
     const inconnu = !!i.value.trim() && !matReconnue(i.value) && norm(i.value) !== 'non defini';
     i.classList.toggle('mat-inconnu', inconnu); i.title = inconnu ? "Matériau non reconnu : renomme-le, ou choisis son genre (panneau / massif) avec l'icône" : '';
-    if (inconnu) { const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome'); }
     noteExclu(i, inconnu);
     if (norm(i.value) !== 'non defini') return;
     i.classList.add('mat-vide'); i.value = ''; i.placeholder = 'Matériau non défini'; const u = i.parentElement.querySelector('svg use'); if (u) u.setAttribute('href', '#i-fantome');
@@ -5070,7 +5104,7 @@ function epaisseursProposees(input, saisie) {
     ferme(); t.value = o.v; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true }));
     if (g === 'mat') suivant(t, ligne);
   };
-  document.addEventListener('focusin', e => { const t = e.target; if (t.tagName === 'INPUT' && !t.readOnly && (t.matches(SEL_MAT) || t.matches(SEL_EP))) { if (t.matches(SEL_MAT) && !t.value) { ferme(); cible = t; } else ouvre(t, false); } else if (!pop.contains(t)) ferme(); });   // matière vide : la liste n'apparaît qu'à la première lettre
+  document.addEventListener('focusin', e => { const t = e.target; if (t.tagName === 'INPUT' && !t.readOnly && t.matches(SEL_EP) && !t.matches(SEL_MAT)) { ouvre(t, false); } else if (!pop.contains(t)) ferme(); });   // matière vide : la liste n'apparaît qu'à la première lettre
   document.addEventListener('input', e => { const t = e.target; if (t === cible) ouvre(t, true); });   // après la mise à jour des données par le gestionnaire général
   document.addEventListener('keydown', e => {
     if (pop.hidden || e.target !== cible) return;
@@ -5083,6 +5117,29 @@ function epaisseursProposees(input, saisie) {
   pop.addEventListener('pointermove', e => { const it = e.target.closest('.ac-i'); if (it && +it.dataset.k !== sel) { sel = +it.dataset.k; pop.querySelectorAll('.ac-i').forEach((x, i) => x.classList.toggle('on', i === sel)); } });
   document.addEventListener('focusout', e => { if (e.target === cible) setTimeout(() => { if (document.activeElement !== cible) ferme(); }, 120); });
   addEventListener('scroll', () => { if (!pop.hidden) place(); }, true); addEventListener('resize', ferme);
+})();
+/* ------------------------------------------------ « Matières en stock » : saisie libre avec complétion en ligne (pas de liste déroulante)
+   Pendant la frappe, la fin du nom d'une matière connue est proposée en sélection ; Tab, Entrée ou → la valident, continuer à taper ou effacer l'ignore. Un nom inconnu reste tel quel. */
+(() => {
+  const SEL = '#t-stock input[data-k="mat"], #t-stock input[data-mnom], #t-stock input[data-nk="mat"]';
+  const complete = new WeakSet();
+  document.addEventListener('input', e => {
+    const t = e.target; if (!t.matches || !t.matches(SEL) || !e.isTrusted || t.readOnly) return;
+    if (!/^insert/.test(e.inputType || '') || e.isComposing) { complete.delete(t); return; }
+    if (t.selectionStart !== t.value.length || t.selectionEnd !== t.value.length) return;
+    const q = t.value, nq = norm(q); if (nq.length < 1) return;
+    const cat = t.matches('[data-mnom], tr.mas input') ? 'e' : 'p';
+    const m = matieresProposees(q, cat).find(o => { const n = norm(o.v); return n.length > nq.length && n.startsWith(nq) && o.v.length === n.length; });
+    if (!m) return;
+    t.value = q + m.v.slice(q.length); t.setSelectionRange(q.length, m.v.length); complete.add(t);
+    if (t.dataset.nv !== undefined) t.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const valide = t => { if (!complete.has(t)) return; complete.delete(t); t.setSelectionRange(t.value.length, t.value.length); t.dispatchEvent(new Event('change', { bubbles: true })); };
+  document.addEventListener('keydown', e => {
+    const t = e.target; if (!t.matches || !t.matches(SEL) || !complete.has(t)) return;
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { if (e.key === 'Enter') e.preventDefault(); valide(t); }
+  });
+  document.addEventListener('focusout', e => { const t = e.target; if (t.matches && t.matches(SEL)) valide(t); });
 })();
 /* ------------------------------------------------------------ matériaux à ajouter dans un .sc */
 /** Classes d'épaisseur des plots du tarif Grouazel (janvier 2026) : 18, 27-34, 41-45, 54, 65, 80, 100 mm. */
