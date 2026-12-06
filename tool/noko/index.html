@@ -793,14 +793,12 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 .welcome .acts { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------ téléphone : tout est plus grand, les tableaux deviennent des fiches */
-/* fond léger pour le défilement : dégradé sur une couche fixe composée par le GPU (plus de background-attachment: fixed) et grain sans mode de fusion */
-body { background-image: none; background-attachment: scroll; }
-body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background-image: var(--bg-glow); transform: translateZ(0); }
-body::before { mix-blend-mode: normal; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .32; transform: translateZ(0); }
-:root[data-theme="dark"] body::before { opacity: .14; }
-@media (max-width: 700px) {   /* mobile : halo rouge élargi en haut à droite, grain un peu plus présent */
-  body::after { background-image: radial-gradient(900px 820px at 100% 0%, rgba(230,57,70,.45), transparent 72%), var(--bg-glow); }
-  body::before, :root[data-theme="dark"] body::before { opacity: .22; }
+/* fond : dégradé + grain fondus ENSEMBLE (background-blend-mode) dans une seule couche fixe rastérisée une fois ; plus aucun mode de fusion sur le contenu qui défile */
+body { background-image: none; background-attachment: scroll; --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncG type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncB type='linear' slope='1.15' intercept='-.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --halo: none; }
+body::before { content: none; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; transform: translateZ(0); background-image: var(--grain), var(--halo), var(--bg-glow); background-size: 320px, auto, auto, auto, auto, auto, auto; background-blend-mode: overlay, normal, normal, normal, normal, normal, normal; }
+@media (max-width: 700px) {   /* mobile : halo rouge élargi en haut à droite */
+  body { --halo: radial-gradient(900px 820px at 100% 0%, rgba(230,57,70,.45), transparent 72%); }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; padding-block: 14px 40px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
