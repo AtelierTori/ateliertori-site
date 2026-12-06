@@ -237,7 +237,7 @@ button.addlib { width: 28px; height: 28px; padding: 0; border-radius: 7px; backg
 .matc .gsw[data-genre="p"] svg:first-child, .matc .gsw[data-genre="e"] svg:last-child { color: var(--accent-ink); }
 :root[data-theme="dark"] .matc .gsw[data-genre="p"] svg:first-child, :root[data-theme="dark"] .matc .gsw[data-genre="e"] svg:last-child { color: #1d3557; }
 #t-stock td.matc:has(.gsw) > input { padding-left: 84px !important; } #t-stock tr.exclu .gsw { pointer-events: none; opacity: .5; }
-@media (min-width: 701px) { #card-stock .pbloc td input:not([readonly]):not([type=checkbox]) { background: transparent; border-radius: 10px; transition: background .15s; } #card-stock .pbloc td input:not([readonly]):hover, #card-stock .pbloc td input:not([readonly]):focus { background: var(--panel) !important; } }
+@media (min-width: 701px) { #t-stock td.matc:has(.gsw) > input { margin-left: 80px; width: calc(100% - 80px) !important; padding-left: 8px !important; } #card-stock .pbloc td input:not([readonly]):not([type=checkbox]) { background: transparent; border-radius: 10px; transition: background .15s; } #card-stock .pbloc td input:not([readonly]):hover, #card-stock .pbloc td input:not([readonly]):focus { background: var(--panel) !important; } }
 #t-stock th.th-mat { display: table-cell; text-align: left; padding-left: 6px !important; white-space: nowrap; } #t-stock th.th-mat .th-type { display: inline-block; width: 70px; text-align: center; margin-right: 12px; }
 #t-chants td.chn, #t-chants td:nth-child(2) { border-bottom-color: transparent; } #t-chants td:nth-child(2) { position: relative; } #t-chants td:nth-child(2)::after { content: ""; position: absolute; left: 12px; right: 0; bottom: -1px; height: 1px; background: var(--line); }
 @media (min-width: 701px) { #t-stock td.matc { border-bottom-color: transparent !important; } #t-stock td.matc::after { content: ""; position: absolute; left: 88px; right: 0; bottom: -1px; height: 1px; background: var(--line); } }
@@ -838,14 +838,12 @@ body::before { mix-blend-mode: normal; background-image: url("data:image/svg+xml
   #card-params { gap: 12px; padding: 14px 12px 12px; align-self: stretch !important; width: 100%; }   /* pleine largeur, repliée ou non */
   .card > .plier { top: 7px; right: 12px; } .group > .plier { top: 13px; right: 12px; } #card-params > .plier { top: 8px; right: 12px; }   /* flèches centrées sur la ligne du titre */
   #card-params .pbloc > .pg:not(.pg-info) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux paramètres par ligne */
-  #card-params .pbloc > .pg > .mini:has(#coupe) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
-  #card-params .pbloc > .pg > .mini:has(#chsous) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
-  #card-params .mini:has(#coupe) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
-  #card-params .mini:has(#chsous) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: end; }
-  #card-params .mini:has(#coupe) #coupe-nom { grid-area: 2 / 1; font-size: 11px; line-height: 1.15; align-self: start; }
-  #card-params .mini:has(#chsous) #chsous-nom { grid-area: 2 / 1; font-size: 11px; line-height: 1.15; align-self: start; }
-  #card-params .mini:has(#coupe) #coupe { grid-area: 1 / 2 / 3 / 3; }
-  #card-params .mini:has(#chsous) #chsous { grid-area: 1 / 2 / 3 / 3; }
+  #card-params .pbloc > .pg > .mini:has(#coupe) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
+  #card-params .pbloc > .pg > .mini:has(#chsous) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; align-content: center; align-items: center; column-gap: 6px; row-gap: 1px; padding: 0 0 0 4px; }
+  #card-params .mini:has(#coupe) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: center; }
+  #card-params .mini:has(#chsous) label { grid-area: 1 / 1; font-size: 11px; white-space: normal; line-height: 1.15; align-self: center; }
+  #card-params .mini:has(#coupe) #coupe { grid-area: 1 / 2; }
+  #card-params .mini:has(#chsous) #chsous { grid-area: 1 / 2; }
   #card-params .pg:not(.pg-info) .mini { padding-inline: 8px 12px; gap: 6px; }
   #card-params .pg:not(.pg-info) .mini label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #card-params .pg:not(.pg-info) .mini .inp { flex: 1 1 0; min-width: 0; }
@@ -1126,7 +1124,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="trim" title="Bord de chaque panneau laissé inutilisé"><svg><use href="#i-diese"/></svg>Rive</label><div class="inp"><input type="number" id="trim" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini"><label for="sur-pan" title="Majoration ajoutée à la longueur et à la largeur finies de chaque panneau"><svg><use href="#i-rive"/></svg>Surcote</label><div class="inp"><input type="number" id="sur-pan" min="0" step="1" value="20"><span>mm</span></div></div>
           <div class="mini" hidden><label for="bande" title="Largeur maximale d'une bande coupée au guide parallèle (course du guide de la scie format : 800 mm en général). 0 = illimitée."><svg><use href="#i-largeur"/></svg>Bande max</label><div class="inp"><input type="number" id="bande" min="0" step="10" value="800"><span>mm</span></div></div>
-          <div class="mini"><label id="lb-libre"><span>Type de coupe</span></label><button type="button" id="coupe" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><svg class="c-g"><use href="#i-libre-off"/></svg><svg class="c-l"><use href="#i-libre-on"/></svg></button><b id="coupe-nom">Guillotine</b></div>
+          <div class="mini"><label id="lb-libre"><span id="coupe-nom">Coupe guillotine</span></label><button type="button" id="coupe" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-libre" data-libre="0" title="Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre."><svg class="c-g"><use href="#i-libre-off"/></svg><svg class="c-l"><use href="#i-libre-on"/></svg></button></div>
+          <div class="mini"><label id="lb-chsous"><span id="chsous-nom">Arasage chant Off</span></label><button type="button" id="chsous" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-chs-off"/></svg><svg class="c-l"><use href="#i-chs-on"/></svg></button></div>
         </div>
       </div>
       <div class="pbloc"><h3><svg><use href="#i-massif"/></svg>Massif<span class="h3-fin">Surcote</span></h3>
@@ -1137,12 +1136,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="mini"><label for="sur-perte" title="Perte supplémentaire sur le massif (défauts du bois, nœuds, chutes de débit), en plus des majorations : ajoutée au volume pour l'estimation du prix"><svg><use href="#i-trash"/></svg>Perte</label><div class="inp"><input type="number" id="sur-perte" min="0" max="200" step="1" value="25"><span>%</span></div></div>
         </div>
       </div>
-      <div class="pbloc"><h3><svg><use href="#i-chant"/></svg>Chants</h3>
-        <div class="pg">
-          <div class="mini"><label id="lb-chsous"><span>Soustraire l'épaisseur</span></label><button type="button" id="chsous" class="coupe-sw" role="switch" aria-checked="false" aria-labelledby="lb-chsous" data-libre="0" title="Désactivé : les dimensions de la fiche de débit sont celles du fichier. Clique pour retrancher l'épaisseur des chants posés aux dimensions finies et de débit (les fiches prestataires gardent toujours les dimensions finies sans soustraction)."><svg class="c-g"><use href="#i-chs-off"/></svg><svg class="c-l"><use href="#i-chs-on"/></svg></button><b id="chsous-nom">Non</b></div>
-        </div>
-      </div>
-    </aside>
+</aside>
     <section class="card" id="card-vue" hidden>
       <h2>Aperçu 3D</h2>
       <canvas id="vue3d" aria-label="Aperçu 3D du projet"></canvas>
@@ -1875,9 +1869,13 @@ function menuGenre(ic) {
 }
 document.addEventListener('click', e => {
   const gs = e.target.closest('#t-stock .gsw'); if (gs) {
+    if (gs.dataset.busy) return;
     const inp = gs.parentElement.querySelector('input'), g = gs.dataset.genre === 'p' ? 'e' : 'p';
-    if (inp && inp.dataset.nv !== undefined) { const o = S.nouvelles[+inp.dataset.nv]; if (o) { o.genre = g; tableaux(); } return; }
-    const ref = inp && refStock(inp); if (ref && ref.nom) appliquerStock(ref, ref.nom, g);
+    gs.dataset.busy = '1'; gs.dataset.genre = g;   // la pastille glisse d'abord, le tableau se met à jour ensuite
+    setTimeout(() => {
+      if (inp && inp.dataset.nv !== undefined) { const o = S.nouvelles[+inp.dataset.nv]; if (o) { o.genre = g; tableaux(); } return; }
+      const ref = inp && refStock(inp); if (ref && ref.nom) appliquerStock(ref, ref.nom, g);
+    }, 380);
     return;
   }
   if (!e.target.closest('#menu-genre, #add-mat')) { const m = document.getElementById('menu-genre'); if (m) m.remove(); }
@@ -2664,7 +2662,7 @@ const EN_EXACT = {
   'Matériauthèque': 'Material library',
   'Exporter': 'Export',
   'Type de coupe': 'Cut type',
-  'Guillotine': 'Guillotine',
+  'Guillotine': 'Guillotine', 'Coupe guillotine': 'Guillotine cut', 'Coupe libre': 'Free cut', 'Arasage chant On': 'Edge trimming On', 'Arasage chant Off': 'Edge trimming Off',
   'Types de chant': 'Edge types',
   'Épaisseurs': 'Thicknesses',
   'Chants courants': 'Common edges',
@@ -3968,7 +3966,7 @@ function appliquerPlisCartes() {
     b.setAttribute('aria-expanded', !p); b.title = p ? 'Déplier' : 'Replier'; b.setAttribute('aria-label', b.title);
   });
 }
-function majChSous() { const b = document.getElementById('chsous'); if (!b) return; const o = S.chSous === true; b.dataset.libre = o ? '1' : '0'; b.setAttribute('aria-checked', o ? 'true' : 'false'); const n = document.getElementById('chsous-nom'); if (n) n.textContent = tr(o ? 'Oui' : 'Non'); }
+function majChSous() { const b = document.getElementById('chsous'); if (!b) return; const o = S.chSous === true; b.dataset.libre = o ? '1' : '0'; b.setAttribute('aria-checked', o ? 'true' : 'false'); const n = document.getElementById('chsous-nom'); if (n) n.textContent = tr(o ? 'Arasage chant On' : 'Arasage chant Off'); }
 /** Recalcule dimensions finies et de débit de toutes les pièces (épaisseur des chants retranchée ou non) et met à jour les champs du tableau. */
 function appliquerChants() {
   for (const p of S.pieces) { if (p.lig && p.lig.kind) { majLigne(p.lig); p.L = p.lig.mL; p.W = p.lig.mW; } else majPiece(p); }
@@ -3981,7 +3979,7 @@ function appliquerChants() {
     if (v != null && !isNaN(v)) inp.value = r2(v);
   });
 }
-function majLibre() { const b = document.getElementById('coupe'); if (!b) return; const l = S.libre === true; b.dataset.libre = l ? '1' : '0'; b.setAttribute('aria-checked', l ? 'true' : 'false'); b.title = l ? "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer en guillotine." : 'Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.'; const n = document.getElementById('coupe-nom'); if (n) n.textContent = l ? 'Libre' : 'Guillotine'; }
+function majLibre() { const b = document.getElementById('coupe'); if (!b) return; const l = S.libre === true; b.dataset.libre = l ? '1' : '0'; b.setAttribute('aria-checked', l ? 'true' : 'false'); b.title = l ? "Libre : coupes dans la longueur ou la largeur du panneau, dans l'ordre qui économise le plus de matière. Clique pour passer en guillotine." : 'Guillotine : coupes dans la longueur du panneau, puis dans sa largeur. Clique pour passer en coupe libre.'; const n = document.getElementById('coupe-nom'); if (n) n.textContent = tr(l ? 'Coupe libre' : 'Coupe guillotine'); }
 const CLE_COORD = 'tori-coordonnees-v1';
 const PRESTA = { nom: '', contact: '', tel: '', mail: '', adresse: '' };   // coordonnées de l'utilisateur : propres à son navigateur, vides tant qu'il ne les a pas saisies
 try { Object.assign(PRESTA, JSON.parse(localStorage.getItem(CLE_COORD) || '{}')); } catch (e) {}
