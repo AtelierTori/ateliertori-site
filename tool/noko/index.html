@@ -235,7 +235,7 @@ button.addlib { width: 28px; height: 28px; padding: 0; border-radius: 7px; backg
 #t-stock th.th-mat { display: table-cell; text-align: left; padding-left: 6px !important; white-space: nowrap; } #t-stock th.th-mat .th-type { display: inline-block; width: 70px; text-align: center; margin-right: 12px; }
 #t-chants td.chn, #t-chants td:nth-child(2) { border-bottom-color: transparent; } #t-chants td:nth-child(2) { position: relative; } #t-chants td:nth-child(2)::after { content: ""; position: absolute; left: 12px; right: 0; bottom: -1px; height: 1px; background: var(--line); }
 @media (min-width: 701px) { #t-stock td.matc { border-bottom-color: transparent !important; } #t-stock td.matc::after { content: ""; position: absolute; left: 88px; right: 0; bottom: -1px; height: 1px; background: var(--line); } }
-#t-chants th:nth-child(3) { width: 74px !important; } #t-chants th:nth-child(4) { width: 160px !important; } @media (min-width: 701px) { #t-chants th:nth-child(3) { width: 96px !important; } #t-chants th:nth-child(4) { width: 174px !important; } } #t-chants th:nth-child(5) { width: 140px !important; } #t-chants th:nth-child(6) { width: 24px !important; }
+#t-chants th:nth-child(3), #t-chants th:nth-child(4) { width: 74px !important; } #t-chants th:nth-child(5) { width: 150px !important; } @media (min-width: 701px) { #t-chants th:nth-child(3), #t-chants th:nth-child(4) { width: 96px !important; } #t-chants th:nth-child(5) { width: 160px !important; } } #t-chants th:nth-child(6) { width: 130px !important; } #t-chants th:nth-child(7) { width: 24px !important; }
 #card-stock .pbloc + .pbloc { margin-top: 12px; } #card-stock .pbloc th { background: var(--panel2); } #card-stock .pbloc .scroll { margin: 0 -4px; }
 @media (prefers-reduced-motion: reduce) { .matc .gsw::before, .matc .gsw svg { transition: none; } }
 #menu-genre { position: fixed; z-index: 60; display: flex; flex-direction: column; min-width: 150px; padding: 5px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
@@ -575,7 +575,7 @@ tr.stock-massif td { border-top: 0; }
 table.buy td.r input.pmassif { width: 84px; text-align: right; }
 table.buy tr.tot td { border-top: 1px solid var(--line); padding-top: 6px; }
 .muted { color: var(--muted); }
-table.buy tr.sous-tete td { padding-top: 10px; }
+table.buy tr.sous-tete td { padding-top: 10px; } table.buy .manque { color: var(--bad); font-weight: 600; }
 table.buy tr.sous td:first-child { padding-left: 14px; }
 table.ventil { width: 100%; margin-top: 14px; font-size: 12px; border-collapse: collapse; }
 table.ventil th { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 0 4px; }
@@ -629,8 +629,8 @@ button.chpast { cursor: pointer; transition: transform .12s; } button.chpast:hov
 .chpast.plus { background: transparent; border: 1.5px dashed var(--muted); color: var(--muted); font-size: 14px; }
 #t-chants { table-layout: fixed; width: 100%; border-collapse: collapse; }
 #t-chants th { padding: 0 4px 6px; text-align: center; position: static; background: transparent; }
-#t-chants th:nth-child(1) { width: 40px; } #t-chants th:nth-child(3) { width: 96px; } #t-chants th:nth-child(5) { width: 106px; } #t-chants th:nth-child(6) { width: 36px; }
-#t-chants th:nth-child(2) { text-align: left; padding-left: 12px; } #t-chants th:nth-child(4) { text-align: left; padding-left: 12px; }
+#t-chants th:nth-child(1) { width: 40px; } #t-chants th:nth-child(3), #t-chants th:nth-child(4) { width: 96px; } #t-chants th:nth-child(6) { width: 106px; } #t-chants th:nth-child(7) { width: 36px; }
+#t-chants th:nth-child(2) { text-align: left; padding-left: 12px; } #t-chants th:nth-child(5) { text-align: left; padding-left: 12px; }
 #t-chants td { padding: 5px 4px; border-bottom: 1px solid var(--line); cursor: default; } #t-chants td.chn { text-align: center; }
 #t-chants td input { width: 100%; min-width: 0; background: transparent; border: 0; border-radius: 6px; box-shadow: none; padding-left: 8px; padding-right: 8px; cursor: text; }
 #t-chants td input:hover, #t-chants td input:focus { background: var(--panel2); outline: none; box-shadow: none; }
@@ -2788,7 +2788,7 @@ const EN_EXACT = {
   'Synthèse': 'Summary',
   'panneaux à acheter': 'panels to buy',
   'de matière utilisée': 'of material used',
-  'total HT · estimatif': 'total excl. tax · estimate',
+  'total HT · estimatif': 'total excl. tax · estimate', 'Prix non renseigné': 'Price not set', 'Largeur insuffisante': 'Width too small', 'trop étroit': 'too narrow', 'Largeurs': 'Widths', 'Largeur du chant': 'Edge width',
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
   'Utilisé': 'Used',
@@ -3346,6 +3346,7 @@ function calculer() {
       achats.set(k, { mat: g.mat, ep: g.ep, L: f.L, W: f.W, n: (a0?.n || 0) + 1, prix: pm2, util: (a0?.util || 0) + au, fact: (a0?.fact || 0) + fa });
     }
   }
+  for (const c of chantsProjet()) { const e = epMaxChant(c.t), cc = S.chants[c.t - 1]; if (cc && +cc.larg > 0 && e > 0 && +cc.larg < e + 4 - 1e-9) problemes.push(`Chant ${c.t} (${libChant(c.t)}) : trop étroit pour des pièces de ${fr(e, 1).replace(',0', '')} mm (${largMini(e)} mm minimum).`); }
   if (problemes.length) out.push(`<div class="warn"><b>À vérifier</b><ul>${problemes.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`);
   const taux = aireStock ? airePieces / aireStock * 100 : 0;
   DERNIER = { res, achats, kerf, trim, taux, nbFeuilles, aireStock };
@@ -3354,12 +3355,13 @@ function calculer() {
   const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.fact * a.prix : 0), 0);
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
   let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep, m.cle); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
-  const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
+  const chs = chantsProjet(), coutCh = chs.reduce((a, c) => a + c.cout, 0);
+  const manque = lignesAch.some(a => !a.prix) || chs.some(c => !c.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix) || chs.some(c => c.prix);
   const l = new Map();   // estimation : une ligne par matière et épaisseur (panneaux en m², massif en m³ avec la perte)
   // une ligne par matière et épaisseur
       for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.fact; if (a.prix) { o.cout += a.fact * a.prix; o.prix = true; } l.set(k, o); }
-      const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
-  DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif, aPrix, manque };
+      const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' }))).concat(chs.map(c => ({ nom: tr('Chant') + ' · ' + libChant(c.t, true), cout: c.cout, prix: !!c.prix, q: c.ml, u: 'ml' })));
+  DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif + coutCh, aPrix, manque };
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
     <div class="kpis">
       <div class="kpi"><svg><use href="#i-pieces"/></svg><div><span>Pièces</span><b>${S.pieces.filter(actif).reduce((n, p) => n + (+p.qty || 0), 0) + lignesMassif().reduce((n, l) => n + (+l.qt || 0), 0)}</b></div></div>
@@ -3369,10 +3371,10 @@ function calculer() {
     <div class="grid-sum">
       ${res.length ? `<div class="stat jaune"><b>${nbFeuilles}</b><span>panneaux à acheter</span></div>
       <div class="stat"><b>${fr(taux)} %</b><span>de matière utilisée</span></div>` : ''}
-      ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
+      ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif + coutCh)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
-    ${aPrix ? (() => {
-      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
+    ${aPrix || chs.length ? (() => {
+      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="manque" title="' + esc(tr('Prix non renseigné')) + '">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
@@ -3778,10 +3780,10 @@ function tableEstimationPDF(pages, p, y) {
   tete();
   for (const o of E.lignes) {
     if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); tete(); }
-    p.rect(mx[0], y + 3, 2.5, 11, o.u === 'm³' ? COUL_TYPE.massif : COUL_TYPE.panneau);
+    p.rect(mx[0], y + 3, 2.5, 11, o.u === 'm³' ? COUL_TYPE.massif : o.u === 'ml' ? (COUL_TYPE.chant || ACC) : COUL_TYPE.panneau);
     p.texte(mx[0] + 8, y + 12, 8.5, false, INK, tronq(o.nom, 8.5, mx[1] - mx[0] - 12));
     p.droite(mx[2] - 8, y + 12, 8.5, false, INK, fr(o.q, o.u === 'm³' ? 3 : 2) + ' ' + o.u);
-    p.droite(mx[3] - 8, y + 12, 9, true, INK, o.prix ? eur(o.cout) : '—');
+    p.droite(mx[3] - 8, y + 12, 9, true, o.prix ? INK : ROUGE, o.prix ? eur(o.cout) : '—');
     y += 17; p.ligne(mx[0], y, mx[3], y, 0.4, LINE);
   }
   y += 14;
@@ -4316,7 +4318,24 @@ const libBib = c => [affType(c.nom) || 'Chant', c.ep ? fmtEp(c.ep) + ' mm' : '',
 const PAL_CH = ['#e9b44c', '#2a9d8f', '#e2434d', '#457b9d', '#9b6bd1', '#e07a3f', '#6aa84f', '#c75c9a'];
 const couleurCh = n => PAL_CH[(Math.max(1, n) - 1) % PAL_CH.length];
 const aChants = p => !!(p.cAv || p.cAr || p.cG || p.cD);
-const libChant = n => { const c = S.chants[n - 1]; if (!c) return ''; return [affType(c.nom) || tr('à définir'), c.ep ? c.ep + ' mm' : '', c.coul || ''].filter(Boolean).join(' · '); };
+/** Largeurs de chant du commerce (mm) ; un chant doit dépasser l'épaisseur de la pièce d'au moins 4 mm (19 mm -> 23 -> 24 mm). */
+const LARGS_CH = [24, 28, 34, 42];
+const epMaxChant = n => S.pieces.filter(p => actif(p) && aChants(p) && (p.chType >= 1 ? p.chType : 1) === n).reduce((m, p) => Math.max(m, +p.ep || 0), 0);
+const largMini = ep => { const b = ep + 4; return LARGS_CH.find(w => w >= b - 1e-9) ?? Math.ceil(b); };
+const largAuto = n => { const e = epMaxChant(n); return e > 0 ? largMini(e) : 0; };
+const largEff = n => { const c = S.chants[n - 1] || {}; return +c.larg > 0 ? +c.larg : largAuto(n); };
+/** Chants à acheter : mètres linéaires par type de chant (pièces actives, quantités comprises). Chaque bande reçoit une surcote (20 mm par défaut) pour la coupe et la pose. */
+function chantsProjet() {
+  const m = new Map(), sur = +(S.sur && S.sur.ch != null ? S.sur.ch : 20) || 0;
+  for (const p of S.pieces) {
+    if (!actif(p) || !aChants(p)) continue;
+    const q = +p.qty || 1, L = +(p.fL ?? p.L) || 0, W = +(p.fW ?? p.W) || 0, t = p.chType >= 1 ? p.chType : 1;
+    let mm = 0; for (const [k, d] of [['cAv', L], ['cAr', L], ['cG', W], ['cD', W]]) if (p[k]) mm += d + sur;
+    m.set(t, (m.get(t) || 0) + mm * q);
+  }
+  return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, mm]) => { const c = S.chants[t - 1] || {}, px = +c.prix > 0 ? +c.prix : 0, ml = mm / 1000; return { t, ml, prix: px, cout: ml * px, larg: largEff(t) }; });
+}
+const libChant = (n, eff) => { const c = S.chants[n - 1]; if (!c) return ''; const w = eff ? largEff(n) : (+c.larg > 0 ? +c.larg : 0), dim = [c.ep ? fmtEp(c.ep) : '', w ? String(w) : ''].filter(Boolean).join(' × '); return [affType(c.nom) || tr('à définir'), dim ? dim + ' mm' : '', c.coul || ''].filter(Boolean).join(' · '); };
 function nouveauChant(pre) { S.chants.push({ nom: pre?.nom || '', ep: pre?.ep || 0, coul: '', prix: pre?.prix || 0 }); return S.chants.length; }
 /** Chaque pièce plaquée a un type de chant (index dans la bibliothèque) : le dernier utilisé, ou le premier ; la bibliothèque est créée au premier chant coché. */
 let ELAGUER_CH = false;
@@ -4335,12 +4354,15 @@ const chManque = n => { const c = S.chants[n - 1]; return !c ? '' : !(c.nom || '
 /** Chants incomplets (type ou épaisseur manquants) : liseré rouge sur les pastilles, épaisseur en rouge dans « Matières en stock ». */
 function marquerChants() {
   document.querySelectorAll('button[data-chpast]').forEach(b => { const p = S.pieces[+b.dataset.i]; const n = p && aChants(p) ? p.chType : 0, inc = n >= 1 && chIncomplet(n); b.classList.toggle('incomplet', inc); if (inc && (S.chants[n - 1].nom || '').trim()) { b.title += ' — ' + chManque(n); b.setAttribute('aria-label', b.title); } });
-  document.querySelectorAll('#t-chants tr[data-ch]').forEach(tr => {
-    const n = +tr.dataset.ch + 1, c = S.chants[n - 1]; if (!c) return;
-    tr.querySelector('.chpast').classList.toggle('incomplet', chIncomplet(n));
-    const ep = tr.querySelector('input[data-k="ep"]'), nom = tr.querySelector('input[data-k="nom"]');
+  document.querySelectorAll('#t-chants tr[data-ch]').forEach(rw => {
+    const n = +rw.dataset.ch + 1, c = S.chants[n - 1]; if (!c) return;
+    rw.querySelector('.chpast').classList.toggle('incomplet', chIncomplet(n));
+    const ep = rw.querySelector('input[data-k="ep"]'), nom = rw.querySelector('input[data-k="nom"]');
     if (ep) ep.classList.toggle('manque', !!(c.nom || '').trim() && !(+c.ep > 0));
     if (nom) nom.classList.toggle('manque', !(c.nom || '').trim());
+    const pr = rw.querySelector('input[data-k="prix"]'); if (pr) { pr.classList.toggle('manque', !(+c.prix > 0)); pr.title = +c.prix > 0 ? '' : tr('Prix non renseigné'); }
+    const lg = rw.querySelector('input[data-k="larg"]'), em = epMaxChant(n);
+    if (lg) { lg.placeholder = largAuto(n) || '—'; const court = +c.larg > 0 && em > 0 && +c.larg < em + 4 - 1e-9; lg.classList.toggle('manque', court); lg.title = court ? tr('Largeur insuffisante') + ' : ' + largMini(em) + ' mm min. (' + fr(em, 1).replace(',0', '') + ' mm + 4)' : ''; }
   });
 }
 function pastilleHTML(p, i) {
@@ -4350,11 +4372,12 @@ function pastilleHTML(p, i) {
 function rendreTableChants() {
   const bloc = document.getElementById('chants-bloc'); if (!bloc) return;
   bloc.hidden = !S.chants.length;
-  document.getElementById('t-chants').innerHTML = '<tr><th></th><th>Type</th><th>Épaisseur</th><th>Coloris / essence</th><th>Prix HT</th><th></th></tr>' +
+  document.getElementById('t-chants').innerHTML = '<tr><th></th><th>Type</th><th>Épaisseur</th><th>Largeur</th><th>Coloris / essence</th><th>Prix HT</th><th></th></tr>' +
     S.chants.map((c, i) => `<tr data-ch="${i}">
       <td class="chn"><span class="chpast" style="--c:${couleurCh(i + 1)}">${i + 1}</span></td>
       <td><input type="text" autocomplete="off" data-t="chants" data-i="${i}" data-k="nom" value="${esc(affType(c.nom))}" placeholder="ex. ABS, PVC, bois" aria-label="Type de chant ${i + 1}"></td>
       <td class="px"><input type="number" class="s" min="0" step="any" data-t="chants" data-i="${i}" data-k="ep" autocomplete="off" value="${c.ep || ''}" placeholder="—" aria-label="Épaisseur du chant"><i>mm</i></td>
+      <td class="px"><input type="number" class="s" min="0" step="any" data-t="chants" data-i="${i}" data-k="larg" autocomplete="off" value="${c.larg || ''}" placeholder="${largAuto(i + 1) || '—'}" aria-label="Largeur du chant"><i>mm</i></td>
       <td><input type="text" data-t="chants" data-i="${i}" data-k="coul" value="${esc(c.coul)}" placeholder="coloris, essence" aria-label="Coloris ou essence"></td>
       <td class="px"><input type="number" class="s" min="0" step="0.01" data-t="chants" data-i="${i}" data-k="prix" value="${c.prix || ''}" placeholder="—" aria-label="Prix HT au mètre linéaire"><i>€/ml</i></td>
       <td><button type="button" class="ghost" data-delch="${i}" aria-label="Supprimer ce chant" title="Supprimer ce chant">✕</button></td></tr>`).join('');
@@ -4461,10 +4484,11 @@ function ouvrirListeCh(inp, tout) {
     items = noms.filter(n => !q || norm(n).includes(q) || norm(affType(n)).includes(q)).map(n => ({ label: n, val: n, cur: norm(n) === norm(c.nom) }));
   } else {
     items = epsDeType(c.nom).map(v => ({ label: fmtEp(v) + ' mm', val: v, cur: +c.ep === v }));
+    if (k === 'larg') { const em = epMaxChant(i + 1); items = LARGS_CH.map(v => ({ label: v + ' mm', val: v, cur: +c.larg === v, court: em > 0 && v < em + 4 - 1e-9 })); }
   }
   if (!items.length) return;
   const d = document.createElement('div'); d.className = 'pop-chant pop-mat'; d.setAttribute('role', 'listbox');
-  d.innerHTML = `<div class="pop-titre">${k === 'nom' ? 'Types de chant' : 'Épaisseurs' + (c.nom ? ' · ' + esc(c.nom) : '')}</div>` + items.map((x, n) => `<button type="button" role="option" data-pm="${n}" class="${x.cur ? 'cur' : ''}"><span>${esc(x.label)}</span>${x.cur ? '<span class="sub">✓</span>' : ''}</button>`).join('');
+  d.innerHTML = `<div class="pop-titre">${k === 'nom' ? 'Types de chant' : (k === 'larg' ? 'Largeurs' : 'Épaisseurs') + (c.nom ? ' · ' + esc(c.nom) : '')}</div>` + items.map((x, n) => `<button type="button" role="option" data-pm="${n}" class="${x.cur ? 'cur' : ''}"><span>${esc(x.label)}</span>${x.cur ? '<span class="sub">✓</span>' : x.court ? '<span class="sub">' + esc(tr('trop étroit')) + '</span>' : ''}</button>`).join('');
   document.body.appendChild(d); popMat = d; d._t = Date.now();
   const r = inp.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight;
   d.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
@@ -4473,10 +4497,10 @@ function ouvrirListeCh(inp, tout) {
   d.addEventListener('click', e => {
     const bt = e.target.closest('button[data-pm]'); if (!bt) return; const x = items[+bt.dataset.pm]; fermerPopMat();
     inp.value = k === 'nom' ? affType(x.val) : x.val; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
-    if (k === 'nom') { const ei = document.querySelector(`#t-chants input[data-k="ep"][data-i="${i}"]`), ep = +S.chants[i].ep; if (ei && (!ep || !epsDeType(S.chants[i].nom).includes(ep))) { ei.focus(); } else inp.blur(); } else inp.blur();
+    if (k === 'nom') { const ei = document.querySelector(`#t-chants input[data-k="ep"][data-i="${i}"]`), ep = +S.chants[i].ep; if (ei && (!ep || !epsDeType(S.chants[i].nom).includes(ep))) { ei.focus(); } else inp.blur(); } else if (k === 'ep') { const li = document.querySelector(`#t-chants input[data-k="larg"][data-i="${i}"]`); if (li && !(+S.chants[i].larg > 0)) li.focus(); else inp.blur(); } else inp.blur();
   });
 }
-const champCh = e => e.target.matches && e.target.matches('#t-chants input[data-k="nom"], #t-chants input[data-k="ep"]') ? e.target : null;
+const champCh = e => e.target.matches && e.target.matches('#t-chants input[data-k="nom"], #t-chants input[data-k="ep"], #t-chants input[data-k="larg"]') ? e.target : null;
 document.addEventListener('focusin', e => { const i = champCh(e); if (i) { ouvrirListeCh(i, true); if (i.dataset.k === 'nom') i.select(); } });
 document.addEventListener('click', e => { const i = champCh(e); if (i && !popMat) ouvrirListeCh(i, true); });
 document.addEventListener('input', e => { const i = champCh(e); if (i && i.dataset.k === 'nom' && e.isTrusted) ouvrirListeCh(i, false); });
