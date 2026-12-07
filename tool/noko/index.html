@@ -4808,12 +4808,18 @@ const GLV = (() => {
       varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp;
       void main() { vec3 c = vC;
         float mq = length(vQ);
-        if (mq > .5) {   // face large d'une pièce à fil : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés (massif comme panneau)
+        if (mq > 1.5) {   // bout de bois : petits points irréguliers
+          vec3 nn = normalize(vN); vec3 ax = normalize(abs(nn.x) < .9 ? cross(nn, vec3(1., 0., 0.)) : cross(nn, vec3(0., 1., 0.))), bx = cross(nn, ax);
+          vec2 uv = vec2(dot(vP, ax), dot(vP, bx)) / (uSp * .55), id = floor(uv), f = fract(uv) - .5;
+          float h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453);
+          vec2 jt = (vec2(fract(h * 7.13), fract(h * 3.71)) - .5) * .5;
+          float r = .12 + .1 * fract(h * 5.3), fw = ${dx ? 'fwidth(uv.x)' : '.05'};
+          float dm = (1. - smoothstep(r - fw, r + fw + .001, length(f - jt))) * step(.3, h) * (1. - smoothstep(.5, .9, fw));
+          c = mix(c, vec3(1.), .75 * dm);
+        } else if (mq > .5) {   // face longue : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés
           vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s;
-          if (mq > .85) {   // massif : ondulation douce, différente d'un filet à l'autre
-            vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
-            s += .13 * sin(dot(vP, al) / (uSp * 9.) + ph) + .04 * sin(dot(vP, al) / (uSp * 3.2) + 1.7 * ph);
-          }
+          vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
+          s += .13 * sin(dot(vP, al) / (uSp * 9.) + ph) + .04 * sin(dot(vP, al) / (uSp * 3.2) + 1.7 * ph);
           float d = min(fract(s), 1. - fract(s));
           float fw = ${dx ? 'fwidth(s0)' : '.03'}, aa = fw * .8, amp = 1. - smoothstep(.5, .8, fw);   // estompés quand ils deviendraient trop serrés à l'écran
           float hw = max(.022, fw * .6), li = 1. - smoothstep(hw - aa, hw + aa + .001, d);   // épaisseur d'au moins ~1 px à l'écran
@@ -4858,11 +4864,19 @@ const GLV = (() => {
       if (corpsMasque(b)) { rgF.push([F.length / 11, 0]); continue; }
       const d0 = F.length / 11, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), ga = rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
       const q = ga ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; return v.map(x => x / l); })() : [0, 0, 0];
+      const massif = !!(ga && lgm && classeDeMat(lgm.mat) === 'massif');
       const bs = couleurCorps(b, lmat), hs = Math.min(0.7, bs.s), P = i => [b.P[i * 3] - c[0], b.P[i * 3 + 1] - c[1], b.P[i * 3 + 2] - c[2]];
       for (let t = 0; t + 2 < b.idx.length; t += 3) {
         const A = P(b.idx[t]), B = P(b.idx[t + 1]), C = P(b.idx[t + 2]), u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
         let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const ln = Math.hypot(...n) || 1; n = n.map(x => x / ln);
-        const gq = ga && Math.abs(n[0] * rp.t[0] + n[1] * rp.t[1] + n[2] * rp.t[2]) > 0.95 ? q : [0, 0, 0];
+        let gq = [0, 0, 0];
+        if (ga) {
+          const dg = Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]);
+          if (massif) {   // massif : le fil se voit sur toutes les faces longues ; les faces de bout de bois (perpendiculaires au fil) reçoivent des petits points
+            if (dg > 0.95) gq = [2, 0, 0];
+            else if (dg < 0.3) { const v = [n[1] * ga[2] - n[2] * ga[1], n[2] * ga[0] - n[0] * ga[2], n[0] * ga[1] - n[1] * ga[0]], l = Math.hypot(...v) || 1; gq = v.map(x => x / l); }
+          } else if (Math.abs(n[0] * rp.t[0] + n[1] * rp.t[1] + n[2] * rp.t[2]) > 0.95) gq = q;
+        }
         for (const V of [A, B, C]) F.push(V[0], V[1], V[2], n[0], n[1], n[2], bs.h, hs, gq[0], gq[1], gq[2]);
         const v = b.vif ? b.vif[t / 3] : [true, true, true], V3 = [A, B, C];
         for (let k = 0; k < 3; k++) if (v[k]) {
