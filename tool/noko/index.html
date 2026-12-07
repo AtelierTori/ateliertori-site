@@ -597,7 +597,7 @@ table.ventil td { padding: 3px 0; border-top: 1px solid var(--line); }
 .vue-opts svg { width: 20px; height: 20px; }
 .vue-opts button { position: relative; }
 .vue-ed-bar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 6px 8px 6px 14px; border-radius: 999px; background: rgba(12,22,40,.78); color: #fff; font-size: 12.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.vue-ed-bar[hidden] { display: none; } #vue-ed-txt:empty { display: none; } #card-vue.ed-on .legende, #card-vue.ed-on .hint { display: none !important; } .vue-ed-bar button[aria-pressed="true"] { background: var(--accent, #e2434d); color: #fff; }
+.vue-ed-bar[hidden] { display: none; } #vue-ed-txt:empty { display: none; } #card-vue.ed-on .legende { display: none !important; } #card-vue.ed-on > .hint { margin-top: auto; } .hint-i { display: none; } .hint-i::before { content: " · "; } #card-vue.ed-on .hint-i { display: inline; } .vue-ed-bar { display: none !important; } @media (pointer: coarse) { .vue-ed-bar:not([hidden]) { display: flex !important; } } .vue-ed-bar button[aria-pressed="true"] { background: var(--accent, #e2434d); color: #fff; }
 #vue-ed-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vue-ed-bar button { flex: none; border: 0; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 600; background: #fff; color: #12213a; cursor: pointer; }
 .vue-ed-bar kbd { font: inherit; font-weight: 700; padding: 0 4px; border-radius: 3px; background: rgba(255,255,255,.2); }
@@ -1154,7 +1154,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
       <div class="vue-opts"><button type="button" id="vue-leg" class="vue-leg" aria-pressed="true" title="Masquer la légende" aria-label="Afficher / masquer la légende"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" id="vue-persp" aria-pressed="false" title="Vue isométrique (cliquer pour passer en perspective, focale 65 mm)" aria-label="Isométrique / perspective"><svg aria-hidden="true"><use href="#i-cube-iso"/></svg></button><button type="button" id="vue-coul" aria-pressed="false" title="Couleurs par sous-ensemble (cliquer pour colorer par matière)" aria-label="Couleurs par sous-ensemble / par matière"><svg aria-hidden="true"><use href="#i-ensembles"/></svg></button><button type="button" id="vue-fil" class="vue-fil" aria-pressed="true" title="Masquer le sens du fil" aria-label="Afficher / masquer le sens du fil"><svg aria-hidden="true"><use href="#i-fil"/></svg></button><button type="button" id="vue-edit" class="vue-fil vue-edit" aria-pressed="false" title="Éditer les chants dans la vue 3D" aria-label="Éditer les chants dans la vue 3D"><svg aria-hidden="true"><use href="#i-chant"/></svg></button></div>
       <div id="vue-ed-bar" class="vue-ed-bar" hidden><span id="vue-ed-txt"></span><button type="button" id="vue-ed-iso"></button></div>
       <div id="vue-info" aria-live="polite"></div>
-      <p class="hint">Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer</p>
+      <p class="hint">Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer<span class="hint-i" id="vue-hint-i">double-clic sur une pièce : isoler</span></p>
     </section>
     <div id="synthese"></div>
     <section class="card" id="card-stock">
@@ -2764,7 +2764,7 @@ const EN_EXACT = {
   // aperçu 3D
   'Aperçu 3D': '3D preview',
   'Aperçu 3D du projet': '3D preview of the project',
-  'Éditer les chants dans la vue 3D': 'Edit edge banding in the 3D view', 'Chant': 'Edge', 'avant': 'front', 'arrière': 'back', 'gauche': 'left', 'droite': 'right', 'clic : poser / retirer': 'click: add / remove', 'Pièce isolée · clique sur une tranche': 'Part isolated · click an edge', 'Survole une pièce, clique sur une tranche': 'Hover a part, click an edge', 'Isolé': 'Isolated', 'Arrondi : chants longueur et largeur': 'Round: length and width edges',
+  'Éditer les chants dans la vue 3D': 'Edit edge banding in the 3D view', 'Chant': 'Edge', 'avant': 'front', 'arrière': 'back', 'gauche': 'left', 'droite': 'right', 'clic : poser / retirer': 'click: add / remove', 'Pièce isolée · clique sur une tranche': 'Part isolated · click an edge', 'Survole une pièce, clique sur une tranche': 'Hover a part, click an edge', 'Isolé': 'Isolated', 'double-clic sur une pièce : isoler': 'double-click a part: isolate', 'double-clic : tout afficher': 'double-click: show all', 'Arrondi : chants longueur et largeur': 'Round: length and width edges',
   'Masquer le sens du fil': 'Hide grain direction', 'Afficher le sens du fil': 'Show grain direction', 'Afficher / masquer le sens du fil': 'Show / hide grain direction',
   'Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer': 'Left click: rotate · right click: pan · wheel: zoom · double-click: recenter',
   'Glisse pour tourner · pince pour zoomer · deux doigts pour déplacer · double tape : recentrer': 'Drag to rotate · pinch to zoom · two fingers to pan · double tap: recenter',
@@ -4875,22 +4875,24 @@ const GLV = (() => {
       varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp; uniform float uFil; uniform float uAl;
       void main() { vec3 c = vC;
         float mq = uFil > .5 ? length(vQ) : 0.;
-        if (mq > 1.5) {   // bout de bois : petits points irréguliers
+        float wd = clamp(mq - 1., 0., 1.);   // part de « bout de bois » : 0 = filets (fil long), 1 = points ; entre les deux = fondu sur les faces courbes
+        if (mq > 1.02) {   // bout de bois : petits points irréguliers
           vec3 nn = normalize(vN); vec3 ax = normalize(abs(nn.x) < .9 ? cross(nn, vec3(1., 0., 0.)) : cross(nn, vec3(0., 1., 0.))), bx = cross(nn, ax);
           vec2 uv = vec2(dot(vP, ax), dot(vP, bx)) / (uSp * .55), id = floor(uv), f = fract(uv) - .5;
           float h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453);
           vec2 jt = (vec2(fract(h * 7.13), fract(h * 3.71)) - .5) * .5;
           float r = .12 + .1 * fract(h * 5.3), fw = ${dx ? 'fwidth(uv.x)' : '.05'};
           float dm = (1. - smoothstep(r - fw, r + fw + .001, length(f - jt))) * step(.3, h) * (1. - smoothstep(.5, .9, fw));
-          c = mix(c, vec3(1.), .6 * dm);
-        } else if (mq > .5) {   // face longue : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés
+          c = mix(c, vec3(1.), .6 * dm * smoothstep(1.02, 1.5, mq));
+        }
+        if (mq > .5 && mq < 1.98) {   // face longue : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés
           vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s;
           vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
           s += .13 * sin(dot(vP, al) / (uSp * 9.) + ph) + .04 * sin(dot(vP, al) / (uSp * 3.2) + 1.7 * ph);
           float d = min(fract(s), 1. - fract(s));
           float fw = ${dx ? 'fwidth(s0)' : '.03'}, aa = fw * .8, amp = 1. - smoothstep(.5, .8, fw);   // estompés quand ils deviendraient trop serrés à l'écran
           float hw = max(.022, fw * .6), li = 1. - smoothstep(hw - aa, hw + aa + .001, d);   // épaisseur d'au moins ~1 px à l'écran
-          c = mix(c, vec3(1.), .64 * amp * li);
+          c = mix(c, vec3(1.), .64 * amp * li * (1. - smoothstep(.0, .9, wd)));
         }
         gl_FragColor = vec4(c, uAl); }`);
     po = prog(`precision highp float; attribute vec3 aP; attribute vec3 aK; varying vec3 vK; ${COMMUN} void main() { vK = aK; vec3 v = uM * aP; float d = uD + v.z; gl_Position = uD > 0. ? vec4(v.xy * uS * uD + uPan * d, prof(v.z) * d, d) : vec4(v.xy * uS + uPan, v.z / (uR * 1.3), 1.); }`,
@@ -4927,6 +4929,7 @@ const GLV = (() => {
     }
     b._rep = r; return r;
   }
+  let GV = 4;   // faces courbes du massif : 0 = rien, 1 = filets partout, 2 = fondu filets → points, 3 = points partout, 4 = fondu tardif
   function construire() {
     const c = S.vueBox.c, F = [], L = [], lmat = matListe(); rgF = []; rgL = [];
     for (const b of S.vue) {
@@ -4939,14 +4942,24 @@ const GLV = (() => {
         const A = P(b.idx[t]), B = P(b.idx[t + 1]), C = P(b.idx[t + 2]), u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
         let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const ln = Math.hypot(...n) || 1; n = n.map(x => x / ln);
         let gq = [0, 0, 0];
+        const gqv = [null, null, null];
         if (ga) {
           const dg = Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]);
-          if (massif) {   // massif : le fil se voit sur toutes les faces longues ; les faces de bout de bois (perpendiculaires au fil) reçoivent des petits points
+          if (massif) {   // massif : filets sur les faces longues, petits points sur les faces de bout de bois ; sur les faces courbes, fondu de l'un à l'autre (variante GV)
             if (dg > 0.95) gq = [2, 0, 0];
             else if (dg < 0.3) { const v = [n[1] * ga[2] - n[2] * ga[1], n[2] * ga[0] - n[0] * ga[2], n[0] * ga[1] - n[1] * ga[0]], l = Math.hypot(...v) || 1; gq = v.map(x => x / l); }
+            else if (GV > 0) for (let k = 0; k < 3; k++) {
+              const m = b.nsm ? [b.nsm[t * 3 + k * 3], b.nsm[t * 3 + k * 3 + 1], b.nsm[t * 3 + k * 3 + 2]] : n, d = Math.abs(m[0] * ga[0] + m[1] * ga[1] + m[2] * ga[2]);
+              let v = [m[1] * ga[2] - m[2] * ga[1], m[2] * ga[0] - m[0] * ga[2], m[0] * ga[1] - m[1] * ga[0]]; const l = Math.hypot(...v);
+              const tt = rp.t, st = Math.sign(v[0] * tt[0] + v[1] * tt[1] + v[2] * tt[2]) || 1;
+              v = l < 0.25 ? tt.map(x => x * st) : v.map(x => x / l);
+              const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+              const wd = GV === 1 ? (d > 0.95 ? 1 : 0) : GV === 2 ? ss((d - 0.3) / 0.65) : GV === 3 ? 1 : ss((d - 0.55) / 0.4);
+              gqv[k] = v.map(x => x * (1 + wd));
+            }
           } else if (Math.abs(n[0] * rp.t[0] + n[1] * rp.t[1] + n[2] * rp.t[2]) > 0.95) gq = q;
         }
-        [A, B, C].forEach((V, k) => { const m = b.nsm ? [b.nsm[t * 3 + k * 3], b.nsm[t * 3 + k * 3 + 1], b.nsm[t * 3 + k * 3 + 2]] : n; F.push(V[0], V[1], V[2], m[0], m[1], m[2], bs.h, hs, gq[0], gq[1], gq[2]); });
+        [A, B, C].forEach((V, k) => { const m = b.nsm ? [b.nsm[t * 3 + k * 3], b.nsm[t * 3 + k * 3 + 1], b.nsm[t * 3 + k * 3 + 2]] : n; const g = gqv[k] || gq; F.push(V[0], V[1], V[2], m[0], m[1], m[2], bs.h, hs, g[0], g[1], g[2]); });
         const v = b.vif ? b.vif[t / 3] : [true, true, true], V3 = [A, B, C];
         for (let k = 0; k < 3; k++) if (v[k]) {
           const p = V3[k], q = V3[(k + 1) % 3];
@@ -4967,7 +4980,7 @@ const GLV = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER, bufO); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(A), gl.DYNAMIC_DRAW);
   }
   return {
-    rep: repere, overlay,
+    rep: repere, overlay, gv(v) { GV = v; sig = null; },
     dessiner(W, H, dpr, ech, D) {
       const cle = S.vue.length + ':' + S.vue.reduce((s, b) => s + b.idx.length, 0) + ':' + seToutes().join(',') + ':' + VUE.coul + (VUE.coul === 'mat' ? matListe().join(',') + S.vue.map(matCorps).join('') : '') + ':' + [...GRAIN3D].join(';') + ':' + (S.fiche ? S.fiche.lignes.map(l => (l.fil || '') + (l.off ? '!' : '') + (l.sousOff || []).join('.')).join('') : '');
       if (sig !== cle || this.vue !== S.vue) { construire(); sig = cle; this.vue = S.vue; }
@@ -5089,6 +5102,7 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
     if (!VUE.ed) return;
     const iso = VUE.iso >= 0, h = VUE.hf;
     txt.textContent = h ? (h.a ? tr('Arrondi : chants longueur et largeur') : tr('Chant') + ' ' + tr(NOM[h.k])) + ' · ' + tr('clic : poser / retirer') : '';
+    const hi = document.getElementById('vue-hint-i'); if (hi) hi.textContent = tr(iso ? 'double-clic : tout afficher' : 'double-clic sur une pièce : isoler');
     bIso.textContent = tr('Isolé') + ' (I)'; bIso.setAttribute('aria-pressed', iso); bIso.disabled = !iso && VUE.sel < 0;
   };
   const refaire = () => {   // tampon des surfaces colorées : chants posés (pièces visibles) puis survol
@@ -5143,15 +5157,26 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   cv.addEventListener('pointerleave', () => { att = null; if (VUE.ed && VUE.hf) { VUE.hf = null; dernierHov = ''; majHov(); } });
   let bas = null;
   cv.addEventListener('pointerdown', e => { bas = e.button === 0 ? [e.clientX, e.clientY] : null; });
+  /* clic simple = poser / retirer le chant (appliqué après le délai du double-clic) ; double-clic = isoler la pièce (ou tout réafficher) */
+  let pend = null;
+  const basculer = s => { const p = s.b && pieceDeCorps(s.b); if (!p || !s.hf) return; editerElementPar(ligneDeCorps(s.b), [s.bi], pc => { if (!pc) return; if (s.hf.a) { const tous = s.hf.a.keys.every(k => pc[k]); s.hf.a.keys.forEach(k => { pc[k] = !tous; }); } else pc[s.hf.k] = !pc[s.hf.k]; }); refaire(); };   // individuel : cette pièce seule quitte son groupe de pièces identiques
+  const vider = () => { if (pend) { clearTimeout(pend.t); const q = pend; pend = null; if (q.t) basculer(q.s); } };
+  const recentrer = () => { VUE.yaw = -0.65; VUE.pitch = 0.5; VUE.zoom = 1; VUE.pan = [0, 0]; dessinerVue(); };
   cv.addEventListener('pointerup', e => {
     if (!VUE.ed || !bas || e.button !== 0) return;
     setTimeout(() => { if (VUE.ed) cv.style.cursor = VUE.hf ? 'crosshair' : 'grab'; }, 0);
     const d = Math.hypot(e.clientX - bas[0], e.clientY - bas[1]); bas = null; if (d > 4) return;   // glissé = rotation, pas un clic
     const r = cv.getBoundingClientRect(), s = sonde(e.clientX - r.left, e.clientY - r.top);
     if (e.pointerType === 'touch') { dernierHov = ''; applique(s); }
-    const p = s.b && pieceDeCorps(s.b); if (!p || !s.hf) return;
-    editerElementPar(ligneDeCorps(s.b), [s.bi], pc => { if (!pc) return; if (s.hf.a) { const tous = s.hf.a.keys.every(k => pc[k]); s.hf.a.keys.forEach(k => { pc[k] = !tous; }); } else pc[s.hf.k] = !pc[s.hf.k]; }); refaire();   // individuel : cette pièce seule quitte son groupe de pièces identiques
+    if (pend && pend.bi === s.bi && Date.now() - pend.at < 340) {   // double-clic : le chant n'est pas basculé
+      clearTimeout(pend.t); pend = null;
+      if (VUE.iso >= 0) isoler(); else if (s.bi >= 0) { VUE.sel = s.bi; isoler(); } else recentrer();
+      return;
+    }
+    vider();
+    pend = { bi: s.bi, at: Date.now(), s, t: s.hf && s.b && pieceDeCorps(s.b) ? setTimeout(() => { const q = pend; pend = null; if (q) basculer(q.s); }, 300) : 0 };
   });
+
   /* la fiche de débit modifie aussi les chants : la 3D suit */
   document.addEventListener('click', e => { if (VUE.ed && e.target.closest && e.target.closest('button[data-chant]')) setTimeout(refaire, 0); });
   window.addEventListener('noko-vue-maj', () => { if (VUE.ed) refaire(); });
@@ -5254,7 +5279,7 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   majOpts();
   document.getElementById('vue-fil').addEventListener('click', () => { VUE.fil = VUE.fil === false; majOpts(); dessinerVue(); });
   document.getElementById('vue-coul').addEventListener('click', () => { VUE.coul = VUE.coul === 'mat' ? 'se' : 'mat'; majOpts(); dessinerVue(); });
-  cv.addEventListener('dblclick', () => { VUE.yaw = -0.65; VUE.pitch = 0.5; VUE.zoom = 1; VUE.pan = [0, 0]; dessinerVue(); });
+  cv.addEventListener('dblclick', () => { if (VUE.ed) return; VUE.yaw = -0.65; VUE.pitch = 0.5; VUE.zoom = 1; VUE.pan = [0, 0]; dessinerVue(); });
   cv.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('resize', dessinerVue);
 })();
