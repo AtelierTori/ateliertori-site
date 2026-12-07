@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Noko — © 2026 SARL Atelier Tori — licence MIT (voir LICENSE) — https://www.ateliertori.com -->
 <meta charset="utf-8">
 <script>/* langue : choix mémorisé, sinon langue du navigateur (français ou anglais) */try { var l = localStorage.getItem('tori-lang'); if (l !== 'fr' && l !== 'en') l = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'fr') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {}</script>
@@ -870,7 +874,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-event
   #card-params label { font-size: 11.5px; }
   #card-params .pbloc { padding: 10px 12px 12px; gap: 8px; border-radius: 14px; } #card-params .pbloc h3 { font-size: 10.5px; } #card-params .pbloc h3 svg { width: 20px; height: 20px; }
   #card-vue > .hint { display: none; }
-  #card-vue > .legende { max-width: calc(100% - 90px); font-size: 11.5px; gap: 4px 12px; } #card-vue .legende .lg-t { font-size: 10px; }
+  #card-vue > .legende { max-width: 100%; margin-bottom: 46px; font-size: 11.5px; gap: 4px 12px; }   /* la légende passe au-dessus de la rangée de boutons (6 boutons : plus de place à droite) */ #card-vue .legende .lg-t { font-size: 10px; }
   .hint { font-size: 13px; }
   #t-stock, #t-stock tbody, #t-pieces, #t-pieces tbody { display: block; width: 100%; min-width: 0; }
   #t-pieces colgroup { display: none; }
