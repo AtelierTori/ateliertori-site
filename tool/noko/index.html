@@ -1575,13 +1575,13 @@ function dimsOBB(P, N) {
 
 /* --- règles de l'atelier : classement des matières, sous-ensembles, majorations --- */
 const CHANTS = ['chants', 'chant'], PLACAGES = ['placage'];
-const PANNEAUX = ['MDF', 'MDF Hydrofuge', 'Aggloméré', 'Aggloméré replaqué', 'Mélaminé', 'CP peuplier', 'CP bouleau', 'CP okoumé', 'CP replaqué', 'OSB', 'Trois-plis chêne', '3 plis', 'CP', 'Panneau', 'Stratifié', 'Multiplis', 'HDF', 'Médium'];
+const PANNEAUX = ['MDF', 'MDF Hydrofuge', 'Aggloméré', 'Aggloméré replaqué', 'Mélaminé', 'Méla chêne', 'Méla noyer', 'CP peuplier', 'CP bouleau', 'CP okoumé', 'CP replaqué', 'OSB', 'Trois-plis chêne', '3 plis', 'CP', 'Panneau', 'Stratifié', 'Multiplis', 'HDF', 'Médium'];
 const MASSIFS = ['Chêne', 'Chêne blanc', 'Chêne bleu', 'Chêne rouge', 'Chêne jaune', 'Hêtre', 'Frêne', 'Frêne blanc', 'Frêne olivier', 'Sycomore', 'Érable sycomore', 'Noyer US', 'Noyer américain', 'Châtaignier', 'Noyer', 'Merisier', 'Érable', 'Peuplier', 'Tilleul', 'Bouleau', 'Sapin', 'Épicéa', 'Pin sylvestre', 'Pin maritime', 'Douglas', 'Mélèze', 'Sipo', 'Sapelli', 'Moabi', 'Movingui', 'Ipé', 'Cumaru', 'Teck'];
 /** Interprétation des matériaux (mots français, anglais, abréviations) : base d'avance pour reconnaître le genre d'un matériau, quelle que soit la façon dont il est écrit dans le modèle 3D (« CP_Peuplier », « Birch plywood », « Glass_Basic_01 »…). Les mots sont comparés sans accents ni majuscules ; « cp » est déjà lu « contreplaque ». */
 const INTERP = {
   chant: ['chant', 'chants', 'edge', 'edgeband', 'edgebanding', 'banding'],
   placage: ['placage', 'placages', 'veneer', 'veneers'],
-  panneau: ['contreplaque', 'contreplaques', 'multiplis', 'multipli', 'plywood', 'ply', 'plis', 'mdf', 'medium', 'hdf', 'osb', 'agglo', 'agglomere', 'agglomeres', 'particle', 'particleboard', 'chipboard', 'melamine', 'melamines', 'melamina', 'stratifie', 'stratifies', 'laminate', 'laminated', 'hpl', 'compact', 'panneau', 'panneaux', 'panel', 'panels', 'board', 'late', 'latte', 'blockboard', 'lumber core', 'mdp', 'mfc', 'ctbx', 'ctbh', 'phenolique', 'bakelise', 'sandwich', 'alveolaire', 'honeycomb', 'plaque', 'plaques', 'veneered', 'faced', 'contrecolle', 'replaque', 'replaques', 'lamelle', 'lamibois', 'lvl', 'isorel'],
+  panneau: ['contreplaque', 'contreplaques', 'multiplis', 'multipli', 'plywood', 'ply', 'plis', 'mdf', 'medium', 'hdf', 'osb', 'agglo', 'agglomere', 'agglomeres', 'particle', 'particleboard', 'chipboard', 'mela', 'melas', 'melamine', 'melamines', 'melamina', 'stratifie', 'stratifies', 'laminate', 'laminated', 'hpl', 'compact', 'panneau', 'panneaux', 'panel', 'panels', 'board', 'late', 'latte', 'blockboard', 'lumber core', 'mdp', 'mfc', 'ctbx', 'ctbh', 'phenolique', 'bakelise', 'sandwich', 'alveolaire', 'honeycomb', 'plaque', 'plaques', 'veneered', 'faced', 'contrecolle', 'replaque', 'replaques', 'lamelle', 'lamibois', 'lvl', 'isorel'],
   autre: ['verre', 'vitre', 'vitrage', 'glace', 'glass', 'miroir', 'mirror', 'plexi', 'plexiglas', 'acrylique', 'acrylic', 'dibond', 'metal', 'acier', 'steel', 'inox', 'alu', 'aluminium', 'aluminum', 'laiton', 'brass', 'cuivre', 'copper', 'fer', 'iron', 'tissu', 'tissus', 'fabric', 'cuir', 'leather', 'mousse', 'foam', 'plastique', 'plastic', 'pvc', 'pierre', 'stone', 'marbre', 'marble', 'granit', 'beton', 'concrete', 'ceramique', 'carrelage', 'tile', 'papier', 'carton', 'peinture', 'paint', 'noir', 'blanc', 'black', 'white', 'rouge', 'red', 'bleu', 'blue', 'vert', 'green', 'jaune', 'yellow', 'gris', 'grey', 'gray'],
   massif: ['chene', 'oak', 'hetre', 'beech', 'frene', 'ash', 'chataignier', 'chestnut', 'noyer', 'walnut', 'merisier', 'cerisier', 'cherry', 'erable', 'maple', 'peuplier', 'poplar', 'tilleul', 'linden', 'basswood', 'bouleau', 'birch', 'sapin', 'fir', 'epicea', 'spruce', 'pin', 'pine', 'douglas', 'meleze', 'larch', 'cedre', 'cedar', 'sipo', 'sapelli', 'moabi', 'movingui', 'ipe', 'cumaru', 'teck', 'teak', 'acajou', 'mahogany', 'okoume', 'poirier', 'pear', 'pommier', 'orme', 'elm', 'charme', 'hornbeam', 'aulne', 'alder', 'robinier', 'acacia', 'platane', 'olivier', 'olive', 'wenge', 'iroko', 'padouk', 'ebene', 'ebony', 'palissandre', 'rosewood', 'bambou', 'bamboo', 'sycomore', 'sycamore', 'hickory', 'pecan', 'noyer', 'ramin', 'hevea', 'rubberwood', 'kevazingo', 'bubinga', 'zebrano', 'zingana', 'afrormosia', 'merbau', 'framire', 'limba', 'samba', 'abachi', 'obeche', 'tulipier', 'tulipwood', 'whitewood', 'redwood', 'hemlock', 'cypres', 'cypress', 'if', 'yew', 'buis', 'boxwood', 'laurier', 'eucalyptus', 'lyptus', 'paulownia', 'balsa', 'sapele', 'utile', 'azobe', 'jatoba', 'angelique', 'ayous', 'tola', 'makore', 'niangon', 'koto', 'afzelia', 'doussie', 'radiata', 'thuya', 'thuja', 'saule', 'willow', 'marronnier', 'hickory', 'carya', 'wood', 'bois', 'epicea', 'spruce', 'mapple', 'oack', 'fraxinus', 'quercus', 'fagus', 'juglans', 'acer', 'pinus', 'abies', 'picea', 'larix', 'massif', 'solid', 'lumber', 'timber'],
 };
@@ -5215,7 +5215,7 @@ const posPrix = v => { const n = parseFloat(String(v).replace(',', '.')); return
 /** Prix indicatifs HT préremplis, à ajuster. Panneaux : estimations de marché en €/m² pour 19 mm (proportionnel à l'épaisseur tant qu'aucun prix n'est saisi pour cette épaisseur). Massif : €/m³ de plot, meilleure qualité, moyenne légèrement haute sur toutes les épaisseurs du tarif bois brut de janvier 2026 (HT départ scierie, +3 %) ; bouleau, sapin, épicéa, mélèze et exotiques : estimations. */
 const PRIX_PANNEAUX_DEFAUT = [   // [motif sur le nom normalisé, €/m² HT à 19 mm] ; le premier qui correspond gagne
   [/contreplaqu.*(plaqu|replaqu|chene|noyer|frene|merisier|erable|hetre)|plaque.*chene/, 80], [/contreplaqu.*okoume/, 49], [/contreplaqu.*bouleau/, 49], [/contreplaqu.*peuplier/, 36], [/contreplaqu/, 45],
-  [/melamin.*ignifug/, 38], [/melamin.*hydrofug/, 24], [/melamin/, 17], [/3 plis.*feuillus/, 65], [/3 plis.*resineux/, 28], [/plis/, 40], [/osb/, 13],
+  [/melamin.*ignifug/, 38], [/melamin.*hydrofug/, 24], [/melamin|\bmela\b/, 17], [/3 plis.*feuillus/, 65], [/3 plis.*resineux/, 28], [/plis/, 40], [/osb/, 13],
   [/mdf.*ignifug/, 28], [/mdf.*hydrofug/, 27], [/mdf|medium|fibre/, 19]
 ];
 const PRIX_MASSIF_DEFAUT = { 'chene rubra': 1440, chene: 3790, hetre: 1150, frene: 2460, chataignier: 2600, robinier: 2710, noyer: 5160, merisier: 1680, erable: 2120, sycomore: 2120, platane: 2120, peuplier: 1040, tilleul: 1660, orme: 3450, charme: 1280, alisier: 2280, cedre: 2680, douglas: 1500, pin: 1410, thuya: 1410, bouleau: 950, sapin: 450, epicea: 450, meleze: 800, sipo: 1500, sapelli: 1400, moabi: 2000, movingui: 1300, ipe: 2300, cumaru: 2300, teck: 3600, iroko: 1700, wenge: 3500, padouk: 3500, acajou: 2500 };
@@ -5301,13 +5301,13 @@ try {
 } catch (e) {}
 MATS.forEach(m => { m.nom = abrCP(m.nom); });
 const sauverMats = () => { try { localStorage.setItem('tori-materiaux-v4', JSON.stringify(MATS)); } catch (e) {} };
-const RE_PANNEAU = /contreplaqu|\bcp\b|m[ée]lamin|plis|osb|mdf|agglom|plaqu|placage|chant|panneau|stratif|compact/i;
+const RE_PANNEAU = /contreplaqu|\bcp\b|\bm[ée]las?\b|m[ée]lamin|plis|osb|mdf|agglom|plaqu|placage|chant|panneau|stratif|compact/i;
 const catMat = m => m.cat || (RE_PANNEAU.test(m.nom) ? 'p' : 'e');
 function familleMat(m) {   // regroupement purement visuel
   const n = norm(m.nom || '');
   if (catMat(m) === 'p') {
     if (/contreplaqu/.test(n)) return 'CP';
-    if (/melamin/.test(n)) return 'Mélaminés';
+    if (/melamin|\bmela\b/.test(n)) return 'Mélaminés';
     if (/plis/.test(n)) return 'Panneaux 3 plis';
     if (/mdf|osb|agglom/.test(n)) return 'MDF et OSB';
     if (/plaq|chant/.test(n)) return 'Placages et chants';
