@@ -4808,7 +4808,7 @@ const GLV = (() => {
       varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp;
       void main() { vec3 c = vC;
         float mq = length(vQ);
-        if (mq > .5) {   // face large d'une pièce à fil : filets blancs fins et serrés, parallèles au sens du fil (droits sur un panneau, légèrement ondulés sur du massif)
+        if (mq > .5) {   // face large d'une pièce à fil : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés (massif comme panneau)
           vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s;
           if (mq > .85) {   // massif : ondulation douce, différente d'un filet à l'autre
             vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
@@ -4857,7 +4857,7 @@ const GLV = (() => {
     for (const b of S.vue) {
       if (corpsMasque(b)) { rgF.push([F.length / 11, 0]); continue; }
       const d0 = F.length / 11, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), ga = rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
-      const q = ga ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; const mg = lgm && classeDeMat(lgm.mat) === 'massif' ? 1 : .7; return v.map(x => mg * x / l); })() : [0, 0, 0];
+      const q = ga ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; return v.map(x => x / l); })() : [0, 0, 0];
       const bs = couleurCorps(b, lmat), hs = Math.min(0.7, bs.s), P = i => [b.P[i * 3] - c[0], b.P[i * 3 + 1] - c[1], b.P[i * 3 + 2] - c[2]];
       for (let t = 0; t + 2 < b.idx.length; t += 3) {
         const A = P(b.idx[t]), B = P(b.idx[t + 1]), C = P(b.idx[t + 2]), u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
