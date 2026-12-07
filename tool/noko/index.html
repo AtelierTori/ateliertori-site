@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Noko — © 2026 SARL Atelier Tori — licence MIT (voir LICENSE) — https://www.ateliertori.com -->
 <meta charset="utf-8">
 <script>/* langue : choix mémorisé, sinon langue du navigateur (français ou anglais) */try { var l = localStorage.getItem('tori-lang'); if (l !== 'fr' && l !== 'en') l = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'fr') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {}</script>
 <script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<script>/* thème : sombre par défaut ; le choix fait avec le bouton (clair / sombre) est mémorisé et prime */try { document.documentElement.dataset.theme = localStorage.getItem('tori-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
+<title>Atelier Tori - Noko - bêta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2264%22%20height=%2264%22%20viewBox=%22-1.87%20-3.34%2029.94%2029.94%22%3E%3Cstyle%3Eg%7Bstroke:%23000%7D%40media%20(prefers-color-scheme:dark)%7Bg%7Bstroke:%23fff%7D%7D%3C/style%3E%3Cg%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M6.2%208.6H20.4a4.4%206.8%200%200%201%200%2013.6H6.2%22/%3E%3Cellipse%20cx=%226.2%22%20cy=%2215.4%22%20rx=%224.4%22%20ry=%226.8%22/%3E%3Cellipse%20cx=%226.2%22%20cy=%2215.4%22%20rx=%222.0%22%20ry=%223.2%22/%3E%3Cpath%20d=%22M12.9%2012.7q1.4-.42%202.8%200t2.8%200M14.7%2018q1.4-.42%202.8%200t2.8%200%22/%3E%3Cpath%20d=%22M14.91%208.60L16.78%202.35L18.62%202.81L17.49%208.60%22/%3E%3Cg%20transform=%22translate(15.94%205.16)%20rotate(-45)%20scale(0.806)%22%3E%3Cpath%20d=%22M0%200C-2.7-1.3-2.7-5.3%200-7.2%202.7-5.3%202.7-1.3%200%200z%22/%3E%3Cpath%20d=%22M0%200V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADu0lEQVR4AeyWWchOXRSAj3+s/0dSyDxkiBsiU+YL0wWZrgwhQ8SFwgVlyo2UJInMCkmGRDIkUykyZShcGEPGlHn2PO93zuec853X6/t8cuNtPXutvc4+66x377X3OX8Ev/j3O4EfmYE2rF5nqAsVoExS1gQ68LTTcBxuwyUwEVTppKwJ/Jl6TAv65+EmPIEd0AsKSlkTeBlGjvQn+lWhPqgHovdCwfgFBxAkSy7jvAL/g2Ick9COeIyR9uFKijcmPd/Xe8+w8RCXdKwz8Yv57PRN+cZl+S3AAVx4BllyNsuZ9v1IAsbaRVMDtoNyxyakXGagLcF2wmqYm4eZ+PuCEt8d3XDMAXfDX+hMyTcD7mn/wSnucprHoA2Wj/+4rtSyCZmCNun9aLfmWHQJyUqgJqOOQmsoL6lMoFUwGhKSlYDr2pBRn2EW1Ibh8BSUFzTVwOO3EMZ3ea4yXllD47KiisQBRVZR67pFA0biWgeDwGRcy3fYFWEiKH/TNIF2UB3S4n37cHYCT0kTno5dLOkEpoVXbqA9RLxpKfYmWA4bQZlEY6IP0dfgJDwA/6nL9wZ7PURiDSwKO4PRdSAn8QTMrk/OGwQr0BvA6jUwZuADoz3v1uuIswrEpSmdrvAvpGtoLb7n4DOj5wR28OXEoD7QjmvslrpFxx2xFa20p/HfoIK7ND2gJVhkvdGzYR5Mhu4Ql1d0fIOiAmOqEwkUO7liEaICp9Rj19etfccYSNviPIJxAfxnB9Dzwa23DB0VLWaxWMB2jKNOJOCDck6af0BxWdQWk9q+0xvZ6tIQnRdRvEQCFlwUzCLSbkZjpbdCKx61UbXHx3fh4gSwwi0yp1+G4msOkTQIjeuhTiRggb0OL3wMdT20DzUoZmBNqCVKwIccw+EuWYjeBodDot1DN/CUbKQB7jJUkEhAx24b8FvPIJiBxam+R1MJFHfGRQ14BIrv/3MYxdOLrfjdoPY4r4DxAQ5BTuK7QMcSG3CfrkSPAP/RVLQnWrR9HOc5gTs4SGNgd45bzx3hgeYOcfpdGj9cTIChwRYa/wAqKDEDJ/B6qKACj02XZRQdZ8NXrtvUSvacwJ0pXndJ3CH+e09K36h+rjk7i+N3pWfAa37PuUZWrEtiQD8uGnsRPIrdYgb7Hjwpe3Kf4iwYSztHVgL3ueIUWnyY5SbjiOS7BfVVshLwqg936vrT2QObYQF4ypWWIdxnIftRg5mUfAk46i2NS9APPQxmgKdcabF2fGlxe0n5VgIlR/8Ez09PoFDOXwAAAP//INNSrAAAAAZJREFUAwCVXcNBuZQykAAAAABJRU5ErkJggg==" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
@@ -601,6 +593,10 @@ table.ventil td { padding: 3px 0; border-top: 1px solid var(--line); }
 .vue-opts button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: transparent; color: #fff; border-radius: 0; cursor: pointer; opacity: .9; }
 .vue-opts button:hover { opacity: 1; background: transparent; }
 .vue-opts svg { width: 20px; height: 20px; }
+.vue-opts button { position: relative; }
+.vue-fil { border-radius: 50% !important; transition: background .25s, color .25s, opacity .2s; }
+.vue-fil[aria-pressed="true"] { background: #fff !important; color: #12213a !important; opacity: 1; }
+:root[data-theme="light"] .vue-fil[aria-pressed="true"] { background: #0f2038 !important; color: #fff !important; }
 #card-vue.flottant .vue-opts { right: 12px; bottom: 12px; gap: 6px; } #card-vue.flottant .vue-opts button { width: 34px; height: 34px; } #card-vue.flottant .vue-opts svg { width: 23px; height: 23px; }
 #card-vue h2 { color: #fff; }
 .card h2 { color: var(--ink); }
@@ -1031,17 +1027,6 @@ body:has(#layout.vide) .pied-app { display: none; }
 #t-pieces tr.se.depose td { outline: 2px dashed #fff; outline-offset: -3px; filter: brightness(1.15); }
 body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
 .glisse-fant { position: fixed; z-index: 9999; pointer-events: none; background: var(--ink, #12213a); color: #fff; font: 700 13px var(--mono, monospace); padding: 4px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-/* ---- En-tête aligné sur le site ateliertori.com : logo 24×36 à 16 px du haut, texte façon « ATELIER TORI » ---- */
-.topbar { margin-top: -14px; }
-.brand { gap: 16px; }
-.brand > div { border-left: 0; padding-left: 0; min-height: 36px; }
-.brand h1 { font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
-.brand h1 .ver { margin-left: 6px; font-size: 12px; font-weight: 400; letter-spacing: .2em; vertical-align: 0; }
-@media (max-width: 700px) {
-  .topbar { margin-top: -6px; }
-  .logo { width: 24px; height: 36px; }
-  .brand h1 { font-size: 12px; } .brand > div { min-height: 36px; }
-}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1051,6 +1036,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <symbol id="i-fantome" viewBox="0 0 24 24"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.33-2-2.34 2-2.33-2-2.33 2-2.34-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-crayon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1.1-4.2L16.3 4.6a2 2 0 0 1 2.8 0l.3.3a2 2 0 0 1 0 2.8L8.2 18.9z"/><path d="M14.3 6.6l3.1 3.1"/></g></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-fil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/><path d="M3 17c3-3 6 3 9 0s6 3 9 0"/></g></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ch-av" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L13 3" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
@@ -1105,7 +1091,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
 
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><a class="logo" href="../../" aria-label="Atelier Tori — retour au site" title="Retour au site Atelier Tori"></a><div><h1 aria-label="Noko"><span class="morph" aria-hidden="true"><span class="mot"><i style="--k:-1.5">N</i><i style="--k:-.5">o</i><i style="--k:.5">k</i><i style="--k:1.5">o</i></span><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="d" style="--n:0" pathLength="1" d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse class="d" style="--n:1" pathLength="1" cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse class="d" style="--n:2" pathLength="1" cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="d" style="--n:3" pathLength="1" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path class="d" style="--n:4" pathLength="1" d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path class="d" style="--n:5" pathLength="1" d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path class="d" style="--n:6" pathLength="1" d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></svg></span><small class="ver" id="version"></small></h1></div></div>
+  <div class="brand"><span class="logo" role="img" aria-label="Atelier Tori"></span><div><h1 aria-label="Noko"><span class="morph" aria-hidden="true"><span class="mot"><i style="--k:-1.5">N</i><i style="--k:-.5">o</i><i style="--k:.5">k</i><i style="--k:1.5">o</i></span><svg class="tori-mini" viewBox="0.8 -3.34 24.6 29.94" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="d" style="--n:0" pathLength="1" d="M6.2 8.6H20.4a4.4 6.8 0 0 1 0 13.6H6.2"/><ellipse class="d" style="--n:1" pathLength="1" cx="6.2" cy="15.4" rx="4.4" ry="6.8"/><ellipse class="d" style="--n:2" pathLength="1" cx="6.2" cy="15.4" rx="2.0" ry="3.2"/><path class="d" style="--n:3" pathLength="1" d="M12.9 12.7q1.4-.42 2.8 0t2.8 0M14.7 18q1.4-.42 2.8 0t2.8 0"/><path class="d" style="--n:4" pathLength="1" d="M14.91 8.60L16.78 2.35L18.62 2.81L17.49 8.60"/><g transform="translate(15.94 5.16) rotate(-45) scale(0.806)"><path class="d" style="--n:5" pathLength="1" d="M0 0C-2.7-1.3-2.7-5.3 0-7.2 2.7-5.3 2.7-1.3 0 0z"/><path class="d" style="--n:6" pathLength="1" d="M0 0V-5.6M0-2L-1.3-3M0-3.4L1.3-4.4"/></g></g></svg></span><small class="ver" id="version"></small></h1></div></div>
   <div class="top-right">
   <nav class="actions" aria-label="Actions">
     <button type="button" class="act icone" id="btn-refresh" disabled title="Recharger le projet depuis le fichier d'origine" aria-label="Recharger le projet depuis le fichier d'origine"><svg><use href="#i-refresh"/></svg><span class="lbl">Recharger le projet</span></button>
@@ -1157,7 +1143,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
       <h2>Aperçu 3D</h2>
       <canvas id="vue3d" aria-label="Aperçu 3D du projet"></canvas>
       <div id="vue-legende" class="legende"></div>
-      <div class="vue-opts"><button type="button" id="vue-leg" class="vue-leg" aria-pressed="true" title="Masquer la légende" aria-label="Afficher / masquer la légende"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" id="vue-persp" aria-pressed="false" title="Vue isométrique (cliquer pour passer en perspective, focale 65 mm)" aria-label="Isométrique / perspective"><svg aria-hidden="true"><use href="#i-cube-iso"/></svg></button><button type="button" id="vue-coul" aria-pressed="false" title="Couleurs par sous-ensemble (cliquer pour colorer par matière)" aria-label="Couleurs par sous-ensemble / par matière"><svg aria-hidden="true"><use href="#i-ensembles"/></svg></button></div>
+      <div class="vue-opts"><button type="button" id="vue-leg" class="vue-leg" aria-pressed="true" title="Masquer la légende" aria-label="Afficher / masquer la légende"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" id="vue-persp" aria-pressed="false" title="Vue isométrique (cliquer pour passer en perspective, focale 65 mm)" aria-label="Isométrique / perspective"><svg aria-hidden="true"><use href="#i-cube-iso"/></svg></button><button type="button" id="vue-coul" aria-pressed="false" title="Couleurs par sous-ensemble (cliquer pour colorer par matière)" aria-label="Couleurs par sous-ensemble / par matière"><svg aria-hidden="true"><use href="#i-ensembles"/></svg></button><button type="button" id="vue-fil" class="vue-fil" aria-pressed="true" title="Masquer le sens du fil" aria-label="Afficher / masquer le sens du fil"><svg aria-hidden="true"><use href="#i-fil"/></svg></button></div>
       <div id="vue-info" aria-live="polite"></div>
       <p class="hint">Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer</p>
     </section>
@@ -2748,6 +2734,7 @@ const EN_EXACT = {
   // aperçu 3D
   'Aperçu 3D': '3D preview',
   'Aperçu 3D du projet': '3D preview of the project',
+  'Masquer le sens du fil': 'Hide grain direction', 'Afficher le sens du fil': 'Show grain direction', 'Afficher / masquer le sens du fil': 'Show / hide grain direction',
   'Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer': 'Left click: rotate · right click: pan · wheel: zoom · double-click: recenter',
   'Glisse pour tourner · pince pour zoomer · deux doigts pour déplacer · double tape : recentrer': 'Drag to rotate · pinch to zoom · two fingers to pan · double tap: recenter',
   'Afficher la légende': 'Show legend',
@@ -3116,7 +3103,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 })();
 const VERSION = 'bêta';   // version du projet, affichée à côté du titre et dans l'onglet
 (() => {   // onglet du navigateur : titre avec la version (le favicon est déclaré dans l'en-tête : logo noir en thème clair, blanc en thème sombre)
-  document.title = 'Atelier Tori | Noko';
+  document.title = 'Atelier Tori - Noko - ' + VERSION;
   document.getElementById('version').textContent = VERSION;   // dès l'ouverture, pour que l'en-tête ne bouge pas au chargement d'un projet
 })();
 /** Matériau inconnu ou étranger au bois : rien à modifier, la mention passe en infobulle (stock) et la ligne entière est encadrée en rouge (fiche de débit). */
@@ -4608,7 +4595,7 @@ document.addEventListener('drop', e => {
 });
 
 /* ------------------------------------------------------------ aperçu 3D (rendu maison, sans bibliothèque) */
-const VUE = { yaw: -0.65, pitch: 0.5, zoom: 1, pan: [0, 0], drag: null, mode: 'rot', persp: true, coul: 'se' };
+const VUE = { fil: true, yaw: -0.65, pitch: 0.5, zoom: 1, pan: [0, 0], drag: null, mode: 'rot', persp: true, coul: 'se' };
 const seListe = () => [...new Set((S.vue || []).map(v => String(v.se)))].sort((a, b) => numSE(a) - numSE(b));
 const seToutes = () => [...new Set([...(S.vue || []).map(v => String(v.se)), ...S.pieces.map(p => String(p.se || ''))])].sort((a, b) => numSE(a) - numSE(b));
 /* Une couleur de base par sous-ensemble, tirée de la même famille que l'interface (bleu, rouge, vert d'eau, ocre, violet doux, terre cuite, sauge). */
@@ -4805,9 +4792,9 @@ const GLV = (() => {
       void main() { vP = aP; vQ = aQ; vN = aN; vec3 v = uM * aP; float d = uD + v.z; gl_Position = uD > 0. ? vec4(v.xy * uS * uD + uPan * d, prof(v.z) * d, d) : vec4(v.xy * uS + uPan, v.z / (uR * 1.3), 1.);   // w = distance caméra : interpolation perspective correcte
         vec3 n = uM * aN; float sh = abs(dot(n, vec3(-.4, .6, -.7))) / .95; vC = uHi > .5 ? hsl(aHS.x, 1., (56. + 30. * min(1., sh)) / 100.) : uHi < -.5 ? hsl(aHS.x, aHS.y * .3, (30. + 30. * min(1., sh)) / 100.) : hsl(aHS.x, aHS.y, (36. + 36. * min(1., sh)) / 100.); }`,
       `${dx ? '#extension GL_OES_standard_derivatives : enable\n' : ''}#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif
-      varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp;
+      varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp; uniform float uFil;
       void main() { vec3 c = vC;
-        float mq = length(vQ);
+        float mq = uFil > .5 ? length(vQ) : 0.;
         if (mq > 1.5) {   // bout de bois : petits points irréguliers
           vec3 nn = normalize(vN); vec3 ax = normalize(abs(nn.x) < .9 ? cross(nn, vec3(1., 0., 0.)) : cross(nn, vec3(0., 1., 0.))), bx = cross(nn, ax);
           vec2 uv = vec2(dot(vP, ax), dot(vP, bx)) / (uSp * .55), id = floor(uv), f = fract(uv) - .5;
@@ -4899,7 +4886,7 @@ const GLV = (() => {
       const ca = Math.cos(VUE.yaw), sa = Math.sin(VUE.yaw), cp = Math.cos(VUE.pitch), sp = Math.sin(VUE.pitch);
       const M = new Float32Array([ca, sa * sp, sa * cp, -sa, ca * sp, ca * cp, 0, cp, -sp]);   // colonnes : même projection que le rendu logiciel
       const S2 = ech * dpr, uS = [S2 / (W / 2), S2 / (H / 2)], uPan = [VUE.pan[0] * dpr / (W / 2), -VUE.pan[1] * dpr / (H / 2)], R = S.vueBox.r;
-      gl.useProgram(pf); gl.uniformMatrix3fv(uf('uM'), false, M); gl.uniform2fv(uf('uS'), uS); gl.uniform2fv(uf('uPan'), uPan); gl.uniform1f(uf('uR'), R); gl.uniform1f(uf('uD'), D || 0); gl.uniform1f(uf('uSp'), Math.min(R / 70, 12));
+      gl.useProgram(pf); gl.uniformMatrix3fv(uf('uM'), false, M); gl.uniform2fv(uf('uS'), uS); gl.uniform2fv(uf('uPan'), uPan); gl.uniform1f(uf('uR'), R); gl.uniform1f(uf('uD'), D || 0); gl.uniform1f(uf('uSp'), Math.min(R / 70, 12)); gl.uniform1f(uf('uFil'), VUE.fil === false ? 0 : 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 11, 0); attr(pf, 'aN', 3, 11, 3); attr(pf, 'aHS', 2, 11, 6); attr(pf, 'aQ', 3, 11, 8); gl.uniform1f(uf('uHi'), VUE.hi && VUE.hi.size ? -1 : 0); gl.drawArrays(gl.TRIANGLES, 0, nF);
       if (VUE.hi && VUE.hi.size) {   // corps survolés dans le calepinage : redessinés plus vifs, par-dessus
         gl.uniform1f(uf('uHi'), 1); gl.depthFunc(gl.LEQUAL);
@@ -5039,9 +5026,10 @@ function pickCorps(mx, my) {
   const fin = () => { VUE.drag = null; VUE.rapide = false; cv.style.cursor = 'grab'; dessinerVue(); };
   cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
   cv.addEventListener('wheel', e => { e.preventDefault(); VUE.zoom = Math.max(0.3, Math.min(8, VUE.zoom * Math.exp(-e.deltaY * 0.0015))); VUE.rapide = true; dessinerVue(); clearTimeout(VUE.t); VUE.t = setTimeout(() => { VUE.rapide = false; dessinerVue(); }, 150); }, { passive: false });
-  const majOpts = () => { const bp = document.getElementById('vue-persp'), bc = document.getElementById('vue-coul'); if (!bp) return; bp.classList.toggle('on', VUE.persp); bp.setAttribute('aria-pressed', VUE.persp); bp.querySelector('use').setAttribute('href', VUE.persp ? '#i-persp' : '#i-cube-iso'); bp.title = VUE.persp ? 'Perspective, focale 65 mm (cliquer pour revenir en isométrique)' : 'Vue isométrique (cliquer pour passer en perspective, focale 65 mm)'; bc.setAttribute('aria-pressed', VUE.coul === 'mat'); bc.querySelector('use').setAttribute('href', VUE.coul === 'mat' ? '#i-massif' : '#i-ensembles'); bc.title = VUE.coul === 'mat' ? 'Couleurs par matière (cliquer pour colorer par sous-ensemble)' : 'Couleurs par sous-ensemble (cliquer pour colorer par matière)'; };
+  const majOpts = () => { const bf = document.getElementById('vue-fil'); if (bf) { bf.setAttribute('aria-pressed', VUE.fil !== false); bf.title = VUE.fil !== false ? 'Masquer le sens du fil' : 'Afficher le sens du fil'; } const bp = document.getElementById('vue-persp'), bc = document.getElementById('vue-coul'); if (!bp) return; bp.classList.toggle('on', VUE.persp); bp.setAttribute('aria-pressed', VUE.persp); bp.querySelector('use').setAttribute('href', VUE.persp ? '#i-persp' : '#i-cube-iso'); bp.title = VUE.persp ? 'Perspective, focale 65 mm (cliquer pour revenir en isométrique)' : 'Vue isométrique (cliquer pour passer en perspective, focale 65 mm)'; bc.setAttribute('aria-pressed', VUE.coul === 'mat'); bc.querySelector('use').setAttribute('href', VUE.coul === 'mat' ? '#i-massif' : '#i-ensembles'); bc.title = VUE.coul === 'mat' ? 'Couleurs par matière (cliquer pour colorer par sous-ensemble)' : 'Couleurs par sous-ensemble (cliquer pour colorer par matière)'; };
   document.getElementById('vue-persp').addEventListener('click', () => { VUE.persp = !VUE.persp; majOpts(); dessinerVue(); });
   majOpts();
+  document.getElementById('vue-fil').addEventListener('click', () => { VUE.fil = VUE.fil === false; majOpts(); dessinerVue(); });
   document.getElementById('vue-coul').addEventListener('click', () => { VUE.coul = VUE.coul === 'mat' ? 'se' : 'mat'; majOpts(); dessinerVue(); });
   cv.addEventListener('dblclick', () => { VUE.yaw = -0.65; VUE.pitch = 0.5; VUE.zoom = 1; VUE.pan = [0, 0]; dessinerVue(); });
   cv.addEventListener('contextmenu', e => e.preventDefault());
@@ -5655,5 +5643,3 @@ tout();
   document.getElementById('btn-lang').addEventListener('click', e => { e.stopPropagation(); const l = LANG === 'en' ? 'fr' : 'en'; document.documentElement.lang = l; setTimeout(() => poserLangue(l), 400); });   // la traduction attend la fin de l'animation de l'interrupteur
 })();
 </script>
-
-<!-- déploiement 2026-12-07 -->
