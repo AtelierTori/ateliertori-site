@@ -575,7 +575,7 @@ tr.stock-massif td { border-top: 0; }
 table.buy td.r input.pmassif { width: 84px; text-align: right; }
 table.buy tr.tot td { border-top: 1px solid var(--line); padding-top: 6px; }
 .muted { color: var(--muted); }
-table.buy tr.sous-tete td { padding-top: 10px; }
+table.buy tr.sous-tete td { padding-top: 10px; } table.buy .manque { color: var(--bad); font-weight: 600; }
 table.buy tr.sous td:first-child { padding-left: 14px; }
 table.ventil { width: 100%; margin-top: 14px; font-size: 12px; border-collapse: collapse; }
 table.ventil th { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 0 4px; }
@@ -2788,7 +2788,7 @@ const EN_EXACT = {
   'Synthèse': 'Summary',
   'panneaux à acheter': 'panels to buy',
   'de matière utilisée': 'of material used',
-  'total HT · estimatif': 'total excl. tax · estimate',
+  'total HT · estimatif': 'total excl. tax · estimate', 'Prix non renseigné': 'Price not set',
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
   'Utilisé': 'Used',
@@ -3354,12 +3354,13 @@ function calculer() {
   const coutUtil = lignesAch.reduce((s, a) => s + (a.prix ? a.fact * a.prix : 0), 0);
   const massifs = massifsDuProjet();   // massif : volume net des pièces (dimensions de débit) par essence
   let coutMassif = 0; for (const m of massifs.values()) { m.prix = prixMassif(m.mat, m.ep, m.cle); m.volAch = m.vol * (1 + (+S.sur.perte || 0) / 100); m.cout = m.prix ? m.volAch * m.prix : 0; coutMassif += m.cout; }
-  const manque = lignesAch.some(a => !a.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix);
+  const chs = chantsProjet(), coutCh = chs.reduce((a, c) => a + c.cout, 0);
+  const manque = lignesAch.some(a => !a.prix) || chs.some(c => !c.prix), aPrix = lignesAch.some(a => a.prix) || [...massifs.values()].some(m => m.prix) || chs.some(c => c.prix);
   const l = new Map();   // estimation : une ligne par matière et épaisseur (panneaux en m², massif en m³ avec la perte)
   // une ligne par matière et épaisseur
       for (const a of lignesAch) { const k = norm(a.mat) + '|' + a.ep, o = l.get(k) || { nom: `${a.mat} · ${fr(a.ep, 1).replace(",0", "")} mm`, cout: 0, prix: false, q: 0, u: 'm²' }; o.q += a.fact; if (a.prix) { o.cout += a.fact * a.prix; o.prix = true; } l.set(k, o); }
-      const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' })));
-  DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif, aPrix, manque };
+      const estLignes = [...l.values()].concat([...massifs.values()].map(m => ({ nom: `${m.mat} · ${fr(m.ep, 1).replace(",0", "")} mm`, cout: m.cout, prix: !!m.prix, q: m.volAch, u: 'm³' }))).concat(chs.map(c => ({ nom: tr('Chant') + ' · ' + libChant(c.t), cout: c.cout, prix: !!c.prix, q: c.ml, u: 'ml' })));
+  DERNIER.est = { lignes: estLignes, total: coutUtil + coutMassif + coutCh, aPrix, manque };
   const syn = `<section class="card${cartePliee('synthese') ? ' plie' : ''}"><h2>Synthèse</h2><button type="button" class="plier" data-plier="synthese" aria-expanded="${!cartePliee('synthese')}" title="${cartePliee('synthese') ? 'Déplier' : 'Replier'}" aria-label="${cartePliee('synthese') ? 'Déplier' : 'Replier'}"><svg><use href="#i-chev"/></svg></button>
     <div class="kpis">
       <div class="kpi"><svg><use href="#i-pieces"/></svg><div><span>Pièces</span><b>${S.pieces.filter(actif).reduce((n, p) => n + (+p.qty || 0), 0) + lignesMassif().reduce((n, l) => n + (+l.qt || 0), 0)}</b></div></div>
@@ -3369,10 +3370,10 @@ function calculer() {
     <div class="grid-sum">
       ${res.length ? `<div class="stat jaune"><b>${nbFeuilles}</b><span>panneaux à acheter</span></div>
       <div class="stat"><b>${fr(taux)} %</b><span>de matière utilisée</span></div>` : ''}
-      ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
+      ${aPrix ? `<div class="stat tot"><b>${eur(coutUtil + coutMassif + coutCh)}</b><span>total HT · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
-    ${aPrix ? (() => {
-      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`;
+    ${aPrix || chs.length ? (() => {
+      return `<table class="buy"><tr><th>Estimation HT</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eur(o.cout) + '</b>' : '<span class="manque" title="' + esc(tr('Prix non renseigné')) + '">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
@@ -3778,10 +3779,10 @@ function tableEstimationPDF(pages, p, y) {
   tete();
   for (const o of E.lignes) {
     if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); tete(); }
-    p.rect(mx[0], y + 3, 2.5, 11, o.u === 'm³' ? COUL_TYPE.massif : COUL_TYPE.panneau);
+    p.rect(mx[0], y + 3, 2.5, 11, o.u === 'm³' ? COUL_TYPE.massif : o.u === 'ml' ? (COUL_TYPE.chant || ACC) : COUL_TYPE.panneau);
     p.texte(mx[0] + 8, y + 12, 8.5, false, INK, tronq(o.nom, 8.5, mx[1] - mx[0] - 12));
     p.droite(mx[2] - 8, y + 12, 8.5, false, INK, fr(o.q, o.u === 'm³' ? 3 : 2) + ' ' + o.u);
-    p.droite(mx[3] - 8, y + 12, 9, true, INK, o.prix ? eur(o.cout) : '—');
+    p.droite(mx[3] - 8, y + 12, 9, true, o.prix ? INK : ROUGE, o.prix ? eur(o.cout) : '—');
     y += 17; p.ligne(mx[0], y, mx[3], y, 0.4, LINE);
   }
   y += 14;
@@ -4316,6 +4317,17 @@ const libBib = c => [affType(c.nom) || 'Chant', c.ep ? fmtEp(c.ep) + ' mm' : '',
 const PAL_CH = ['#e9b44c', '#2a9d8f', '#e2434d', '#457b9d', '#9b6bd1', '#e07a3f', '#6aa84f', '#c75c9a'];
 const couleurCh = n => PAL_CH[(Math.max(1, n) - 1) % PAL_CH.length];
 const aChants = p => !!(p.cAv || p.cAr || p.cG || p.cD);
+/** Chants à acheter : mètres linéaires par type de chant (pièces actives, quantités comprises). Chaque bande reçoit une surcote (20 mm par défaut) pour la coupe et la pose. */
+function chantsProjet() {
+  const m = new Map(), sur = +(S.sur && S.sur.ch != null ? S.sur.ch : 20) || 0;
+  for (const p of S.pieces) {
+    if (!actif(p) || !aChants(p)) continue;
+    const q = +p.qty || 1, L = +(p.fL ?? p.L) || 0, W = +(p.fW ?? p.W) || 0, t = p.chType >= 1 ? p.chType : 1;
+    let mm = 0; for (const [k, d] of [['cAv', L], ['cAr', L], ['cG', W], ['cD', W]]) if (p[k]) mm += d + sur;
+    m.set(t, (m.get(t) || 0) + mm * q);
+  }
+  return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, mm]) => { const c = S.chants[t - 1] || {}, px = +c.prix > 0 ? +c.prix : 0, ml = mm / 1000; return { t, ml, prix: px, cout: ml * px }; });
+}
 const libChant = n => { const c = S.chants[n - 1]; if (!c) return ''; return [affType(c.nom) || tr('à définir'), c.ep ? c.ep + ' mm' : '', c.coul || ''].filter(Boolean).join(' · '); };
 function nouveauChant(pre) { S.chants.push({ nom: pre?.nom || '', ep: pre?.ep || 0, coul: '', prix: pre?.prix || 0 }); return S.chants.length; }
 /** Chaque pièce plaquée a un type de chant (index dans la bibliothèque) : le dernier utilisé, ou le premier ; la bibliothèque est créée au premier chant coché. */
