@@ -4815,7 +4815,7 @@ const GLV = (() => {
           vec2 jt = (vec2(fract(h * 7.13), fract(h * 3.71)) - .5) * .5;
           float r = .12 + .1 * fract(h * 5.3), fw = ${dx ? 'fwidth(uv.x)' : '.05'};
           float dm = (1. - smoothstep(r - fw, r + fw + .001, length(f - jt))) * step(.3, h) * (1. - smoothstep(.5, .9, fw));
-          c = mix(c, vec3(1.), .75 * dm);
+          c = mix(c, vec3(1.), .6 * dm);
         } else if (mq > .5) {   // face longue : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés
           vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s;
           vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
@@ -4823,7 +4823,7 @@ const GLV = (() => {
           float d = min(fract(s), 1. - fract(s));
           float fw = ${dx ? 'fwidth(s0)' : '.03'}, aa = fw * .8, amp = 1. - smoothstep(.5, .8, fw);   // estompés quand ils deviendraient trop serrés à l'écran
           float hw = max(.022, fw * .6), li = 1. - smoothstep(hw - aa, hw + aa + .001, d);   // épaisseur d'au moins ~1 px à l'écran
-          c = mix(c, vec3(1.), .8 * amp * li);
+          c = mix(c, vec3(1.), .64 * amp * li);
         }
         gl_FragColor = vec4(c, 1.); }`);
     pl = prog(`precision highp float; attribute vec3 aA; attribute vec3 aB; attribute vec2 aE; ${COMMUN} uniform vec2 uSz; uniform float uW;
