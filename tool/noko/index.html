@@ -1585,6 +1585,133 @@ function dimsOBB(P, N) {
   return d.sort((a, b) => b - a);
 }
 
+/** Les arcs du maillage sont des suites de cordes : leur longueur et l'aire sous l'arc sont un peu sous-estimées.
+ *  On retrouve les arcs dans le contour du profil (suite de sommets qui tournent du même côté, de façon régulière), on en déduit l'angle de chaque corde
+ *  puis la longueur vraie (corde × (θ/2)/sin(θ/2)) et l'aire du segment circulaire (ajoutée si l'arc est convexe, retranchée s'il est concave). */
+function correctionArcs(bord, pl) {
+  const adj = new Map(); for (const [x, y] of bord) { if (!adj.has(x)) adj.set(x, []); if (!adj.has(y)) adj.set(y, []); adj.get(x).push(y); adj.get(y).push(x); }
+  const vus = new Set(); let dP = 0, dS = 0;
+  for (const dep of adj.keys()) {
+    if (vus.has(dep)) continue;
+    const boucle = [dep]; vus.add(dep); let cur = dep, prev = -1, ok = true;
+    for (let g = 0; g < 100000; g++) { const vois = adj.get(cur); if (vois.length !== 2) { ok = false; break; } const nx = vois[0] !== prev ? vois[0] : vois[1]; if (nx === dep) break; if (vus.has(nx)) { ok = false; break; } boucle.push(nx); vus.add(nx); prev = cur; cur = nx; }
+    if (!ok || boucle.length < 8) continue;
+    let Q = boucle.map(pl), air = 0; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length]; air += a[0] * b[1] - a[1] * b[0]; }
+    if (air < 0) Q = Q.reverse();   // sens trigonométrique : un virage à gauche est un coin convexe
+    const n = Q.length, phi = Q.map((q, i) => { const a = Q[(i + n - 1) % n], b = Q[(i + 1) % n], e1 = [q[0] - a[0], q[1] - a[1]], e2 = [b[0] - q[0], b[1] - q[1]]; return Math.atan2(e1[0] * e2[1] - e1[1] * e2[0], e1[0] * e2[0] + e1[1] * e2[1]); });
+    const lisse = i => Math.abs(phi[i]) > 0.002 && Math.abs(phi[i]) < 0.5;
+    let d0 = -1; for (let i = 0; i < n; i++) if (!lisse(i)) { d0 = i; break; } if (d0 < 0) continue;
+    for (let k = 1; k <= n;) {
+      const i = (d0 + k) % n; if (!lisse(i)) { k++; continue; }
+      const run = [i]; let kk = k + 1; while (kk <= n && lisse((d0 + kk) % n) && Math.sign(phi[(d0 + kk) % n]) === Math.sign(phi[i])) { const jj = (d0 + kk) % n; run.push(jj); kk++; if (run.length >= 3 && Math.abs(phi[jj]) < 0.7 * Math.abs(phi[run.at(-2)])) break; }   // demi-virage = fin de l'arc (deux arcs de même sens se suivent)
+      k = kk;
+      const m = run.length; if (m < 2) continue;
+      const ab = run.map(j => Math.abs(phi[j])), tot = ab.reduce((x, y) => x + y, 0);
+      let chordes, th;   // chordes : indices des sommets de départ des cordes de l'arc
+      const inter = ab.slice(1, -1), moy = inter.length ? inter.reduce((x, y) => x + y, 0) / inter.length : 0;
+      if (m >= 3 && ab[0] > 0.3 * moy && ab[0] < 0.7 * moy && ab.at(-1) > 0.3 * moy && ab.at(-1) < 0.7 * moy && Math.max(...inter) < 1.5 * Math.min(...inter)) {   // arc tangent aux droites : demi-virage à chaque bout
+        th = tot / (m - 1); chordes = run.slice(0, -1);
+      } else if (Math.max(...ab) < 1.4 * Math.min(...ab)) {   // arc qui se termine sur un coin (demi-cercle, bout coupé) : tous les virages valent l'angle d'une corde
+        th = tot / m; chordes = [(run[0] + n - 1) % n, ...run];
+      } else continue;
+      const sg = Math.sign(phi[i]);
+      for (const j of chordes) {
+        const a = Q[j], b = Q[(j + 1) % n], c = Math.hypot(b[0] - a[0], b[1] - a[1]), kf = (th / 2) / Math.sin(th / 2), R = c / (2 * Math.sin(th / 2));
+        dP += c * (kf - 1); dS += sg * (R * R / 2) * (th - Math.sin(th));
+      }
+    }
+  }
+  return { dP, dS };
+}
+/** Contour du profil d'un panneau cintré : coordonnée développée de chaque sommet (distance le long de la paroi depuis un bout) et les deux bouts (petits côtés).
+ *  Renvoie { ud: Map « x,y » -> distance, udPts, fins: [[x0,y0,x1,y1] ×2] } ; vide si le contour n'est pas une bande à quatre coins. */
+function developpe(bord, pl) {
+  const vide = { ud: null, fins: null }, adj = new Map();
+  for (const [x, y] of bord) { if (!adj.has(x)) adj.set(x, []); if (!adj.has(y)) adj.set(y, []); adj.get(x).push(y); adj.get(y).push(x); }
+  const dep = bord[0] && bord[0][0]; if (dep === undefined) return vide;
+  const ids = [dep]; let cur = dep, prev = -1;
+  for (let g = 0; g < 100000; g++) { const v = adj.get(cur); if (!v || v.length !== 2) return vide; const nx = v[0] !== prev ? v[0] : v[1]; if (nx === dep) break; ids.push(nx); prev = cur; cur = nx; }
+  if (ids.length !== adj.size) return vide;   // plusieurs contours (trous) : pas une simple bande
+  let Q = ids.map(pl), air = 0; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length]; air += a[0] * b[1] - a[1] * b[0]; }
+  if (air < 0) Q.reverse();
+  const n = Q.length, coins = [];
+  for (let i = 0; i < n; i++) { const a = Q[(i + n - 1) % n], q = Q[i], b = Q[(i + 1) % n], e1 = [q[0] - a[0], q[1] - a[1]], e2 = [b[0] - q[0], b[1] - q[1]]; if (Math.abs(Math.atan2(e1[0] * e2[1] - e1[1] * e2[0], e1[0] * e2[0] + e1[1] * e2[1])) >= 0.5) coins.push(i); }
+  if (coins.length !== 4) return vide;
+  const ch = coins.map((c, k) => { const d = coins[(k + 1) % 4], a = []; for (let i = c; ; i = (i + 1) % n) { a.push(i); if (i === d) break; } return a; });
+  const lon = ch.map(a => { let l = 0; for (let i = 1; i < a.length; i++) l += Math.hypot(Q[a[i]][0] - Q[a[i - 1]][0], Q[a[i]][1] - Q[a[i - 1]][1]); return l; });
+  const ordre = [0, 1, 2, 3].sort((x, y) => lon[x] - lon[y]), s1 = Math.min(ordre[0], ordre[1]), s2 = Math.max(ordre[0], ordre[1]);
+  if (s2 - s1 !== 2) return vide;   // les deux bouts sont des côtés opposés
+  const key = q => `${Math.round(q[0] * 100)},${Math.round(q[1] * 100)}`, ud = new Map(), pts = [], segs = [];
+  const poser = a => { let d = 0; for (let i = 0; i < a.length; i++) { if (i) d += Math.hypot(Q[a[i]][0] - Q[a[i - 1]][0], Q[a[i]][1] - Q[a[i - 1]][1]); ud.set(key(Q[a[i]]), d); pts.push([Q[a[i]][0], Q[a[i]][1], d]); if (i) segs.push([Q[a[i - 1]][0], Q[a[i - 1]][1], d - Math.hypot(Q[a[i]][0] - Q[a[i - 1]][0], Q[a[i]][1] - Q[a[i - 1]][1]), Q[a[i]][0], Q[a[i]][1], d]); } };
+  poser(ch[(s1 + 1) % 4]); poser([...ch[(s1 + 3) % 4]].reverse());   // les deux parois, comptées depuis le bout s1
+  const seg = c => { const a = Q[c[0]], b = Q[c.at(-1)]; return [a[0], a[1], b[0], b[1]]; };
+  const fins = [seg(ch[s1]), seg(ch[s2])].sort((a, b) => (a[0] + a[2]) - (b[0] + b[2]) || (a[1] + a[3]) - (b[1] + b[3]));
+  return { ud, udPts: pts, udSegs: segs, fins };
+}
+/** Panneau cintré (contreplaqué cintrable) : profil constant extrudé le long d'un axe, épaisseur constante, avec des faces courbes.
+ *  Le développé à plat est la longueur de la fibre neutre (mi-épaisseur) = aire du profil / épaisseur ; l'épaisseur vient de l'aire S et du périmètre P du profil
+ *  (bande de longueur Lm et d'épaisseur t : S = Lm·t et P = 2·Lm + 2·t, d'où t² − (P/2)·t + S = 0).
+ *  Renvoie { dev, larg, ep, corde } ou null si la pièce n'est pas un panneau cintré. */
+function depliageCintre(P, idx) {
+  const r1 = x => Math.round(x * 10) / 10;
+  const nT = idx.length / 3; if (nT < 12 || nT > 200000) return null;
+  const id = new Map(), V = [], vid = i => { const k = `${Math.round(P[i * 3] * 1e3)},${Math.round(P[i * 3 + 1] * 1e3)},${Math.round(P[i * 3 + 2] * 1e3)}`; let n = id.get(k); if (n === undefined) { n = V.length; id.set(k, n); V.push([P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]); } return n; };
+  const T = [];   // triangles : sommets soudés, normale unitaire, aire
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = vid(idx[t]), b = vid(idx[t + 1]), c = vid(idx[t + 2]); if (a === b || b === c || a === c) continue;
+    const A = V[a], B = V[b], C = V[c], u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n); if (l < 1e-9) continue;
+    T.push({ a, b, c, n: n.map(x => x / l), s: l / 2 });
+  }
+  const tot = T.reduce((x, q) => x + q.s, 0); if (!(tot > 0)) return null;
+  // axes candidats : les normales dominantes
+  const cand = new Map();
+  for (const q of T) { let v = q.n, k = 0; for (let j = 1; j < 3; j++) if (Math.abs(v[j]) > Math.abs(v[k])) k = j; if (v[k] < 0) v = v.map(x => -x); const key = v.map(x => Math.round(x * 50)).join(','); const o = cand.get(key); if (o) o.s += q.s; else cand.set(key, { v, s: q.s }); }
+  let meilleur = null;
+  const top = [...cand.values()].sort((x, y) => y.s - x.s), axes = top.slice(0, 12).map(o => o.v);
+  for (let i = 0; i < Math.min(4, top.length); i++) for (let j = i + 1; j < Math.min(4, top.length); j++) {   // l'axe d'extrusion est perpendiculaire aux grandes faces : produit vectoriel des normales dominantes
+    const a = top[i].v, b = top[j].v, c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...c);
+    if (l > 0.05) axes.push(c.map(x => x / l));
+  }
+  for (let A of axes) {
+    { let k = 0; for (let j = 1; j < 3; j++) if (Math.abs(A[j]) > Math.abs(A[k]) + 1e-6) k = j; if (A[k] < 0) A = A.map(x => -x); }   // sens d'axe fixé : mêmes noms de bouts pour des pièces identiques
+    let cote = 0, cap = 0; const capT = [];
+    for (const q of T) { const d = q.n[0] * A[0] + q.n[1] * A[1] + q.n[2] * A[2]; if (Math.abs(d) < 0.02) cote += q.s; else if (d > 0.98) { cap += q.s; capT.push(q); } else if (d < -0.98) cap += q.s; }
+    if ((cote + cap) < 0.985 * tot || cap < 1e-6 || !capT.length) continue;   // toutes les faces doivent être parallèles ou perpendiculaires à l'axe
+    // base du plan du profil
+    const a0 = Math.abs(A[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+    let u = [A[1] * a0[2] - A[2] * a0[1], A[2] * a0[0] - A[0] * a0[2], A[0] * a0[1] - A[1] * a0[0]]; const lu = Math.hypot(...u); u = u.map(x => x / lu);
+    const w = [A[1] * u[2] - A[2] * u[1], A[2] * u[0] - A[0] * u[2], A[0] * u[1] - A[1] * u[0]];
+    const arete = new Map(); let S = 0;
+    for (const q of capT) { S += q.s; for (const [x, y] of [[q.a, q.b], [q.b, q.c], [q.c, q.a]]) { const k = x < y ? x + '_' + y : y + '_' + x; arete.set(k, (arete.get(k) || 0) + 1); } }
+    let per = 0; const pts = new Set(), bord = [];
+    for (const [k, nb] of arete) if (nb === 1) { const [x, y] = k.split('_').map(Number); per += Math.hypot(V[x][0] - V[y][0], V[x][1] - V[y][1], V[x][2] - V[y][2]); pts.add(x); pts.add(y); bord.push([x, y]); }
+    const pl = i => [V[i][0] * u[0] + V[i][1] * u[1] + V[i][2] * u[2], V[i][0] * w[0] + V[i][1] * w[1] + V[i][2] * w[2]];
+    const cor = correctionArcs(bord, pl); per += cor.dP; S += cor.dS;
+    const demi = per / 2, disc = demi * demi - 4 * S; if (disc < 0) continue;
+    const ep = (demi - Math.sqrt(disc)) / 2, Lm = S / ep;
+    // encombrement du profil et de l'extrusion
+    let x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18, z0 = 1e18, z1 = -1e18;
+    for (const i of pts) { const p = V[i], x = p[0] * u[0] + p[1] * u[1] + p[2] * u[2], y = p[0] * w[0] + p[1] * w[1] + p[2] * w[2]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    for (const p of V) { const z = p[0] * A[0] + p[1] * A[1] + p[2] * A[2]; z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+    const corde = Math.max(x1 - x0, y1 - y0), mini = Math.min(x1 - x0, y1 - y0);
+    // bande fine, nettement plus longue que sa corde, avec une part notable de faces courbes
+    let courbe = 0; for (const q of T) { const d = q.n[0] * A[0] + q.n[1] * A[1] + q.n[2] * A[2]; if (Math.abs(d) >= 0.02) continue; const nu = q.n[0] * u[0] + q.n[1] * u[1] + q.n[2] * u[2], nw = q.n[0] * w[0] + q.n[1] * w[1] + q.n[2] * w[2]; if (Math.abs(nu) > 0.05 && Math.abs(nw) > 0.05) courbe += q.s; }
+    const epais = mini > 50;   // un panneau plat dépasse rarement 50 mm de haut : au-delà, un cintrage même faible est très probable → seuils assouplis
+    if (!(ep > 0.3 && ep <= 60 && ep < 0.5 * mini && Lm > (epais ? 1.0003 : 1.002) * corde && courbe > (epais ? 0.01 : 0.05) * cote)) continue;
+    if (!meilleur || cap > meilleur.cap) meilleur = { cap, dev: r1(Lm), larg: r1(z1 - z0), ep: r1(ep), corde: r1(corde), A, u, w, ...developpe(bord, pl) };   // arrondi au dixième : le maillage facetté fait perdre ~0,1 mm sur les arcs
+  }
+  return meilleur;
+}
+/** Dimensions de la pièce [Long, Larg, Ép] : boîte orientée ; pour un panneau cintré, longueur développée à plat (propriété .cintre : détail). */
+const cintreDe = b => b._cin !== undefined ? b._cin : (b._cin = depliageCintre(b.P, b.idx));   // analyse mise en cache sur le corps 3D
+function dimsPiece(P, N, idx) {
+  const c = idx && depliageCintre(P, idx);
+  if (c) { const d = [c.dev, c.larg, c.ep].sort((a, b) => b - a); d.cintre = c; return d; }
+  return dimsOBB(P, N);
+}
+const noteCintre = (nom, dims) => dims.cintre ? `« ${nom} » : panneau cintré, déplié à plat : ${fmtc(dims.cintre.dev, 1)} × ${fmtc(dims.cintre.larg, 1)} mm, épaisseur ${fmtc(dims.cintre.ep, 1)} mm (longueur développée sur la fibre neutre, au lieu de ${fmtc(dims.cintre.corde, 1)} mm de corde).` : '';
+
 /* --- règles de l'atelier : classement des matières, sous-ensembles, majorations --- */
 const CHANTS = ['chants', 'chant'], PLACAGES = ['placage'];
 const PANNEAUX = ['MDF', 'MDF Hydrofuge', 'Aggloméré', 'Aggloméré replaqué', 'Mélaminé', 'Méla chêne', 'Méla noyer', 'CP peuplier', 'CP bouleau', 'CP okoumé', 'CP replaqué', 'OSB', 'Trois-plis chêne', '3 plis', 'CP', 'Panneau', 'Stratifié', 'Multiplis', 'HDF', 'Médium'];
@@ -2162,7 +2289,7 @@ async function lireFBX(buf, nomFichier) {
     let anc = []; for (let q = m.parent && modeles.get(m.parent), n = 0; q && n++ < 50; q = q.parent && modeles.get(q.parent)) anc.unshift(q);
     anc = anc.slice(1);
     const nomPiece = reparerNom(/^(mesh|geometry|object|solid|body)[\s_.-]*\d*$/i.test(m.nom) && anc.length ? anc.pop().nom : m.nom);
-    const dims = dimsOBB(P, N);
+    const dims = dimsPiece(P, N, idx); if (dims.cintre) avert.push(noteCintre(nomPiece, dims));
     if (dims[2] < 0.5) { plats.push(nomPiece); continue; }   // surface sans épaisseur : pas une pièce
     let se, court, label = '';
     const pf = prefixe(nomPiece);
@@ -2230,7 +2357,7 @@ async function lireSKP(buf, nomFichier) {
       const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
       N[t] = uy * vz - uz * vy; N[t + 1] = uz * vx - ux * vz; N[t + 2] = ux * vy - uy * vx;
     }
-    const nomPiece = e.chemin[e.chemin.length - 1].trim() || 'Pièce', dims = dimsOBB(P, N);
+    const nomPiece = e.chemin[e.chemin.length - 1].trim() || 'Pièce', dims = dimsPiece(P, N, idx); if (dims.cintre) avert.push(noteCintre(nomPiece, dims));
     if (dims[2] < 0.5) { plats.push(nomPiece); continue; }
     let se, label = '';
     if (e.chemin.length >= 2) {
@@ -2283,7 +2410,7 @@ async function lireSC(buf, nomFichier) {
   for (const m of pv.meshes) {
     if (caches.has(m.name)) { masques.push(m.name); continue; }
     const { P, N, idx } = lireMaillage(blob, m, echelle);
-    const dims = dimsOBB(P, N);
+    const dims = dimsPiece(P, N, idx); if (dims.cintre) avert.push(noteCintre(m.name, dims));
     let se, court, label = '';
     const pf = prefixe(m.name);
     if (pf) [se, court] = pf;
@@ -4881,12 +5008,12 @@ const GLV = (() => {
   let pf, pl, po;
   const dx = !!gl.getExtension('OES_standard_derivatives');
   try {
-    pf = prog(`precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec2 aHS; attribute vec3 aQ; ${COMMUN} uniform float uHi; varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN;
+    pf = prog(`precision highp float; attribute vec3 aP; attribute vec3 aN; attribute vec2 aHS; attribute vec3 aQ; attribute float aU; varying float vU; ${COMMUN} uniform float uHi; varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN;
       vec3 hsl(float h, float s, float l) { float a = s * min(l, 1. - l); vec3 k = mod(vec3(0., 8., 4.) + h / 30., 12.); return l - a * max(vec3(-1.), min(min(k - 3., 9. - k), vec3(1.))); }
-      void main() { vP = aP; vQ = aQ; vN = aN; vec3 v = uM * aP; float d = uD + v.z; gl_Position = uD > 0. ? vec4(v.xy * uS * uD + uPan * d, prof(v.z) * d, d) : vec4(v.xy * uS + uPan, v.z / (uR * 1.3), 1.);   // w = distance caméra : interpolation perspective correcte
+      void main() { vP = aP; vQ = aQ; vU = aU; vN = aN; vec3 v = uM * aP; float d = uD + v.z; gl_Position = uD > 0. ? vec4(v.xy * uS * uD + uPan * d, prof(v.z) * d, d) : vec4(v.xy * uS + uPan, v.z / (uR * 1.3), 1.);   // w = distance caméra : interpolation perspective correcte
         vec3 n = uM * aN; float sh = abs(dot(n, vec3(-.4, .6, -.7))) / .95; vC = uHi > 2.5 ? vec3((66. + 30. * min(1., sh)) / 100.) : uHi > 1.5 ? vec3((38. + 26. * min(1., sh)) / 100.) : uHi < -1.5 ? vec3((27. + 25. * min(1., sh)) / 100.) : uHi > .5 ? hsl(aHS.x, 1., (56. + 30. * min(1., sh)) / 100.) : uHi < -.5 ? hsl(aHS.x, aHS.y * .3, (30. + 30. * min(1., sh)) / 100.) : hsl(aHS.x, aHS.y, (36. + 36. * min(1., sh)) / 100.); }`,
       `${dx ? '#extension GL_OES_standard_derivatives : enable\n' : ''}#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif
-      varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; uniform float uSp; uniform float uFil; uniform float uAl;
+      varying vec3 vC; varying vec3 vP; varying vec3 vQ; varying vec3 vN; varying float vU; uniform float uSp; uniform float uFil; uniform float uAl;
       void main() { vec3 c = vC;
         float mq = uFil > .5 ? length(vQ) : 0.;
         float wd = clamp(mq - 1., 0., 1.);   // part de « bout de bois » : 0 = filets (fil long), 1 = points ; entre les deux = fondu sur les faces courbes
@@ -4900,9 +5027,14 @@ const GLV = (() => {
           c = mix(c, vec3(1.), .6 * dm * smoothstep(1.02, 1.5, mq));
         }
         if (mq > .5 && mq < 1.98) {   // face longue : filets blancs fins et serrés, parallèles au sens du fil, légèrement ondulés
-          vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s;
-          vec3 al = normalize(cross(normalize(vN), qn)); float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
-          s += .13 * sin(dot(vP, al) / (uSp * 9.) + ph) + .04 * sin(dot(vP, al) / (uSp * 3.2) + 1.7 * ph);
+          vec3 qn = vQ / mq; float s = dot(vP, qn) / uSp, s0 = s, along;
+          vec3 al = normalize(cross(normalize(vN), qn)); along = dot(vP, al);
+          if (vU > -1e4) {   // panneau cintré : fil suivant la paroi courbe ; vU = distance développée le long de la paroi
+            if (mq < .9) { s = vU / uSp; along = dot(vP, qn); } else along = vU;   // mq < .9 : fil en travers (lignes parallèles à l'axe, rangées le long de la courbe)
+            s0 = s;
+          }
+          float ph = 6.2831 * fract(sin(floor(s) * 12.9898) * 43758.5453);
+          s += .13 * sin(along / (uSp * 9.) + ph) + .04 * sin(along / (uSp * 3.2) + 1.7 * ph);
           float d = min(fract(s), 1. - fract(s));
           float fw = ${dx ? 'fwidth(s0)' : '.03'}, aa = fw * .8, amp = 1. - smoothstep(.5, .8, fw);   // estompés quand ils deviendraient trop serrés à l'écran
           float hw = max(.022, fw * .6), li = 1. - smoothstep(hw - aa, hw + aa + .001, d);   // épaisseur d'au moins ~1 px à l'écran
@@ -4943,21 +5075,32 @@ const GLV = (() => {
     }
     b._rep = r; return r;
   }
+  /** Triangle appartenant à une tranche (bout du panneau cintré, où l'on pose les chants) : pas de fil dessus, comme sur un panneau plat. */
+  const tranche = (cin, b, t) => cin.fins.some(f => [0, 1, 2].every(k => { const i = b.idx[t + k] * 3, x = b.P[i] * cin.u[0] + b.P[i + 1] * cin.u[1] + b.P[i + 2] * cin.u[2], y = b.P[i] * cin.w[0] + b.P[i + 1] * cin.w[1] + b.P[i + 2] * cin.w[2], dx = f[2] - f[0], dy = f[3] - f[1], l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((x - f[0]) * dx + (y - f[1]) * dy) / l2)); return Math.hypot(f[0] + u * dx - x, f[1] + u * dy - y) < 0.3; }));
+  const udDev = (cin, b, i) => {   // distance développée du sommet i (le long de la paroi, depuis un bout)
+    const x = b.P[i * 3] * cin.u[0] + b.P[i * 3 + 1] * cin.u[1] + b.P[i * 3 + 2] * cin.u[2], y = b.P[i * 3] * cin.w[0] + b.P[i * 3 + 1] * cin.w[1] + b.P[i * 3 + 2] * cin.w[2];
+    const v = cin.ud.get(`${Math.round(x * 100)},${Math.round(y * 100)}`); if (v !== undefined) return v;
+    let mn = Infinity, r = 0;   // sommet intermédiaire (non présent sur le contour du profil) : projeté sur la paroi la plus proche, distance interpolée
+    for (const g of cin.udSegs) { const dx = g[3] - g[0], dy = g[4] - g[1], l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - g[0]) * dx + (y - g[1]) * dy) / l2)), d = (g[0] + t * dx - x) ** 2 + (g[1] + t * dy - y) ** 2; if (d < mn) { mn = d; r = g[2] + t * (g[5] - g[2]); } }
+    return r;
+  };
   let GV = 4;   // faces courbes du massif : 0 = rien, 1 = filets partout, 2 = fondu filets → points, 3 = points partout, 4 = fondu tardif
   function construire() {
     const c = S.vueBox.c, F = [], L = [], lmat = matListe(); rgF = []; rgL = [];
     for (const b of S.vue) {
-      if (corpsMasque(b)) { rgF.push([F.length / 11, 0]); rgL.push([L.length / 8, 0]); continue; }
-      const d0 = F.length / 11, l0 = L.length / 8, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), ga = rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
-      const q = ga ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; return v.map(x => x / l); })() : [0, 0, 0];
-      const massif = !!(ga && lgm && classeDeMat(lgm.mat) === 'massif');
+      if (corpsMasque(b)) { rgF.push([F.length / 12, 0]); rgL.push([L.length / 8, 0]); continue; }
+      const d0 = F.length / 12, l0 = L.length / 8, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), cin = gk ? cintreDe(b) : null, ga = cin ? cin.A : rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
+      const q = ga && !cin ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; return v.map(x => x / l); })() : [0, 0, 0];
+      const massif = !!(ga && !cin && lgm && classeDeMat(lgm.mat) === 'massif');
       const bs = couleurCorps(b, lmat), hs = Math.min(0.7, bs.s), P = i => [b.P[i * 3] - c[0], b.P[i * 3 + 1] - c[1], b.P[i * 3 + 2] - c[2]];
       for (let t = 0; t + 2 < b.idx.length; t += 3) {
         const A = P(b.idx[t]), B = P(b.idx[t + 1]), C = P(b.idx[t + 2]), u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
         let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const ln = Math.hypot(...n) || 1; n = n.map(x => x / ln);
-        let gq = [0, 0, 0];
+        let gq = [0, 0, 0], gU = null;
         const gqv = [null, null, null];
-        if (ga) {
+        if (ga && cin) {   // panneau cintré : le fil suit toute la paroi courbe (long : filets le long de la courbe, rangés selon l'axe ; travers : filets parallèles à l'axe, rangés le long de la courbe)
+          if (cin.ud && Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]) < 0.3 && !tranche(cin, b, t)) { gq = gk === 'L' ? ga : ga.map(x => x * 0.75); gU = [0, 1, 2].map(k => udDev(cin, b, b.idx[t + k])); }
+        } else if (ga) {
           const dg = Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]);
           if (massif) {   // massif : filets sur les faces longues, petits points sur les faces de bout de bois ; sur les faces courbes, fondu de l'un à l'autre (variante GV)
             if (dg > 0.95) gq = [2, 0, 0];
@@ -4973,16 +5116,16 @@ const GLV = (() => {
             }
           } else if (Math.abs(n[0] * rp.t[0] + n[1] * rp.t[1] + n[2] * rp.t[2]) > 0.95) gq = q;
         }
-        [A, B, C].forEach((V, k) => { const m = b.nsm ? [b.nsm[t * 3 + k * 3], b.nsm[t * 3 + k * 3 + 1], b.nsm[t * 3 + k * 3 + 2]] : n; const g = gqv[k] || gq; F.push(V[0], V[1], V[2], m[0], m[1], m[2], bs.h, hs, g[0], g[1], g[2]); });
+        [A, B, C].forEach((V, k) => { const m = b.nsm ? [b.nsm[t * 3 + k * 3], b.nsm[t * 3 + k * 3 + 1], b.nsm[t * 3 + k * 3 + 2]] : n; const g = gqv[k] || gq; F.push(V[0], V[1], V[2], m[0], m[1], m[2], bs.h, hs, g[0], g[1], g[2], gU ? gU[k] : -1e5); });
         const v = b.vif ? b.vif[t / 3] : [true, true, true], V3 = [A, B, C];
         for (let k = 0; k < 3; k++) if (v[k]) {
           const p = V3[k], q = V3[(k + 1) % 3];
           for (const [e, s] of [[0, -1], [0, 1], [1, -1], [0, 1], [1, 1], [1, -1]]) L.push(p[0], p[1], p[2], q[0], q[1], q[2], e, s);
         }
       }
-      rgF.push([d0, F.length / 11 - d0]); rgL.push([l0, L.length / 8 - l0]);
+      rgF.push([d0, F.length / 12 - d0]); rgL.push([l0, L.length / 8 - l0]);
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, bufF); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(F), gl.STATIC_DRAW); nF = F.length / 11;
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufF); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(F), gl.STATIC_DRAW); nF = F.length / 12;
     gl.bindBuffer(gl.ARRAY_BUFFER, bufL); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.STATIC_DRAW); nL = L.length / 8;
   }
   const attr = (p, nom, taille, stride, off) => { const l = gl.getAttribLocation(p, nom); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, taille, gl.FLOAT, false, stride * 4, off * 4); };
@@ -4997,6 +5140,7 @@ const GLV = (() => {
     rep: repere, overlay, gv(v) { GV = v; sig = null; },
     dessiner(W, H, dpr, ech, D) {
       const cle = S.vue.length + ':' + S.vue.reduce((s, b) => s + b.idx.length, 0) + ':' + seToutes().join(',') + ':' + VUE.coul + (VUE.coul === 'mat' ? matListe().join(',') + S.vue.map(matCorps).join('') : '') + ':' + [...GRAIN3D].join(';') + ':' + (S.fiche ? S.fiche.lignes.map(l => (l.fil || '') + (l.off ? '!' : '') + (l.sousOff || []).join('.')).join('') : '');
+      if (this.vue !== S.vue) { VUE.iso = -1; VUE.sel = -1; VUE.hf = null; }   // nouvelle scène : plus de pièce isolée ni sélectionnée
       if (sig !== cle || this.vue !== S.vue) { construire(); sig = cle; this.vue = S.vue; }
       gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
@@ -5004,9 +5148,9 @@ const GLV = (() => {
       const M = new Float32Array([ca, sa * sp, sa * cp, -sa, ca * sp, ca * cp, 0, cp, -sp]);   // colonnes : même projection que le rendu logiciel
       const S2 = ech * dpr, uS = [S2 / (W / 2), S2 / (H / 2)], uPan = [VUE.pan[0] * dpr / (W / 2), -VUE.pan[1] * dpr / (H / 2)], R = S.vueBox.r;
       gl.useProgram(pf); gl.uniformMatrix3fv(uf('uM'), false, M); gl.uniform2fv(uf('uS'), uS); gl.uniform2fv(uf('uPan'), uPan); gl.uniform1f(uf('uR'), R); gl.uniform1f(uf('uD'), D || 0); gl.uniform1f(uf('uSp'), Math.min(R / 70, 12)); gl.uniform1f(uf('uFil'), VUE.fil === false ? 0 : 1);
-      const iso = VUE.ed && VUE.iso >= 0 && rgF[VUE.iso] ? VUE.iso : -1, plages = (rg, garde) => rg.map((r, i) => [i, r]).filter(([i, r]) => r[1] && garde(i));
+      const iso = VUE.ed && VUE.iso >= 0 && rgF[VUE.iso] && rgF[VUE.iso][1] ? VUE.iso : -1, plages = (rg, garde) => rg.map((r, i) => [i, r]).filter(([i, r]) => r[1] && garde(i));
       const pF = (liste, al) => { gl.uniform1f(uf('uAl'), al); for (const [, r] of liste) gl.drawArrays(gl.TRIANGLES, r[0], r[1]); };
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 11, 0); attr(pf, 'aN', 3, 11, 3); attr(pf, 'aHS', 2, 11, 6); attr(pf, 'aQ', 3, 11, 8); const hiBase = VUE.ed ? -2 : VUE.hi && VUE.hi.size ? -1 : 0; gl.uniform1f(uf('uHi'), hiBase);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 12, 0); attr(pf, 'aN', 3, 12, 3); attr(pf, 'aHS', 2, 12, 6); attr(pf, 'aQ', 3, 12, 8); attr(pf, 'aU', 1, 12, 11); const hiBase = VUE.ed ? -2 : VUE.hi && VUE.hi.size ? -1 : 0; gl.uniform1f(uf('uHi'), hiBase);
       if (iso < 0) pF([[0, [0, nF]]], 1); else { gl.uniform1f(uf('uHi'), 3); pF(plages(rgF, i => i === iso), 1); gl.uniform1f(uf('uHi'), -2); }   // pièce isolée : seule opaque, les autres passent en fantôme plus bas
       if (iso < 0 && VUE.hi && VUE.hi.size) {   // corps survolés dans le calepinage : redessinés plus vifs, par-dessus
         gl.uniform1f(uf('uHi'), VUE.ed ? 2 : 1); gl.depthFunc(gl.LEQUAL);
@@ -5022,7 +5166,7 @@ const GLV = (() => {
         gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
         if (iso >= 0) {   // autres pièces : fantômes translucides (faces puis arêtes)
           gl.enable(gl.POLYGON_OFFSET_FILL); gl.useProgram(pf);
-          gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 11, 0); attr(pf, 'aN', 3, 11, 3); attr(pf, 'aHS', 2, 11, 6); attr(pf, 'aQ', 3, 11, 8); gl.uniform1f(uf('uHi'), -2);
+          gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 12, 0); attr(pf, 'aN', 3, 12, 3); attr(pf, 'aHS', 2, 12, 6); attr(pf, 'aQ', 3, 12, 8); attr(pf, 'aU', 1, 12, 11); gl.uniform1f(uf('uHi'), -2);
           pF(plages(rgF, i => i !== iso), 0.055); gl.disable(gl.POLYGON_OFFSET_FILL);
           gl.useProgram(pl); gl.uniform1f(ul('uA'), 0.07); gl.bindBuffer(gl.ARRAY_BUFFER, bufL); attr(pl, 'aA', 3, 8, 0); attr(pl, 'aB', 3, 8, 3); attr(pl, 'aE', 2, 8, 6);
           for (const [, r] of plages(rgL, i => i !== iso)) gl.drawArrays(gl.TRIANGLES, r[0], r[1]);
@@ -5083,6 +5227,20 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   function faces(b) {
     if (b._cf) return b._cf;
     const cf = { cAv: [], cAr: [], cG: [], cD: [] }, tk = new Map(), rp = GLV.rep(b); b._cf = cf; b._cft = tk; b._cfa = []; b._cfat = new Map();
+    const cin = cintreDe(b);
+    if (cin) {   // panneau cintré : seuls les deux bouts (les « montants ») portent un chant ; les parois courbes et les rives de la courbe ne sont ni survolées ni éditables
+      if (cin.fins) {
+        const A = cin.A, u = cin.u, w = cin.w, P = b.P, proj = i => [P[i * 3] * u[0] + P[i * 3 + 1] * u[1] + P[i * 3 + 2] * u[2], P[i * 3] * w[0] + P[i * 3 + 1] * w[1] + P[i * 3 + 2] * w[2]];
+        const sur = (q, f) => { const dx = f[2] - f[0], dy = f[3] - f[1], l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((q[0] - f[0]) * dx + (q[1] - f[1]) * dy) / l2)); return Math.hypot(q[0] - f[0] - t * dx, q[1] - f[1] - t * dy) < 0.06; };
+        for (let t = 0; t + 2 < b.idx.length; t += 3) {
+          const a = b.idx[t], bb = b.idx[t + 1], c = b.idx[t + 2], pa = [P[a * 3], P[a * 3 + 1], P[a * 3 + 2]], ub = [P[bb * 3] - pa[0], P[bb * 3 + 1] - pa[1], P[bb * 3 + 2] - pa[2]], wc = [P[c * 3] - pa[0], P[c * 3 + 1] - pa[1], P[c * 3 + 2] - pa[2]];
+          const n = [ub[1] * wc[2] - ub[2] * wc[1], ub[2] * wc[0] - ub[0] * wc[2], ub[0] * wc[1] - ub[1] * wc[0]], ln = Math.hypot(...n); if (ln < 1e-9 || Math.abs((n[0] * A[0] + n[1] * A[1] + n[2] * A[2]) / ln) > 0.02) continue;
+          const qs = [a, bb, c].map(proj);
+          for (let i = 0; i < 2; i++) if (qs.every(q => sur(q, cin.fins[i]))) { const k = i ? 'cD' : 'cG'; cf[k].push(t); tk.set(t, k); break; }
+        }
+      }
+      return cf;
+    }
     if (!rp) return cf;
     const canon = v => { let k = 0; for (let i = 1; i < 3; i++) if (Math.abs(v[i]) > Math.abs(v[k]) + 1e-6) k = i; return v[k] < 0 ? v.map(x => -x) : v; };
     rp.L = canon(rp.L); rp.W = canon(rp.W);   // sens d'axe fixé dans l'espace : la même tranche d'une pièce identique porte le même nom (avant, arrière, gauche, droite)
