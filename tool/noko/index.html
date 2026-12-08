@@ -802,9 +802,9 @@ svg.plan text.d { fill: var(--ink); opacity: .8; font-family: var(--mono); }
 
 /* ------------------------------------------------------------ téléphone : tout est plus grand, les tableaux deviennent des fiches */
 /* fond : dégradé + grain fondus ENSEMBLE (background-blend-mode) dans une seule couche fixe rastérisée une fois ; plus aucun mode de fusion sur le contenu qui défile */
-body { background-image: none; background-attachment: scroll; --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncG type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncB type='linear' slope='1.15' intercept='-.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --halo: none; }
+body { background-image: none; background-attachment: scroll; --film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncG type='linear' slope='1.15' intercept='-.075'/%3E%3CfeFuncB type='linear' slope='1.15' intercept='-.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --halo: none; }
 body::before { content: none; }
-body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; transform: translateZ(0); background-image: var(--grain), var(--halo), var(--bg-glow); background-size: 320px, auto, auto, auto, auto, auto, auto; background-blend-mode: overlay, normal, normal, normal, normal, normal, normal; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; transform: translateZ(0); background-image: var(--film), var(--halo), var(--bg-glow); background-size: 320px, auto, auto, auto, auto, auto, auto; background-blend-mode: overlay, normal, normal, normal, normal, normal, normal; }
 @media (max-width: 700px) {   /* mobile : halo rouge élargi en haut à droite */
   body { --halo: radial-gradient(900px 820px at 100% 0%, rgba(230,57,70,.45), transparent 72%); }
 }
@@ -5089,7 +5089,7 @@ const GLV = (() => {
     const c = S.vueBox.c, F = [], L = [], lmat = matListe(); rgF = []; rgL = [];
     for (const b of S.vue) {
       if (corpsMasque(b)) { rgF.push([F.length / 12, 0]); rgL.push([L.length / 8, 0]); continue; }
-      const d0 = F.length / 12, l0 = L.length / 8, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), cin = gk ? cintreDe(b) : null, ga = cin ? cin.A : rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
+      const d0 = F.length / 12, l0 = L.length / 8, rp = repere(b), lgm = ligneDeCorps(b), gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom)), cin = gk ? cintreDe(b) : null, gkc = cin ? ((gk === 'L') === (cin.dev >= cin.larg) ? 'L' : 'W') : gk,   /* le fil « long » suit la plus grande dimension de la pièce : courbe développée ou axe d'extrusion */ ga = cin ? cin.A : rp && gk ? (gk === 'L' ? rp.L : rp.W) : null;
       const q = ga && !cin ? (() => { const t = rp.t, v = [t[1] * ga[2] - t[2] * ga[1], t[2] * ga[0] - t[0] * ga[2], t[0] * ga[1] - t[1] * ga[0]], l = Math.hypot(...v) || 1; return v.map(x => x / l); })() : [0, 0, 0];
       const massif = !!(ga && !cin && lgm && classeDeMat(lgm.mat) === 'massif');
       const bs = couleurCorps(b, lmat), hs = Math.min(0.7, bs.s), P = i => [b.P[i * 3] - c[0], b.P[i * 3 + 1] - c[1], b.P[i * 3 + 2] - c[2]];
@@ -5099,7 +5099,7 @@ const GLV = (() => {
         let gq = [0, 0, 0], gU = null;
         const gqv = [null, null, null];
         if (ga && cin) {   // panneau cintré : le fil suit toute la paroi courbe (long : filets le long de la courbe, rangés selon l'axe ; travers : filets parallèles à l'axe, rangés le long de la courbe)
-          if (cin.ud && Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]) < 0.3 && !tranche(cin, b, t)) { gq = gk === 'L' ? ga : ga.map(x => x * 0.75); gU = [0, 1, 2].map(k => udDev(cin, b, b.idx[t + k])); }
+          if (cin.ud && Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]) < 0.3 && !tranche(cin, b, t)) { gq = gkc === 'L' ? ga : ga.map(x => x * 0.75); gU = [0, 1, 2].map(k => udDev(cin, b, b.idx[t + k])); }
         } else if (ga) {
           const dg = Math.abs(n[0] * ga[0] + n[1] * ga[1] + n[2] * ga[2]);
           if (massif) {   // massif : filets sur les faces longues, petits points sur les faces de bout de bois ; sur les faces courbes, fondu de l'un à l'autre (variante GV)
