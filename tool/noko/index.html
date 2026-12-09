@@ -1709,7 +1709,12 @@ function depliageCintre(P, idx) {
     for (const p of V) { const z = p[0] * A[0] + p[1] * A[1] + p[2] * A[2]; z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
     const corde = Math.max(x1 - x0, y1 - y0), mini = Math.min(x1 - x0, y1 - y0);
     // bande fine, nettement plus longue que sa corde, avec une part notable de faces courbes
-    let courbe = 0; for (const q of T) { const d = q.n[0] * A[0] + q.n[1] * A[1] + q.n[2] * A[2]; if (Math.abs(d) >= 0.02) continue; const nu = q.n[0] * u[0] + q.n[1] * u[1] + q.n[2] * u[2], nw = q.n[0] * w[0] + q.n[1] * w[1] + q.n[2] * w[2]; if (Math.abs(nu) > 0.05 && Math.abs(nw) > 0.05) courbe += q.s; }
+    // faces courbes : une face latérale est courbe si sa normale (dans le plan du profil) s'écarte de l'orientation dominante, à un multiple de 90° près.
+    // (un panneau plat simplement incliné autour de l'axe d'extrusion a des normales obliques par rapport à u et w, mais toutes alignées sur son orientation : il n'est PAS courbe)
+    const lat = []; for (const q of T) { const d = q.n[0] * A[0] + q.n[1] * A[1] + q.n[2] * A[2]; if (Math.abs(d) >= 0.02) continue; lat.push({ s: q.s, th: Math.atan2(q.n[0] * w[0] + q.n[1] * w[1] + q.n[2] * w[2], q.n[0] * u[0] + q.n[1] * u[1] + q.n[2] * u[2]) * 180 / Math.PI }); }
+    const dev90 = (a, r) => { let x = ((a - r) % 90 + 90) % 90; return x > 45 ? x - 90 : x; };
+    let th0 = 0, smax = -1; for (const f of lat) if (f.s > smax) { smax = f.s; th0 = f.th; }
+    let courbe = 0; for (const f of lat) if (Math.abs(dev90(f.th, th0)) > 1.5) courbe += f.s;
     const epais = mini > 50;   // un panneau plat dépasse rarement 50 mm de haut : au-delà, un cintrage même faible est très probable → seuils assouplis
     if (!(ep > 0.3 && ep <= 60 && ep < 0.5 * mini && Lm > (epais ? 1.0003 : 1.002) * corde && courbe > (epais ? 0.01 : 0.05) * cote)) continue;
     if (!meilleur || cap > meilleur.cap) meilleur = { cap, dev: r1(Lm), larg: r1(z1 - z0), ep: r1(ep), corde: r1(corde), A, u, w, ...developpe(bord, pl) };   // arrondi au dixième : le maillage facetté fait perdre ~0,1 mm sur les arcs
