@@ -599,9 +599,22 @@ table.ventil td { padding: 3px 0; border-top: 1px solid var(--line); }
 .vue-opts button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: transparent; color: #fff; border-radius: 0; cursor: pointer; opacity: .9; }
 .vue-opts button:hover { opacity: 1; background: transparent; }
 .vue-opts svg { width: 20px; height: 20px; }
-.vue-opts button { position: relative; }
+.vue-opts button { position: relative; } .vue-opts { align-items: center; }
+.vue-items { display: flex; gap: 8px; max-width: 0; overflow: hidden; padding: 2px 0; margin-right: -8px; transition: max-width .4s cubic-bezier(.3,.9,.3,1), margin .4s; }
+.vue-opts.ouvert .vue-items { max-width: var(--w, 260px); margin-right: 0; }
+/* boutons retirés de l'interface mais gardés dans le code : caméra iso/perspective (perspective, focale 65 mm, en permanence), sens du fil et arêtes (toujours visibles) */
+#vue-persp, #vue-fil, #vue-contour, #vue-menu { display: none !important; }
+.vue-opts .vue-items button { opacity: 0; transform: translateX(calc((var(--i, 0) + 1) * 42px)) scale(.5); pointer-events: none; transition: transform .4s cubic-bezier(.3,.9,.3,1), opacity .25s, background .25s, color .25s; }   /* chaque bouton glisse depuis le menu, tous en même temps : pas de décalage */
+.vue-opts.ouvert .vue-items button { opacity: .9; transform: none; pointer-events: auto; }
+.vue-opts.ouvert .vue-items button[aria-pressed="true"] { opacity: 1; }
+.vue-tip { position: absolute; right: 0; bottom: calc(100% + 8px); max-width: min(420px, calc(100vw - 48px)); padding: 5px 4px; color: #fff; font-size: 12.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.vue-tip.on { opacity: 1; transform: none; } :root[data-theme="light"] .vue-tip { color: #0f2038; }
+.vue-menu svg line { transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.3,.8,.3,1), opacity .2s; }
+.vue-menu[aria-expanded="true"] .m1 { transform: translateY(5px) rotate(45deg); } .vue-menu[aria-expanded="true"] .m2 { opacity: 0; transform: scaleX(.2); } .vue-menu[aria-expanded="true"] .m3 { transform: translateY(-5px) rotate(-45deg); }
+.vue-menu[aria-expanded="true"] { background: rgba(255,255,255,.16); } :root[data-theme="light"] .vue-menu[aria-expanded="true"] { background: rgba(15,32,56,.12); }
+@media (prefers-reduced-motion: reduce) { .vue-items, .vue-opts .vue-items button, .vue-menu svg line { transition: none !important; } }
 .vue-ed-bar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 6px 8px 6px 14px; border-radius: 999px; background: rgba(12,22,40,.78); color: #fff; font-size: 12.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.vue-ed-bar[hidden] { display: none; } #vue-ed-txt:empty { display: none; } #card-vue.ed-on .legende { display: none !important; } #card-vue.ed-on > .hint { margin-top: auto; } .hint-i { display: none !important; } #card-vue.ed-on .hint-i { display: inline-flex !important; }
+.vue-ed-bar[hidden] { display: none; } #vue-ed-txt:empty { display: none; } #card-vue.ed-on .legende, #card-vue.iso-on .legende { display: none !important; } #card-vue.ed-on > .hint, #card-vue.iso-on > .hint { margin-top: auto; }
 .hint-ico { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; } .hi { display: inline-flex; align-items: center; gap: 7px; } .hint .hi svg { width: auto; height: 30px; vertical-align: 0; flex: none; color: rgba(255,255,255,.85); } .hint .hi svg.kb { height: 25px; } :root[data-theme="light"] #card-vue .hint .hi svg { color: #0f2038; } .hi i { font-style: normal; opacity: .6; margin: 0 -2px; } .vue-ed-bar { display: none !important; } @media (pointer: coarse) { .vue-ed-bar:not([hidden]) { display: flex !important; } } .vue-ed-bar button[aria-pressed="true"] { background: var(--accent, #e2434d); color: #fff; }
 #vue-ed-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vue-ed-bar button { flex: none; border: 0; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 600; background: #fff; color: #12213a; cursor: pointer; }
@@ -1162,7 +1175,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
       <h2>Aperçu 3D</h2>
       <canvas id="vue3d" aria-label="Aperçu 3D du projet"></canvas>
       <div id="vue-legende" class="legende"></div>
-      <div class="vue-opts"><button type="button" id="vue-leg" class="vue-leg vue-fil" aria-pressed="true" title="Masquer la légende" aria-label="Afficher / masquer la légende"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" id="vue-persp" class="vue-fil" aria-pressed="false" title="Vue isométrique (cliquer pour passer en perspective, focale 65 mm)" aria-label="Isométrique / perspective"><svg aria-hidden="true"><use href="#i-persp"/></svg></button><button type="button" id="vue-coul" aria-pressed="false" title="Couleurs par sous-ensemble (cliquer pour colorer par matière)" aria-label="Couleurs par sous-ensemble / par matière"><svg aria-hidden="true"><use href="#i-ensembles"/></svg></button><button type="button" id="vue-fil" class="vue-fil" aria-pressed="true" title="Masquer le sens du fil" aria-label="Afficher / masquer le sens du fil"><svg aria-hidden="true"><use href="#i-fil"/></svg></button><button type="button" id="vue-contour" class="vue-fil" aria-pressed="true" title="Masquer les arêtes noires" aria-label="Afficher / masquer les arêtes noires"><svg aria-hidden="true"><use href="#i-contour"/></svg></button><button type="button" id="vue-edit" class="vue-fil vue-edit" aria-pressed="false" title="Éditer les chants dans la vue 3D" aria-label="Éditer les chants dans la vue 3D"><svg aria-hidden="true"><use href="#i-chant"/></svg></button></div>
+      <div class="vue-opts"><div class="vue-items" id="vue-items"><button type="button" id="vue-leg" class="vue-leg vue-fil" aria-pressed="true" title="Légende" aria-label="Légende"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" id="vue-persp" class="vue-fil" aria-pressed="false" title="Vue isométrique (cliquer pour passer en perspective, focale 65 mm)" aria-label="Isométrique / perspective"><svg aria-hidden="true"><use href="#i-persp"/></svg></button><button type="button" id="vue-coul" aria-pressed="false" title="Sous-ensemble" aria-label="Sous-ensemble / matière"><svg aria-hidden="true"><use href="#i-ensembles"/></svg></button><button type="button" id="vue-fil" class="vue-fil" aria-pressed="true" title="Masquer le sens du fil" aria-label="Afficher / masquer le sens du fil"><svg aria-hidden="true"><use href="#i-fil"/></svg></button><button type="button" id="vue-contour" class="vue-fil" aria-pressed="true" title="Masquer les arêtes noires" aria-label="Afficher / masquer les arêtes noires"><svg aria-hidden="true"><use href="#i-contour"/></svg></button><button type="button" id="vue-edit" class="vue-fil vue-edit" aria-pressed="false" title="Éditeur de chants" aria-label="Éditeur de chants"><svg aria-hidden="true"><use href="#i-chant"/></svg></button></div><span id="vue-tip" class="vue-tip" role="status"></span><button type="button" id="vue-menu" class="vue-fil vue-menu" aria-expanded="false" aria-controls="vue-items" title="Options de la vue" aria-label="Options de la vue"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="m1" x1="5" y1="7" x2="19" y2="7"/><line class="m2" x1="5" y1="12" x2="19" y2="12"/><line class="m3" x1="5" y1="17" x2="19" y2="17"/></g></svg></button></div>
       <div id="vue-ed-bar" class="vue-ed-bar" hidden><span id="vue-ed-txt"></span><button type="button" id="vue-ed-iso"></button></div>
       <div id="vue-info" aria-live="polite"></div>
       <p class="hint hint-ico"><span class="hi" title="Clic gauche : tourner"><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-ms-l"/></svg><span>tourner</span></span><span class="hi" title="Clic droit : déplacer"><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-ms-r"/></svg><span>déplacer</span></span><span class="hi" title="Molette : zoom"><svg viewBox="0 0 30 30" aria-hidden="true"><use href="#i-ms-m"/></svg><span>zoom</span></span><span class="hi" title="Double-clic : recentrer"><svg viewBox="0 0 40 30" aria-hidden="true"><use href="#i-ms-2"/></svg><span>recentrer</span></span><span class="hi hint-i" title="Double clic droit sur une pièce : isoler"><svg viewBox="0 0 40 30" aria-hidden="true"><use href="#i-ms-2r"/></svg><span id="vue-hint-i">isoler la pièce</span></span></p>
@@ -2909,7 +2922,7 @@ const EN_EXACT = {
   'Masquer le sens du fil': 'Hide grain direction', 'Afficher le sens du fil': 'Show grain direction', 'Afficher / masquer le sens du fil': 'Show / hide grain direction',
   'Clic gauche : tourner · clic droit : déplacer · molette : zoom · double-clic : recentrer': 'Left click: rotate · right click: pan · wheel: zoom · double-click: recenter',
   'Glisse pour tourner · pince pour zoomer · deux doigts pour déplacer · double tape : recentrer': 'Drag to rotate · pinch to zoom · two fingers to pan · double tap: recenter',
-  'Afficher la légende': 'Show legend',
+  'Légende': 'Legend', 'Éditeur de chants': 'Edge banding editor', 'Sous-ensemble': 'Subassembly', 'Matière': 'Material', 'Afficher la légende': 'Show legend',
   'Masquer la légende': 'Hide legend',
   'Afficher / masquer la légende': 'Show / hide legend',
   'Déplacer l\'aperçu': 'Move the preview',
@@ -3557,8 +3570,8 @@ function infoVue3D(l, pis) {
   const el = document.getElementById('vue-info'); if (!el) return;
   if (!l) { el.classList.remove('on'); return; }
   let t, ens, dim, ch = '';
-  if (pis.length) { const p = S.pieces[pis[0]]; t = [p.rep, p.nom].filter(Boolean).join(' · '); ens = libelleSE(p); dim = `${fr(p.L)} × ${fr(p.W)} × ${fr(p.ep, 1)} mm`; ch = chantsHTML(p); }
-  else { t = [l.rep, l.nom].filter(Boolean).join(' · '); ens = libelleSE({ se: l.se, selabel: l.selabel }); dim = l.mE !== null && l.mE !== undefined ? `${fr(l.mL)} × ${fr(l.mW)} × ${fr(l.mE, 1)} mm · massif` : ''; }
+  if (pis.length) { const p = S.pieces[pis[0]]; t = [p.rep, p.nom].filter(Boolean).join(' · '); ens = libelleSE(p); dim = `${fr(p.L)} × ${fr(p.W)} × ${fr(p.ep, 1)} mm${p.mat ? ' · ' + p.mat : ''}`; ch = chantsHTML(p); }
+  else { t = [l.rep, l.nom].filter(Boolean).join(' · '); ens = libelleSE({ se: l.se, selabel: l.selabel }); dim = l.mE !== null && l.mE !== undefined ? `${fr(l.mL)} × ${fr(l.mW)} × ${fr(l.mE, 1)} mm · ${l.mat || 'massif'}` : ''; }
   el.innerHTML = `<b>${esc(t)}</b><span>${esc(ens)}</span>${dim ? `<span>${esc(dim)}</span>` : ''}${ch}`;
   el.classList.add('on');
 }
@@ -5148,10 +5161,10 @@ const GLV = (() => {
       const M = new Float32Array([ca, sa * sp, sa * cp, -sa, ca * sp, ca * cp, 0, cp, -sp]);   // colonnes : même projection que le rendu logiciel
       const S2 = ech * dpr, uS = [S2 / (W / 2), S2 / (H / 2)], uPan = [VUE.pan[0] * dpr / (W / 2), -VUE.pan[1] * dpr / (H / 2)], R = S.vueBox.r;
       gl.useProgram(pf); gl.uniformMatrix3fv(uf('uM'), false, M); gl.uniform2fv(uf('uS'), uS); gl.uniform2fv(uf('uPan'), uPan); gl.uniform1f(uf('uR'), R); gl.uniform1f(uf('uD'), D || 0); gl.uniform1f(uf('uSp'), Math.min(R / 70, 12)); gl.uniform1f(uf('uFil'), VUE.fil === false ? 0 : 1);
-      const iso = VUE.ed && VUE.iso >= 0 && rgF[VUE.iso] && rgF[VUE.iso][1] ? VUE.iso : -1, plages = (rg, garde) => rg.map((r, i) => [i, r]).filter(([i, r]) => r[1] && garde(i));
+      const iso = VUE.iso >= 0 && rgF[VUE.iso] && rgF[VUE.iso][1] ? VUE.iso : -1, plages = (rg, garde) => rg.map((r, i) => [i, r]).filter(([i, r]) => r[1] && garde(i));
       const pF = (liste, al) => { gl.uniform1f(uf('uAl'), al); for (const [, r] of liste) gl.drawArrays(gl.TRIANGLES, r[0], r[1]); };
       gl.bindBuffer(gl.ARRAY_BUFFER, bufF); attr(pf, 'aP', 3, 12, 0); attr(pf, 'aN', 3, 12, 3); attr(pf, 'aHS', 2, 12, 6); attr(pf, 'aQ', 3, 12, 8); attr(pf, 'aU', 1, 12, 11); const hiBase = VUE.ed ? -2 : VUE.hi && VUE.hi.size ? -1 : 0; gl.uniform1f(uf('uHi'), hiBase);
-      if (iso < 0) pF([[0, [0, nF]]], 1); else { gl.uniform1f(uf('uHi'), 3); pF(plages(rgF, i => i === iso), 1); gl.uniform1f(uf('uHi'), -2); }   // pièce isolée : seule opaque, les autres passent en fantôme plus bas
+      if (iso < 0) pF([[0, [0, nF]]], 1); else { gl.uniform1f(uf('uHi'), VUE.ed ? 3 : hiBase); pF(plages(rgF, i => i === iso), 1); gl.uniform1f(uf('uHi'), -2); }   // pièce isolée : seule opaque, les autres passent en fantôme plus bas
       if (iso < 0 && VUE.hi && VUE.hi.size) {   // corps survolés dans le calepinage : redessinés plus vifs, par-dessus
         gl.uniform1f(uf('uHi'), VUE.ed ? 2 : 1); gl.depthFunc(gl.LEQUAL);
         for (const bi of VUE.hi) if (rgF[bi]) gl.drawArrays(gl.TRIANGLES, rgF[bi][0], rgF[bi][1]);
@@ -5159,10 +5172,10 @@ const GLV = (() => {
       }
       gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.useProgram(pl); gl.uniformMatrix3fv(ul('uM'), false, M); gl.uniform2fv(ul('uS'), uS); gl.uniform2fv(ul('uPan'), uPan); gl.uniform1f(ul('uR'), R); gl.uniform1f(ul('uD'), D || 0);
-      gl.uniform2fv(ul('uSz'), [W / 2, H / 2]); gl.uniform1f(ul('uW'), Math.max(1, dpr) * 1.1); gl.uniform1f(ul('uBias'), window.BIAIS ?? 0.001); gl.uniform1f(ul('uA'), 1);
+      gl.uniform2fv(ul('uSz'), [W / 2, H / 2]); gl.uniform1f(ul('uW'), Math.max(1, dpr) * 0.55); gl.uniform1f(ul('uBias'), window.BIAIS ?? 0.001); gl.uniform1f(ul('uA'), 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufL); attr(pl, 'aA', 3, 8, 0); attr(pl, 'aB', 3, 8, 3); attr(pl, 'aE', 2, 8, 6);
       if (VUE.contour === false) { /* arêtes masquées */ } else if (iso < 0) gl.drawArrays(gl.TRIANGLES, 0, nL); else for (const [, r] of plages(rgL, i => i === iso)) gl.drawArrays(gl.TRIANGLES, r[0], r[1]);
-      if (VUE.ed) {   // chants posés et chant survolé : à plat sur la tranche, par-dessus
+      if (VUE.ed || iso >= 0) {   // chants posés et chant survolé : à plat sur la tranche, par-dessus ; autres pièces en fantôme quand une pièce est isolée
         gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
         if (iso >= 0) {   // autres pièces : fantômes translucides (faces puis arêtes)
           gl.enable(gl.POLYGON_OFFSET_FILL); gl.useProgram(pf);
@@ -5270,8 +5283,9 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   const pieceDeCorps = b => { const l = b && ligneDeCorps(b); return l ? pieceDe(l) : null; };
   let appl = [], dernierHov = '';
   const majBarre = () => {
-    bt.setAttribute('aria-pressed', VUE.ed); card.classList.toggle('ed-on', VUE.ed); bar.hidden = !VUE.ed;
-    if (!VUE.ed) return;
+    bt.setAttribute('aria-pressed', VUE.ed); card.classList.toggle('ed-on', VUE.ed); card.classList.toggle('iso-on', !VUE.ed && VUE.iso >= 0); bar.hidden = !VUE.ed && VUE.iso < 0;
+    const hi0 = document.getElementById('vue-hint-i'); if (hi0) hi0.textContent = tr(VUE.iso >= 0 ? 'tout afficher' : 'isoler la pièce');
+    if (!VUE.ed) { txt.textContent = ''; bIso.textContent = tr('Isolé'); bIso.setAttribute('aria-pressed', VUE.iso >= 0); bIso.disabled = false; return; }
     const iso = VUE.iso >= 0, h = VUE.hf;
     txt.textContent = h ? (h.a ? tr('Arrondi : chants longueur et largeur') : tr('Chant') + ' ' + tr(NOM[h.k])) + ' · ' + tr('clic : poser / retirer') : '';
     const hi = document.getElementById('vue-hint-i'); if (hi) hi.textContent = tr(iso ? 'tout afficher' : 'isoler la pièce');
@@ -5296,13 +5310,12 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   };
   bt.addEventListener('click', () => entrer(!VUE.ed));
   const isoler = () => {
-    if (!VUE.ed) return;
     if (VUE.iso >= 0) VUE.iso = -1; else if (VUE.sel >= 0 && S.vue[VUE.sel] && !corpsMasque(S.vue[VUE.sel])) VUE.iso = VUE.sel; else return;
     VUE.hf = null; survL(null); refaire();
   };
   bIso.addEventListener('click', isoler);
   document.addEventListener('keydown', e => {
-    if (!VUE.ed || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ((!VUE.ed && VUE.iso < 0) || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.key === 'Escape') { e.preventDefault(); if (VUE.iso >= 0) isoler(); else entrer(false); }
   });
@@ -5331,11 +5344,11 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   cv.addEventListener('pointerdown', e => { bas = e.button === 0 ? [e.clientX, e.clientY] : null; bas2 = e.button === 2 ? [e.clientX, e.clientY] : null; });
   const basculer = s => { const p = s.b && pieceDeCorps(s.b); if (!p || !s.hf) return; editerElementPar(ligneDeCorps(s.b), [s.bi], pc => { if (!pc) return; if (s.hf.a) { const tous = s.hf.a.keys.every(k => pc[k]); s.hf.a.keys.forEach(k => { pc[k] = !tous; }); } else pc[s.hf.k] = !pc[s.hf.k]; }, refaire); };   // individuel : cette pièce seule quitte son groupe de pièces identiques
   cv.addEventListener('pointerup', e => {
-    if (!VUE.ed) return;
     const r = cv.getBoundingClientRect();
+    if (!VUE.ed && e.button !== 2) return;   // le double clic droit (isoler) marche aussi hors édition des chants
     if (e.button === 2) {   // double clic droit sur une pièce : l'isoler (ou tout réafficher) ; un glissé reste un déplacement de la vue
       if (!bas2) return; const d = Math.hypot(e.clientX - bas2[0], e.clientY - bas2[1]); bas2 = null; if (d > 4) { dc = null; return; }
-      const s = sonde(e.clientX - r.left, e.clientY - r.top), now = Date.now();
+      const s = VUE.ed ? sonde(e.clientX - r.left, e.clientY - r.top) : { bi: (pickTri(e.clientX - r.left, e.clientY - r.top, VUE.iso) || { bi: -1 }).bi }, now = Date.now();
       if (dc && now - dc.at < 400 && (VUE.iso >= 0 || s.bi === dc.bi)) { dc = null; if (VUE.iso >= 0) isoler(); else if (s.bi >= 0) { VUE.sel = s.bi; isoler(); } }
       else dc = { bi: s.bi, at: now };
       return;
@@ -5362,7 +5375,7 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   const coin = document.createElement('div'); coin.className = 'vue-coin'; coin.title = "Agrandir / réduire l'aperçu";
   card.append(poignee, coin);
   const bl = document.getElementById('vue-leg');
-  const majLeg = () => { const on = card.classList.contains('flottant') ? card.classList.contains('leg-on') : !card.classList.contains('leg-off'); bl.setAttribute('aria-pressed', on); bl.dataset.tip = on ? 'Masquer la légende' : 'Afficher la légende'; bl.title = bl.dataset.tip; };
+  const majLeg = () => { const on = card.classList.contains('flottant') ? card.classList.contains('leg-on') : !card.classList.contains('leg-off'); bl.setAttribute('aria-pressed', on); bl.dataset.tip = 'Légende'; bl.title = bl.dataset.tip; };
   bl.addEventListener('click', () => { card.classList.toggle(card.classList.contains('flottant') ? 'leg-on' : 'leg-off'); majLeg(); requestAnimationFrame(() => dessinerVue()); });
   let flotte = false, geo = null;   // geo : { x, y, w } position (coin haut gauche) et largeur choisies par l'utilisateur
   const RATIO = 1.3, MARGE = 8;
@@ -5446,9 +5459,22 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
   const fin = () => { VUE.drag = null; VUE.rapide = false; cv.style.cursor = 'grab'; dessinerVue(); };
   cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
   cv.addEventListener('wheel', e => { e.preventDefault(); VUE.zoom = Math.max(0.3, Math.min(8, VUE.zoom * Math.exp(-e.deltaY * 0.0015))); VUE.rapide = true; dessinerVue(); clearTimeout(VUE.t); VUE.t = setTimeout(() => { VUE.rapide = false; dessinerVue(); }, 150); }, { passive: false });
-  const majOpts = () => { const bk = document.getElementById('vue-contour'); if (bk) { bk.setAttribute('aria-pressed', VUE.contour !== false); bk.title = tr(VUE.contour !== false ? 'Masquer les arêtes noires' : 'Afficher les arêtes noires'); } const bf = document.getElementById('vue-fil'); if (bf) { bf.setAttribute('aria-pressed', VUE.fil !== false); bf.title = VUE.fil !== false ? 'Masquer le sens du fil' : 'Afficher le sens du fil'; } const bp = document.getElementById('vue-persp'), bc = document.getElementById('vue-coul'); if (!bp) return; bp.classList.toggle('on', VUE.persp); bp.setAttribute('aria-pressed', VUE.persp); bp.title = VUE.persp ? 'Perspective, focale 65 mm (cliquer pour revenir en isométrique)' : 'Vue isométrique (cliquer pour passer en perspective, focale 65 mm)'; bc.setAttribute('aria-pressed', VUE.coul === 'mat'); bc.querySelector('use').setAttribute('href', VUE.coul === 'mat' ? '#i-massif' : '#i-ensembles'); bc.title = VUE.coul === 'mat' ? 'Couleurs par matière (cliquer pour colorer par sous-ensemble)' : 'Couleurs par sous-ensemble (cliquer pour colorer par matière)'; };
+  const majOpts = () => { const bk = document.getElementById('vue-contour'); if (bk) { bk.setAttribute('aria-pressed', VUE.contour !== false); bk.title = tr(VUE.contour !== false ? 'Masquer les arêtes noires' : 'Afficher les arêtes noires'); } const bf = document.getElementById('vue-fil'); if (bf) { bf.setAttribute('aria-pressed', VUE.fil !== false); bf.title = VUE.fil !== false ? 'Masquer le sens du fil' : 'Afficher le sens du fil'; } const bp = document.getElementById('vue-persp'), bc = document.getElementById('vue-coul'); if (!bp) return; bp.classList.toggle('on', VUE.persp); bp.setAttribute('aria-pressed', VUE.persp); bp.title = VUE.persp ? 'Perspective, focale 65 mm (cliquer pour revenir en isométrique)' : 'Vue isométrique (cliquer pour passer en perspective, focale 65 mm)'; bc.setAttribute('aria-pressed', VUE.coul === 'mat'); bc.querySelector('use').setAttribute('href', VUE.coul === 'mat' ? '#i-massif' : '#i-ensembles'); bc.title = VUE.coul === 'mat' ? 'Matière' : 'Sous-ensemble'; };
   document.getElementById('vue-persp').addEventListener('click', () => { VUE.persp = !VUE.persp; majOpts(); dessinerVue(); });
   majOpts();
+  { /* menu des options : trois traits, les boutons se déploient vers la gauche en cascade */
+    const opts = document.querySelector('.vue-opts'), men = document.getElementById('vue-menu'), its = [...opts.querySelectorAll('.vue-items button')], vis = its.filter(b => getComputedStyle(b).display !== 'none');
+    vis.forEach((b, i) => b.style.setProperty('--i', vis.length - 1 - i)); opts.style.setProperty('--w', (vis.length * 42) + 'px');
+    const ouvre = o => { opts.classList.toggle('ouvert', o); men.setAttribute('aria-expanded', o); its.forEach(b => { b.tabIndex = o ? 0 : -1; }); };
+    ouvre(true);   // menu déroulant désactivé : boutons toujours visibles (fonction gardée, bouton #vue-menu masqué)
+    men.addEventListener('click', () => ouvre(!opts.classList.contains('ouvert')));
+    const tip = document.getElementById('vue-tip'); let sur = null;   // infobulle maison : texte courant du bouton survolé (il change avec l'état), à la place de l'infobulle du navigateur
+    const montre = b => { sur = b; const t = b.getAttribute('title') || b.dataset.tip; if (t) { b._t = t; b.removeAttribute('title'); } tip.textContent = b._t || b.getAttribute('aria-label') || ''; tip.classList.toggle('on', !!tip.textContent); };
+    const cache = () => { if (sur && sur._t && !sur.getAttribute('title')) sur.setAttribute('title', sur._t); sur = null; tip.classList.remove('on'); };
+    [...its, men].forEach(b => { b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') montre(b); }); b.addEventListener('pointerleave', cache); b.addEventListener('focus', () => montre(b)); b.addEventListener('blur', cache);
+      b.addEventListener('click', () => setTimeout(() => { if (sur === b) montre(b); }, 0)); });
+    document.addEventListener('pointerdown', e => { if (opts.classList.contains('ouvert') && !e.target.closest('.vue-opts') && e.target.id !== 'vue3d') return; });
+  }
   document.getElementById('vue-contour').addEventListener('click', () => { VUE.contour = VUE.contour === false; majOpts(); dessinerVue(); });
   document.getElementById('vue-fil').addEventListener('click', () => { VUE.fil = VUE.fil === false; majOpts(); dessinerVue(); });
   document.getElementById('vue-coul').addEventListener('click', () => { VUE.coul = VUE.coul === 'mat' ? 'se' : 'mat'; majOpts(); dessinerVue(); });
