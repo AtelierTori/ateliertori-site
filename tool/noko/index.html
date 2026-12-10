@@ -467,7 +467,8 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 .dec-sw svg { width: 18px; height: 18px; flex: none; } .chs-sw svg { position: relative; width: 28px; height: 28px; padding: 5px; color: var(--muted); transition: color .3s ease; pointer-events: none; }
 .dec-sw[data-libre="0"] > span:first-child, .dec-sw[data-libre="1"] > span:last-child, .chs-sw[data-libre="0"] .c-g, .chs-sw[data-libre="1"] .c-l { color: var(--accent-ink); }
 :root[data-theme="dark"] .dec-sw[data-libre="0"] > span:first-child, :root[data-theme="dark"] .dec-sw[data-libre="1"] > span:last-child, :root[data-theme="dark"] .chs-sw[data-libre="0"] .c-g, :root[data-theme="dark"] .chs-sw[data-libre="1"] .c-l { color: #1d3557; }
-#tva { margin-left: auto; }
+.pbloc .field:has(#tva), .pbloc .field:has(#tva):hover, .pbloc .field:has(#tva):focus-within { justify-content: flex-start; gap: 7px; padding: 0 0 0 4px; background: none; border-color: transparent; outline: 0; }
+.pbloc .field:has(#tva) label { font-size: 11.5px; } #tva { background: var(--panel); margin-left: 0; } #tva:focus, #tva:focus-visible { outline: 0; box-shadow: none; }
 .dec-sw:focus-visible, .chs-sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .dec-sw::before, .chs-sw::before { transition: none; } }
 
