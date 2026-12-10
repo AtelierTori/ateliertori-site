@@ -468,7 +468,7 @@ input[type=date]::-webkit-calendar-picker-indicator { display: none; }
 .dec-sw[data-libre="0"] > span:first-child, .dec-sw[data-libre="1"] > span:last-child, .chs-sw[data-libre="0"] .c-g, .chs-sw[data-libre="1"] .c-l { color: var(--accent-ink); }
 :root[data-theme="dark"] .dec-sw[data-libre="0"] > span:first-child, :root[data-theme="dark"] .dec-sw[data-libre="1"] > span:last-child, :root[data-theme="dark"] .chs-sw[data-libre="0"] .c-g, :root[data-theme="dark"] .chs-sw[data-libre="1"] .c-l { color: #1d3557; }
 .pbloc .field:has(#tva), .pbloc .field:has(#tva):hover, .pbloc .field:has(#tva):focus-within { justify-content: flex-start; gap: 7px; padding: 0 0 0 4px; background: none; border-color: transparent; outline: 0; }
-.pbloc .field:has(#tva) label { font-size: 11.5px; } #tva { background: var(--panel); margin-left: 0; } #tva:focus, #tva:focus-visible { outline: 0; box-shadow: none; }
+.pbloc .field:has(#tva) label { font-size: 11.5px; } #tva { background: var(--panel); margin-left: 0; } .pbloc .field:has(#tva) .lb-coef { margin-left: auto; } #coef { width: 54px; flex: none; text-align: right; padding: 6px 0; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 13px; color: inherit; -moz-appearance: textfield; } #coef:focus { outline: 0; border-bottom-color: var(--accent); } #tva:focus, #tva:focus-visible { outline: 0; box-shadow: none; }
 .dec-sw:focus-visible, .chs-sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .dec-sw::before, .chs-sw::before { transition: none; } }
 
@@ -1151,7 +1151,7 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
           <div class="field"><label for="projet">Projet</label><div class="inp"><input type="text" id="projet" placeholder="Nom du projet" autocomplete="off" style="padding-right:12px"></div></div>
           <div class="field" title="Affiché sur la page de garde du PDF."><label for="client">Client</label><div class="inp"><input type="text" id="client" placeholder="Client" autocomplete="off" style="padding-right:12px"></div></div>
           <div class="field"><label for="date">Date</label><div class="inp"><input type="date" id="date" style="width:100%"><button type="button" class="cal-btn" id="cal-btn" aria-label="Choisir une date" title="Choisir une date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div></div>
-          <div class="field" title="Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %)."><label id="lb-tva">Prix</label><button type="button" id="tva" class="dec-sw" role="switch" aria-checked="false" aria-labelledby="lb-tva" data-libre="0"><span data-v="0">HT</span><span data-v="1">TTC</span></button></div>
+          <div class="field" title="Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %)."><label id="lb-tva">Prix</label><button type="button" id="tva" class="dec-sw" role="switch" aria-checked="false" aria-labelledby="lb-tva" data-libre="0"><span data-v="0">HT</span><span data-v="1">TTC</span></button><label for="coef" class="lb-coef" title="Coefficient de marge : prix de vente HT = prix d'achat HT × coefficient (la TVA s'ajoute ensuite). Appliqué aux montants de la synthèse et du PDF, pas aux prix d'achat saisis.">Marge ×</label><input type="number" id="coef" min="0.1" step="0.05" value="1" title="Coefficient de marge : prix de vente HT = prix d'achat HT × coefficient (la TVA s'ajoute ensuite). Appliqué aux montants de la synthèse et du PDF, pas aux prix d'achat saisis."></div>
           <div class="field" hidden><label id="lb-unites">Unités</label><div class="unites" role="group" aria-labelledby="lb-unites"><button type="button" data-unite="mm" aria-pressed="true" title="Système métrique (mm, m², m³)"><svg aria-hidden="true"><use href="#i-regle-mm"/></svg>mm</button><button type="button" data-unite="in" aria-pressed="false" title="Système impérial (pouces, pieds)"><svg aria-hidden="true"><use href="#i-regle-in"/></svg>in</button></div></div>
         </div>
       </div>
@@ -1263,20 +1263,21 @@ const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
 /** Chute de panneau jugée réutilisable sur un autre projet : au moins 500 mm sur chacun des deux côtés (plus petite, elle est comptée comme perte et facturée). */
 const CHUTE_MIN = 500;
 const SUR_DEFAUT = { pan: 20, mw: 7, mll: 50, me: 5, perte: 25 };   // surcotes : panneaux (pourtour) ; massif : largeur, longueur, épaisseur
-const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, ttc: false, chSous: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
+const S = { projet: '', date: aujourdhui(), kerf: 4, trim: 20, bande: 800, libre: false, ttc: false, coef: 1, chSous: false, sur: { ...SUR_DEFAUT }, fiche: null, pieces: [], stock: [], presets: {}, chants: [], chantDernier: 0, fbx: false, ses: [], nouvelles: [], massifs: [], manuel: false };
 let nextId = 1;
 
 /* ------------------------------------------------------------ stockage local */
 const CLE = 'calepinage-atelier-v2';
 function sauver() {
-  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, ttc: S.ttc === true, chSous: S.chSous, sur2: S.sur, presets: S.presets, chants: S.chants })); } catch (e) { /* stockage indisponible : on continue sans */ }
+  try { histPlanifier(); } catch (e) { /* historique pas encore initialisé */ }
+  try { localStorage.setItem(CLE, JSON.stringify({ v: 3, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, ttc: S.ttc === true, coef: coefMarge(), chSous: S.chSous, sur2: S.sur, presets: S.presets, chants: S.chants })); } catch (e) { /* stockage indisponible : on continue sans */ }
 }
 function charger() {
   try {
     const raw = localStorage.getItem(CLE);
     if (!raw) return;
     const d = JSON.parse(raw);
-    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.ttc = d.ttc === true; S.chSous = d.chSous === true; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
+    S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.ttc = d.ttc === true; S.coef = d.coef > 0 ? +d.coef : 1; S.chSous = d.chSous === true; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur2) Object.assign(S.sur, d.sur2); S.presets = d.v >= 3 ? (d.presets || {}) : {};   // anciens formats mémorisés (avant les formats commerciaux) : abandonnés
   } catch (e) { /* ignoré */ }
 }
 
@@ -1370,7 +1371,7 @@ function enregistrerProjet() {
   const r3 = a => Array.from(a, x => Math.round(x * 1000) / 1000);
   const d = {
     format: 'noko-projet', version: 1, enregistre: new Date().toISOString(),
-    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, ttc: S.ttc === true, chSous: S.chSous, sur: S.sur,
+    projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, ttc: S.ttc === true, coef: coefMarge(), chSous: S.chSous, sur: S.sur,
     fiche: S.fiche, stock: S.stock, massifs: S.massifs, manuel: S.manuel, chants: S.chants, prix: PRIX, fbx: S.fbx === true, ses: S.ses || [],
     pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 })),
     vue: (S.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: r3(b.P), idx: Array.from(b.idx) })),
@@ -1382,9 +1383,9 @@ function enregistrerProjet() {
   a.href = url; a.download = nom; a.style.display = 'none'; document.body.appendChild(a); a.click();
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
 }
-function restaurerProjet(d) {
+function restaurerProjet(d, leger = false) {
   if (!d || d.format !== 'noko-projet' && d.format !== 'tori-projet') throw new Error('Ce fichier ne ressemble pas à un projet enregistré par Atelier Tori Noko.');
-  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.ttc = d.ttc === true; S.chSous = d.chSous === true; S.chants = []; S.chantDernier = d.chantDernier || 0; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur) Object.assign(S.sur, d.sur);
+  S.projet = d.projet || ''; S.client = d.client || ''; S.date = d.date || aujourdhui(); S.kerf = d.kerf ?? 4; S.trim = d.trim ?? 20; S.bande = d.bande ?? 800; S.libre = d.libre === true; S.ttc = d.ttc === true; S.coef = d.coef > 0 ? +d.coef : 1; S.chSous = d.chSous === true; S.chants = []; S.chantDernier = d.chantDernier || 0; if (Array.isArray(d.chants)) { S.chants = d.chants; ELAGUER_CH = true; } if (d.sur) Object.assign(S.sur, d.sur);
   S.fiche = d.fiche || null; marquerExclus(S.fiche); for (const l of S.fiche ? S.fiche.lignes : []) if (l.matLibre && l.mat && !matReconnue(l.mat) && (l.kind === 'panneau' || l.kind === 'massif')) TYPE_LIBRE[norm(l.mat)] = l.kind === 'massif' ? 'e' : 'p';   // matières créées à la main : leur genre est conservé
   S.stock = d.stock || []; S.massifs = Array.isArray(d.massifs) ? d.massifs : []; S.manuel = d.manuel === true; S.nouvelles = []; S.fbx = d.fbx === true; S.ses = Array.isArray(d.ses) ? d.ses : [];
   if (d.prix && typeof d.prix === 'object') { Object.assign(PRIX, d.prix); sauverPrix(); }
@@ -1394,13 +1395,46 @@ function restaurerProjet(d) {
   for (const p of S.pieces) if (!(p.fL > 0)) { const a = surPiece(p); p.fL = r2(p.L - a); p.fW = r2(p.W - a); }   // anciens projets : dimensions finies déduites des dimensions de débit
   for (const o of [...(S.fiche ? S.fiche.lignes : []), ...(S.fiche ? S.fiche.recap : []), ...S.pieces, ...S.stock]) if (o && o.mat) o.mat = abrCP(o.mat);
   nextId = S.pieces.reduce((m, p) => Math.max(m, +p.id || 0), 0) + 1;
-  S.vue = (d.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: Float64Array.from(b.P), idx: Uint32Array.from(b.idx) }));
-  initVue();
-  if (d.camera) Object.assign(VUE, { yaw: d.camera.yaw, pitch: d.camera.pitch, zoom: d.camera.zoom, pan: d.camera.pan });
+  if (!leger) { S.vue = (d.vue || []).map(b => ({ nom: b.nom, court: b.court, se: b.se, vid: b.vid, P: Float64Array.from(b.P), idx: Uint32Array.from(b.idx) })); initVue(); }
+  if (d.camera && !leger) Object.assign(VUE, { yaw: d.camera.yaw, pitch: d.camera.pitch, zoom: d.camera.zoom, pan: d.camera.pan });
   document.getElementById('client').value = S.client;
   alerte('');
   tout();
 }
+
+/* ------------------------------------------------ Annuler / rétablir (Ctrl+Z, Ctrl+Y)
+   On garde des instantanés du projet SANS le maillage 3D (qui ne change pas) : quelques dizaines de ko chacun, 50 au plus (≈ 5 Mo dans le pire cas). */
+const HIST_MAX = 50, H = { pile: [], i: -1, vue: null, t: 0 };
+function instantane() {
+  return JSON.stringify({
+    format: 'noko-projet', version: 1, projet: S.projet, client: S.client || '', date: S.date, kerf: S.kerf, trim: S.trim, bande: S.bande, libre: S.libre, ttc: S.ttc === true, coef: coefMarge(), chSous: S.chSous, sur: S.sur,
+    fiche: S.fiche, stock: S.stock, massifs: S.massifs, manuel: S.manuel, chants: S.chants, chantDernier: S.chantDernier, prix: PRIX, fbx: S.fbx === true, ses: S.ses || [],
+    pieces: S.pieces.map(({ lig, ...p }) => ({ ...p, ligIdx: S.fiche && lig ? S.fiche.lignes.indexOf(lig) : -1 }))
+  }, (k, v) => k === 'incomplet' ? undefined : v);   // « incomplet » est un drapeau recalculé tout seul : il ne doit pas créer d'étape d'annulation
+}
+function histPousser() {
+  clearTimeout(H.t); if (!S.fiche && !S.pieces.length) return;
+  if (S.vue !== H.vue) { H.vue = S.vue; H.pile = []; H.i = -1; }   // nouveau fichier : on repart de zéro
+  const j = instantane(); if (H.pile[H.i] === j) return;
+  H.pile.length = H.i + 1; H.pile.push(j); if (H.pile.length > HIST_MAX) H.pile.shift(); H.i = H.pile.length - 1;
+}
+function histPlanifier() { clearTimeout(H.t); H.t = setTimeout(histPousser, 500); }
+function histAller(sens) {
+  histPousser();
+  const k = H.i + sens; if (k < 0 || k >= H.pile.length) { toast(tr(sens < 0 ? 'Rien à annuler' : 'Rien à rétablir')); return; }
+  H.i = k; const d = JSON.parse(H.pile[k]);
+  for (const c of Object.keys(PRIX)) delete PRIX[c];
+  restaurerProjet(d, true); sauverPrix();
+  toast(tr(sens < 0 ? 'Annulé' : 'Rétabli'));
+}
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const t = e.target, ed = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !/^(button|checkbox|radio|range)$/.test(t.type || ''));
+  if (ed) return;   // dans un champ de saisie : annulation native du champ
+  const k = e.key.toLowerCase();
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); histAller(-1); }
+  else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); histAller(1); }
+});
 
 /* ------------------------------------------------ FBX : sous-ensembles créés à la main, pièces glissées dans un sous-ensemble */
 const nomSE = se => { const e = (S.ses || []).find(x => x.se === String(se)); if (e) return e.label; const l = (S.fiche ? S.fiche.lignes : []).find(x => String(x.se) === String(se)); return l ? l.selabel || '' : ''; };
@@ -2953,7 +2987,7 @@ const EN_EXACT = {
   'total HT · estimatif': 'total excl. tax · estimate', 'Prix non renseigné': 'Price not set', 'Largeur insuffisante': 'Width too small', 'trop étroit': 'too narrow', 'Largeurs': 'Widths', 'Largeur du chant': 'Edge width',
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
-  'Prix': 'Price', 'Prix toutes taxes comprises (TVA 20 %). Clique pour revenir hors taxe.': 'Prices including tax (VAT 20%). Click to go back to excl. tax.', 'Prix hors taxe. Clique pour afficher les prix TTC (+ 20 %).': 'Prices excl. tax. Click to show prices incl. tax (+ 20%).', 'Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %).': 'Price display and entry: excl. tax or incl. tax (VAT 20%).',
+  'Prix': 'Price', 'Marge ×': 'Markup ×', 'Annulé': 'Undone', 'Rétabli': 'Redone', 'Rien à annuler': 'Nothing to undo', 'Rien à rétablir': 'Nothing to redo', 'Coefficient de marge : prix de vente HT = prix d\'achat HT × coefficient (la TVA s\'ajoute ensuite). Appliqué aux montants de la synthèse et du PDF, pas aux prix d\'achat saisis.': 'Markup coefficient: selling price excl. tax = purchase price excl. tax × coefficient (VAT is added after). Applied to the amounts in the summary and the PDF, not to the purchase prices you enter.', 'Prix toutes taxes comprises (TVA 20 %). Clique pour revenir hors taxe.': 'Prices including tax (VAT 20%). Click to go back to excl. tax.', 'Prix hors taxe. Clique pour afficher les prix TTC (+ 20 %).': 'Prices excl. tax. Click to show prices incl. tax (+ 20%).', 'Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %).': 'Price display and entry: excl. tax or incl. tax (VAT 20%).',
   'Utilisé': 'Used',
   "Aujourd'hui": 'Today',
   'Choisir une date': 'Pick a date',
@@ -3325,7 +3359,7 @@ function tableaux() {
   document.getElementById('projet').value = S.projet || ''; document.getElementById('date').value = S.date || '';
   const actives = S.pieces.filter(actif);
   document.getElementById('kerf').value = S.kerf;
-  document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande; majLibre(); majTva(); majChSous(); appliquerPlisCartes();
+  document.getElementById('trim').value = S.trim; document.getElementById('bande').value = S.bande; majLibre(); majTva(); majChSous(); { const c = document.getElementById('coef'); if (c && document.activeElement !== c) c.value = coefMarge(); } appliquerPlisCartes();
   for (const [id, k] of [['sur-pan', 'pan'], ['sur-mw', 'mw'], ['sur-mll', 'mll'], ['sur-me', 'me'], ['sur-perte', 'perte']]) document.getElementById(id).value = S.sur[k];
   document.getElementById('t-stock').innerHTML =
     '<tr><th class="th-mat"><span class="th-type">Type</span><span>Matière</span></th><th>Long</th><th>Larg</th><th>Ep</th><th>Qté<i class="info" title="Quantité vide : stock illimité. Plusieurs formats pour une même matière et épaisseur sont utilisés au mieux. Les formats saisis sont mémorisés dans ce navigateur." aria-label="Information">i</i></th><th>Sens fil</th><th>Prix ' + suffTva() + '</th><th></th></tr>' +
@@ -3535,7 +3569,7 @@ function calculer() {
     <div class="grid-sum">
       ${res.length ? `<div class="stat jaune"><b>${nbFeuilles}</b><span>panneaux à acheter</span></div>
       <div class="stat"><b>${fr(taux)} %</b><span>de matière utilisée</span></div>` : ''}
-      ${aPrix ? `<div class="stat tot"><b>${eurT(coutUtil + coutMassif + coutCh)}</b><span>total ${suffTva()} · estimatif</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
+      ${aPrix ? `<div class="stat tot"><b>${eurT(coutUtil + coutMassif + coutCh)}</b><span>total ${suffTva()} · estimatif${coefTxt()}</span></div>` : res.length ? `<div class="stat"><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
     ${aPrix || chs.length ? (() => {
       return `<table class="buy"><tr><th>Estimation ${suffTva()}</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eurT(o.cout) + '</b>' : '<span class="manque" title="' + esc(tr('Prix non renseigné')) + '">—</span>'}</td></tr>`).join('')}</table>`;
@@ -3973,13 +4007,13 @@ function pagesCalepinage(pages) {
     const ms = [...massifsDuProjet().values()], vt = ms.reduce((a, m) => a + (m.volAch ?? m.vol), 0), E = D.est;
     tuile(p, MG, y, tw, 66, fr(vt, 3) + ' m³', 'de massif à acheter');
     tuile(p, MG + tw + 12, y, tw, 66, String(new Set(ms.map(m => norm(m.mat))).size), new Set(ms.map(m => norm(m.mat))).size > 1 ? 'essences' : 'essence', ACC);
-    if (E && E.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eurT(E.total), 'total ' + suffTva() + ' · estimatif', ROUGE);
+    if (E && E.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eurT(E.total), 'total ' + suffTva() + ' · estimatif' + coefTxt(), ROUGE);
     y += 94; [p, y] = tableEstimationPDF(pages, p, y);
     pages.push(p); return;
   }
   tuile(p, MG, y, tw, 66, String(D.nbFeuilles), D.nbFeuilles > 1 ? 'panneaux à acheter' : 'panneau à acheter', COUL_TYPE.chant, true);
   tuile(p, MG + tw + 12, y, tw, 66, fr(D.taux) + ' %', 'de matière utilisée', ACC);
-  if (D.est && D.est.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eurT(D.est.total), 'total ' + suffTva() + ' · estimatif', ROUGE);
+  if (D.est && D.est.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eurT(D.est.total), 'total ' + suffTva() + ' · estimatif' + coefTxt(), ROUGE);
   else tuile(p, MG + 2 * (tw + 12), y, tw, 66, fr(D.aireStock / 1e6, 2) + ' m²', 'de panneaux au total', ROUGE);
   y += 94;
   titreSection(p, y, 'Panneaux à acheter'); y += 10;
@@ -4423,6 +4457,7 @@ document.addEventListener('input', e => {
   if (t.id === 'client') { S.client = t.value; return; }
   if (t.id === 'projet') { S.projet = t.value; return; }
   if (t.id === 'date') { S.date = t.value; return; }
+  if (t.id === 'coef') { S.coef = +t.value > 0 ? +t.value : 1; sauver(); calculer(); return; }
   if (t.id === 'kerf') { S.kerf = +t.value || 0; planifier(); return; }
   if (t.id === 'trim') { S.trim = +t.value || 0; planifier(); return; }
   if (t.id === 'bande') { S.bande = Math.max(0, +t.value || 0); planifier(); return; }
@@ -5750,7 +5785,8 @@ const eur = v => fr(v, 2) + ' €';
 /* HT / TTC : les prix sont toujours mémorisés hors taxe ; l'interrupteur « Prix » ne change que l'affichage et la saisie (+ 20 %). */
 const TVA = 0.2, kTva = () => S.ttc === true ? 1 + TVA : 1, suffTva = () => S.ttc === true ? 'TTC' : 'HT';
 const affPrix = v => (v === undefined || v === null || v === '' || !(+v)) ? '' : +(+v * kTva()).toFixed(2);   // prix HT mémorisé -> valeur affichée dans un champ
-const eurT = v => eur(v * kTva());
+const coefMarge = () => S.coef > 0 ? S.coef : 1, coefTxt = () => coefMarge() !== 1 ? ' · coef. ' + fr(coefMarge(), 2) : '';
+const eurT = v => eur(v * coefMarge() * kTva());   // prix d'achat HT × coefficient de marge = prix de vente HT ; la TVA s'ajoute ensuite (une seule fois)
 const sigM = m => [norm(m.nom || '').replace(/ standard$/, ''), +m.L || 0, +m.W || 0, +m.ep || 0].join('|');
 const nomM = m => norm(m.nom || '').replace(/ standard$/, '');
 const RETIRES = new Set([{ nom: 'CP replaqué essence fine', L: 3100, W: 1530, ep: 19 }, { nom: 'CP plaqué chêne', L: 3100, W: 1530, ep: 19 }, { nom: 'CP bouleau', L: 3100, W: 1530, ep: 18 }].map(sigM));
