@@ -3578,7 +3578,7 @@ function calculer() {
       ${aPrix ? `<div class="stat tot"><svg aria-hidden="true"><use href="#i-etiquette"/></svg><b>${eurT(coutUtil + coutMassif + coutCh)}</b><span>total ${suffTva()}${coefTxt()}</span></div>` : res.length ? `<div class="stat"><svg aria-hidden="true"><use href="#i-panneau"/></svg><b>${fr(aireStock / 1e6, 2)} m²</b><span>de panneaux au total</span></div>` : ''}
     </div>
     ${aPrix || chs.length ? (() => {
-      return `<table class="buy"><tr><th>Estimation ${suffTva()}</th><th class="r">Quantité</th><th class="r">Coût</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eurT(o.cout) + '</b>' : '<span class="manque" title="' + esc(tr('Prix non renseigné')) + '">—</span>'}</td></tr>`).join('')}</table>`;
+      return `<table class="buy"><tr><th>Estimation ${suffTva()}</th><th class="r">Quantité</th><th class="r">Coût${coefTxt()}</th></tr>${estLignes.map(o => `<tr><td>${esc(o.nom)}</td><td class="r">${fr(o.q, o.u === 'm³' ? 3 : 2)} ${o.u}</td><td class="r">${o.prix ? '<b>' + eurT(o.cout) + '</b>' : '<span class="manque" title="' + esc(tr('Prix non renseigné')) + '">—</span>'}</td></tr>`).join('')}</table>`;
     })() : ''}
     </section>`;
   document.getElementById('synthese').innerHTML = syn;
@@ -3980,7 +3980,7 @@ function tableEstimationPDF(pages, p, y) {
   const mx = [MG, MG + 460, MG + 640, MG + 782];
   if (y + 60 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); }
   titreSection(p, y, 'Estimation ' + suffTva()); y += 10;
-  const tete = () => { teteBande(p, mx[0], y, mx[3] - mx[0], 17); p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Matière et épaisseur'); p.droite(mx[2] - 8, y + 12, 8, true, INK, 'Quantité'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Coût ' + suffTva()); y += 17; };
+  const tete = () => { teteBande(p, mx[0], y, mx[3] - mx[0], 17); p.texte(mx[0] + 8, y + 12, 8, true, INK, 'Matière et épaisseur'); p.droite(mx[2] - 8, y + 12, 8, true, INK, 'Quantité'); p.droite(mx[3] - 8, y + 12, 8, true, INK, 'Coût ' + suffTva() + coefTxt()); y += 17; };
   tete();
   for (const o of E.lignes) {
     if (y + 17 > BAS) { pages.push(p); p = new Pg(); y = entete(p, 'Synthèse'); tete(); }
