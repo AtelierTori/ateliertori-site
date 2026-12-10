@@ -4018,7 +4018,8 @@ function pagesCalepinage(pages) {
     pages.push(p); return;
   }
   tuile(p, MG, y, tw, 66, String(D.nbFeuilles), D.nbFeuilles > 1 ? 'panneaux à acheter' : 'panneau à acheter', COUL_TYPE.chant, true);
-  tuile(p, MG + tw + 12, y, tw, 66, fr(D.taux) + ' %', 'de matière utilisée', ACC);
+  if (D.est && D.est.aPrix) tuile(p, MG + tw + 12, y, tw, 66, eur(D.est.total * kTva()), 'achat ' + suffTva(), ACC);   // comme la synthèse de l'écran : coût d'achat, sans coef
+  else tuile(p, MG + tw + 12, y, tw, 66, fr(D.taux) + ' %', 'de panneau utilisé', ACC);
   if (D.est && D.est.aPrix) tuile(p, MG + 2 * (tw + 12), y, tw, 66, eurT(D.est.total), (coefMarge() !== 1 ? 'revente ' : 'total ') + suffTva() + coefTxt(), ROUGE);
   else tuile(p, MG + 2 * (tw + 12), y, tw, 66, fr(D.aireStock / 1e6, 2) + ' m²', 'de panneaux au total', ROUGE);
   y += 94;
