@@ -1007,6 +1007,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-event
   #t-pieces tr[data-pi] > td:nth-child(17), #t-pieces tr[data-mk] > td:nth-child(16) { right: 34px; }
   #t-pieces tr[data-pi] > td:nth-child(18), #t-pieces tr[data-mk] > td:nth-child(17) { right: 66px; }
   #t-pieces tr.ouvert td.resume .rs-t { display: none !important; }
+  /* fiche ouverte : Long, Larg, Ep puis Long+, Larg+, Ep+ (débit) sur une seule ligne, en plus petit */
+  #t-pieces tr.ouvert td:nth-child(5) { grid-area: 4 / 1 / 5 / 3; } #t-pieces tr.ouvert td:nth-child(6) { grid-area: 4 / 3 / 5 / 5; } #t-pieces tr.ouvert td:nth-child(7) { grid-area: 4 / 5 / 5 / 7; }
+  #t-pieces tr.ouvert td:nth-child(8) { grid-area: 4 / 7 / 5 / 9; } #t-pieces tr.ouvert td:nth-child(9) { grid-area: 4 / 9 / 5 / 11; } #t-pieces tr.ouvert td:nth-child(10) { grid-area: 4 / 11 / 5 / 13; }
+  #t-pieces tr.ouvert td:nth-child(14) { grid-area: 5 / 1 / 6 / 6; } #t-pieces tr.ouvert td:nth-child(15) { grid-area: 5 / 6 / 6 / 13; } #t-pieces tr.ouvert td:nth-child(16) { grid-area: 6 / 1 / 7 / 13; }
+  #t-pieces tr.ouvert td:is(:nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10))::before { font-size: 9.5px; margin-left: 0; white-space: nowrap; }
+  #t-pieces tr.ouvert td:nth-child(8)::before { content: "Long +"; } #t-pieces tr.ouvert td:nth-child(9)::before { content: "Larg +"; } #t-pieces tr.ouvert td:nth-child(10)::before { content: "Ep +"; }
+  #t-pieces tr.ouvert td:is(:nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)) input { font-size: 12.5px; padding-left: 3px; padding-right: 3px; text-align: center; }
+  #t-pieces tr.massif.ouvert td:nth-child(14) { grid-area: 5 / 1 / 6 / 13; } #t-pieces tr.massif.ouvert td:nth-child(15) { grid-area: 6 / 1 / 7 / 13; }
   #t-pieces tr.se td.se-num, #t-pieces tr.se td.se-nom { font-size: 14.5px; font-weight: 700; letter-spacing: 0; } #t-pieces tr.se td.se-nom { padding-right: 0; }
   #t-pieces tr.se td.se-nom { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; } #t-pieces tr.se td.se-nom label { overflow: hidden; text-overflow: ellipsis; } #t-pieces tr.se td.se-n { flex: none; font: 500 11.5px var(--font); color: rgba(255,255,255,.88); padding-right: 2px; }
   #t-pieces tr.sous { margin: 0; padding: 4px 10px; font-size: 12px; }
