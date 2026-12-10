@@ -2992,7 +2992,7 @@ const EN_EXACT = {
   'total HT · estimatif': 'total excl. tax · estimate', 'Prix non renseigné': 'Price not set', 'Largeur insuffisante': 'Width too small', 'trop étroit': 'too narrow', 'Largeurs': 'Widths', 'Largeur du chant': 'Edge width',
   'de panneaux au total': 'of panels in total',
   'Estimation HT': 'Estimate excl. tax',
-  'Prix': 'Price', 'total HT': 'total excl. tax', 'revente HT': 'resale excl. tax', 'achat HT': 'purchase excl. tax', 'achat TTC': 'purchase incl. tax', 'de panneau utilisé': 'of panel used',  'Coef': 'Coef', 'Annulé': 'Undone', 'Rétabli': 'Redone', 'Rien à annuler': 'Nothing to undo', 'Rien à rétablir': 'Nothing to redo', 'Coefficient de marge : prix de vente HT = prix d\'achat HT × coef (la TVA s\'ajoute ensuite). Appliqué aux montants de la synthèse et du PDF, pas aux prix d\'achat saisis.': 'Markup coefficient: selling price excl. tax = purchase price excl. tax × coefficient (VAT is added after). Applied to the amounts in the summary and the PDF, not to the purchase prices you enter.', 'Prix toutes taxes comprises (TVA 20 %). Clique pour revenir hors taxe.': 'Prices including tax (VAT 20%). Click to go back to excl. tax.', 'Prix hors taxe. Clique pour afficher les prix TTC (+ 20 %).': 'Prices excl. tax. Click to show prices incl. tax (+ 20%).', 'Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %).': 'Price display and entry: excl. tax or incl. tax (VAT 20%).',
+  'Prix': 'Price', 'Vues des chants': 'Edge banding views', '3/4 droite, vue du dessus': 'Right 3/4, top view', '3/4 arrière, vue du dessous': 'Rear 3/4, bottom view', 'Gris : sans chant': 'Grey: no edge banding', 'total HT': 'total excl. tax', 'revente HT': 'resale excl. tax', 'achat HT': 'purchase excl. tax', 'achat TTC': 'purchase incl. tax', 'de panneau utilisé': 'of panel used',  'Coef': 'Coef', 'Annulé': 'Undone', 'Rétabli': 'Redone', 'Rien à annuler': 'Nothing to undo', 'Rien à rétablir': 'Nothing to redo', 'Coefficient de marge : prix de vente HT = prix d\'achat HT × coef (la TVA s\'ajoute ensuite). Appliqué aux montants de la synthèse et du PDF, pas aux prix d\'achat saisis.': 'Markup coefficient: selling price excl. tax = purchase price excl. tax × coefficient (VAT is added after). Applied to the amounts in the summary and the PDF, not to the purchase prices you enter.', 'Prix toutes taxes comprises (TVA 20 %). Clique pour revenir hors taxe.': 'Prices including tax (VAT 20%). Click to go back to excl. tax.', 'Prix hors taxe. Clique pour afficher les prix TTC (+ 20 %).': 'Prices excl. tax. Click to show prices incl. tax (+ 20%).', 'Affichage et saisie des prix : hors taxe (HT) ou toutes taxes comprises (TTC, TVA 20 %).': 'Price display and entry: excl. tax or incl. tax (VAT 20%).',
   'Utilisé': 'Used',
   "Aujourd'hui": 'Today',
   'Choisir une date': 'Pick a date',
@@ -4124,6 +4124,40 @@ function pagesCalepinage(pages) {
 
 const IMG_W = 1750, IMG_H = 790;
 let IMG_PDF = null;
+const CH_W = 1000, CH_H = 1133;   // chaque vue : 391 × 443 pt environ (deux vues côte à côte sur la page)
+let IMG_CH = null;   // { bin, types } : image des deux vues des chants (PDF)
+/** Types de chants posés sur des pièces visibles du modèle 3D (vide : pas de page de vues). */
+function typesChantsVue() {
+  if (!(S.vue && S.vue.length && S.vueBox && FACES_CORPS)) return [];
+  const t = new Set();
+  for (const b of S.vue) { if (corpsMasque(b)) continue; const l = ligneDeCorps(b), pc = l ? pieceDe(l) : null; if (pc && actif(pc) && aChants(pc)) t.add(pc.chType || 1); }
+  return [...t].sort((a, b) => a - b);
+}
+async function imageChantsPDF() {
+  const types = typesChantsVue(); if (!types.length) return null;
+  const A = vueChantsRGB(CH_W, CH_H, VUE_PDF[0][0], VUE_PDF[0][1]), B = vueChantsRGB(CH_W, CH_H, VUE_PDF[1][0], VUE_PDF[1][1]); if (!A || !B) return null;
+  const brut = new Uint8Array(2 * CH_W * CH_H * 3);
+  for (let y = 0; y < CH_H; y++) { brut.set(A.subarray(y * CH_W * 3, (y + 1) * CH_W * 3), y * 2 * CH_W * 3); brut.set(B.subarray(y * CH_W * 3, (y + 1) * CH_W * 3), (y * 2 + 1) * CH_W * 3); }
+  const z = new Uint8Array(await new Response(new Blob([brut]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  let bin = ''; for (let i = 0; i < z.length; i += 8192) bin += String.fromCharCode.apply(null, z.subarray(i, i + 8192));
+  return { bin, types };
+}
+const VUE_PDF = [[-0.65, 0.5], [-0.65 + Math.PI, -0.5]];   // 3/4 droite vue du dessus ; 3/4 arrière vue du dessous
+/** Page des chants : deux vues du meuble (pièces en gris, chants en couleur) et la légende des types de chants. Uniquement si des chants sont posés dans la scène 3D. */
+function pageVuesChants(pages) {
+  if (!IMG_CH) return;
+  const p = new Pg(), y0 = entete(p, 'Vues des chants'), haut = y0 + 6, bas = PH - 66, aw = PW - 2 * MG, ah = bas - haut;
+  const k = Math.min(aw / (2 * CH_W), ah / CH_H), w = 2 * CH_W * k, h = CH_H * k, x = MG + (aw - w) / 2;
+  p.o.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(PH - haut - h).toFixed(2)} cm /Im3 Do Q`);
+  p.texte(x + 4, haut + 9, 8, false, MUTED, '3/4 droite, vue du dessus'); p.droite(x + w - 4, haut + 9, 8, false, MUTED, '3/4 arrière, vue du dessous');
+  let lx = MG; const ly = PH - 46;
+  for (const n of IMG_CH.types) {
+    const lib = (libChant(n) || '').trim(), t = 'Chant ' + n + (lib ? '  ·  ' + lib : '');
+    p.rrect(lx, ly - 8, 11, 11, 5.5, hx(couleurCh(n))); p.texte(lx + 16, ly, 8.5, false, INK, t); lx += 16 + lw(t, 8.5, false) + 22;
+  }
+  p.rrect(lx, ly - 8, 11, 11, 5.5, [0.72, 0.74, 0.78]); p.texte(lx + 16, ly, 8.5, false, MUTED, 'Gris : sans chant');
+  pages.push(p);
+}
 function pageGarde(pages) {
   const NOIR = [0, 0, 0], GRIS = [0.4, 0.4, 0.4], FIN = [0.75, 0.75, 0.75];
   const p = new Pg();
@@ -4157,7 +4191,7 @@ function assembler(pages) {
   const im = IMG_PDF || '\xff';
   obj.push(`<< /Type /XObject /Subtype /Image /Width ${IMG_PDF ? IMG_W : 1} /Height ${IMG_PDF ? IMG_H : 1} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${im.length} >>\nstream\n${im}\nendstream`);
   pages.forEach((pg, i) => {
-    obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R /Im2 6 0 R >> >> /Contents ${8 + 2 * i} 0 R >>`);
+    obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R /Im2 6 0 R${IMG_CH ? ` /Im3 ${fb + 8} 0 R` : ''} >> >> /Contents ${8 + 2 * i} 0 R >>`);
     const flux = pg.o.join('\n');
     obj.push(`<< /Length ${flux.length} >>\nstream\n${flux}\nendstream`);
   });
@@ -4172,6 +4206,7 @@ function assembler(pages) {
     const cm = `/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange\n${ent.length} beginbfchar\n${ent.map(e => `<${h4(e[0])}> <${h4(e[1])}>`).join('\n')}\nendbfchar\nendcmap CMapName currentdict /CMap defineresource pop end end`;
     obj.push(`<< /Length ${cm.length} >>\nstream\n${cm}\nendstream`);
   });
+  if (IMG_CH) obj.push(`<< /Type /XObject /Subtype /Image /Width ${2 * CH_W} /Height ${CH_H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${IMG_CH.bin.length} >>\nstream\n${IMG_CH.bin}\nendstream`);
   let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
   obj.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
   const xref = out.length;
@@ -4182,6 +4217,7 @@ function assembler(pages) {
 function genererPDF() {
   const pages = [];
   pagesFiche(pages);
+  pageVuesChants(pages);
   pagesCalepinage(pages);
   if (!pages.length) return null;
   pageGarde(pages);
@@ -4416,6 +4452,7 @@ async function exporterPDF() {
     return;
   }
   IMG_PDF = await imagePDF();
+  try { IMG_CH = await imageChantsPDF(); } catch (e) { IMG_CH = null; }   // la page des vues est facultative : si le rendu échoue, le PDF sort sans elle
   const octets = genererPDF();
   if (!octets) { alerte('Rien à exporter.'); return; }
   alerte('');
@@ -4876,6 +4913,7 @@ document.addEventListener('drop', e => {
 });
 
 /* ------------------------------------------------------------ aperçu 3D (rendu maison, sans bibliothèque) */
+let FACES_CORPS = null;   // renseigné par le mode « édition des chants » : tranches de chaque pièce (sert aussi au PDF)
 const VUE = { ed: false, iso: -1, sel: -1, hf: null, fil: true, yaw: -0.65, pitch: 0.5, zoom: 1, pan: [0, 0], drag: null, mode: 'rot', persp: true, coul: 'se' };
 const seListe = () => [...new Set((S.vue || []).map(v => String(v.se)))].sort((a, b) => numSE(a) - numSE(b));
 const seToutes = () => [...new Set([...(S.vue || []).map(v => String(v.se)), ...S.pieces.map(p => String(p.se || ''))])].sort((a, b) => numSE(a) - numSE(b));
@@ -4953,6 +4991,66 @@ function vueRGB(W, H) {
     for (const i of [2 * y * w + 2 * x, 2 * y * w + 2 * x + 1, (2 * y + 1) * w + 2 * x, (2 * y + 1) * w + 2 * x + 1]) {
       const c = nb[i] ? trait : ib[i] === 255 ? [255, 255, 255] : cols[ib[i]];
       r += c[0]; g += c[1]; bl += c[2];
+    }
+    const o = (y * W + x) * 3; out[o] = r / 4; out[o + 1] = g / 4; out[o + 2] = bl / 4;
+  }
+  return out;
+}
+/** Vue du meuble pour le PDF : pièces en gris (ombrage léger), chants posés en couleur (couleur du type de chant). Retourne les pixels RGB, ou null si rien à montrer. */
+function vueChantsRGB(W, H, yaw, pitch) {
+  const SS = 2, w = W * SS, h = H * SS, { c } = S.vueBox, ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const brut = (P, i) => { const x = P[i] - c[0], y = P[i + 1] - c[1], z = P[i + 2] - c[2], x1 = x * ca - y * sa, y1 = x * sa + y * ca; return [x1, z * cp + y1 * sp, y1 * cp - z * sp]; };
+  const corps = S.vue.filter(b => !corpsMasque(b));
+  let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity, mnz = Infinity, mxz = -Infinity;
+  for (const b of corps) for (let i = 0; i < b.P.length; i += 3) { const q = brut(b.P, i); mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); mnz = Math.min(mnz, q[2]); mxz = Math.max(mxz, q[2]); }
+  if (!corps.length) return null;
+  const S2 = Math.min(w * 0.94 / Math.max(1e-6, mxx - mnx), h * 0.94 / Math.max(1e-6, mxy - mny)), rayon = Math.hypot(mxx - mnx, mxy - mny, mxz - mnz) / 2, mx = (mnx + mxx) / 2, my = (mny + mxy) / 2;
+  const proj = (P, i) => { const q = brut(P, i); return [w / 2 + (q[0] - mx) * S2, h / 2 - (q[1] - my) * S2, q[2]]; };
+  const tris = [];
+  for (const b of corps) {
+    const l = ligneDeCorps(b), pc = l ? pieceDe(l) : null, coul = new Map();
+    if (pc && aChants(pc) && FACES_CORPS) {
+      const cf = FACES_CORPS(b), col = hx(couleurCh(pc.chType || 1)).map(v => v * 255);
+      for (const k of ['cAv', 'cAr', 'cG', 'cD']) if (pc[k]) for (const t of cf[k]) coul.set(t, col);
+      for (const a of b._cfa || []) if (a.keys.every(k => pc[k])) for (const t of a.tris) coul.set(t, col);
+    }
+    for (let t = 0; t + 2 < b.idx.length; t += 3) {
+      const A = brut(b.P, b.idx[t] * 3), B = brut(b.P, b.idx[t + 1] * 3), C = brut(b.P, b.idx[t + 2] * 3);
+      let n = [(B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]), (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])];
+      const ln = Math.hypot(...n) || 1, sh = Math.min(1, Math.abs((n[0] * -0.4 + n[1] * 0.6 + n[2] * -0.7) / ln) / 0.95), cc = coul.get(t);
+      tris.push({ p: [proj(b.P, b.idx[t] * 3), proj(b.P, b.idx[t + 1] * 3), proj(b.P, b.idx[t + 2] * 3)], v: b.vif ? b.vif[t / 3] : [true, true, true], ch: cc || null,
+        c: cc ? cc.map(v => v * (0.78 + 0.22 * sh)) : (g => [g, g, g + 4])(150 + 80 * sh) });
+    }
+  }
+  const zb = new Float32Array(w * h).fill(Infinity), ib = new Int32Array(w * h).fill(-1), nb = new Uint8Array(w * h), cb = new Int32Array(w * h).fill(-1);
+  tris.forEach((t, ti) => {
+    const [A, B, C] = t.p, aire = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]); if (Math.abs(aire) < 1e-9) return;
+    const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(w - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
+    const y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]))), y1 = Math.min(h - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const X = x + 0.5, Y = y + 0.5, w0 = ((B[0] - X) * (C[1] - Y) - (C[0] - X) * (B[1] - Y)) / aire, w1 = ((C[0] - X) * (A[1] - Y) - (A[0] - X) * (C[1] - Y)) / aire, w2 = 1 - w0 - w1;
+      if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
+      const z = w0 * A[2] + w1 * B[2] + w2 * C[2], i = y * w + x; if (z < zb[i]) { zb[i] = z; ib[i] = ti; }
+    }
+  });
+  // arêtes (testées contre le tampon de profondeur) ; celles des tranches à chant, plus épaisses et en couleur, pour qu'on les repère même sur un grand meuble
+  const biais = rayon * 0.004;
+  tris.forEach((t, ti) => { for (let m = 0; m < 3; m++) if (t.v[m] || t.ch) {
+    const p = t.p[m], q = t.p[(m + 1) % 3], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]))), ep = t.ch ? 5 : 3, mk = t.ch ? 2 : 1;
+    for (let j = 0; j <= n; j++) {
+      const f = j / n, x = Math.round(p[0] + (q[0] - p[0]) * f), y = Math.round(p[1] + (q[1] - p[1]) * f), z = p[2] + (q[2] - p[2]) * f;
+      for (let dx = 0; dx < ep; dx++) for (let dy = 0; dy < ep; dy++) {
+        const X = x + dx - (ep >> 1), Y = y + dy - (ep >> 1); if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const i = Y * w + X; if (z <= zb[i] + biais && !(mk === 1 && nb[i] === 2)) { nb[i] = mk; cb[i] = ti; }
+      }
+    }
+  } });
+  const out = new Uint8Array(W * H * 3);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let r = 0, g = 0, bl = 0;
+    for (const i of [2 * y * w + 2 * x, 2 * y * w + 2 * x + 1, (2 * y + 1) * w + 2 * x, (2 * y + 1) * w + 2 * x + 1]) {
+      const cc = nb[i] === 2 ? tris[cb[i]].ch : nb[i] === 1 ? [60, 66, 78] : ib[i] < 0 ? [255, 255, 255] : tris[ib[i]].c;
+      r += cc[0]; g += cc[1]; bl += cc[2];
     }
     const o = (y * W + x) * 3; out[o] = r / 4; out[o + 1] = g / 4; out[o + 2] = bl / 4;
   }
@@ -5337,6 +5435,7 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
     for (const c of compo.values()) if (c.keys.size) { const a = { keys: [...c.keys], tris: c.tris }; b._cfa.push(a); for (const t of c.tris) b._cfat.set(t, a); }
     return cf;
   }
+  FACES_CORPS = faces;
   const pieceDeCorps = b => { const l = b && ligneDeCorps(b); return l ? pieceDe(l) : null; };
   let appl = [], dernierHov = '';
   const majBarre = () => {
