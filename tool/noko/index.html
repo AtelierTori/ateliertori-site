@@ -5273,7 +5273,7 @@ function pickTri(mx, my, seul = -1) {   // seul : n'examiner que ce corps (pièc
       let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const ln = Math.hypot(...n); if (ln < 1e-9) continue; n = n.map(x => x / ln);
       const dW = Math.abs(n[0] * rp.W[0] + n[1] * rp.W[1] + n[2] * rp.W[2]), dL = Math.abs(n[0] * rp.L[0] + n[1] * rp.L[1] + n[2] * rp.L[2]);
       let k = null;
-      if (dW > 0.98) { const o = P[a] * rp.W[0] + P[a + 1] * rp.W[1] + P[a + 2] * rp.W[2]; k = Math.abs(o - eW[1]) < 0.6 ? 'cAv' : Math.abs(o - eW[0]) < 0.6 ? 'cAr' : null; }
+      if (dW > 0.98) { const o = P[a] * rp.W[0] + P[a + 1] * rp.W[1] + P[a + 2] * rp.W[2]; k = Math.abs(o - eW[0]) < 0.6 ? 'cAv' : Math.abs(o - eW[1]) < 0.6 ? 'cAr' : null; }   // avant = côté bas de la largeur (corrigé : c'était inversé)
       else if (dL > 0.98) { const o = P[a] * rp.L[0] + P[a + 1] * rp.L[1] + P[a + 2] * rp.L[2]; k = Math.abs(o - eL[1]) < 0.6 ? 'cD' : Math.abs(o - eL[0]) < 0.6 ? 'cG' : null; }
       if (k) { cf[k].push(t); tk.set(t, k); }
       else if (Math.abs(n[0] * rp.t[0] + n[1] * rp.t[1] + n[2] * rp.t[2]) < 0.3 && dW < 0.98 && dL < 0.98) cand.push(t);   // paroi courbe (quart de rond, congé, chanfrein…)
