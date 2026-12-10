@@ -4122,7 +4122,7 @@ function pagesCalepinage(pages) {
 }
 
 
-const IMG_W = 1750, IMG_H = 790;
+const IMG_W = 2400, IMG_H = 1084;   // vue de la page de garde (même rapport qu'avant)
 let IMG_PDF = null;
 const CH_W = 1000, CH_H = 1133;   // chaque vue : 391 × 443 pt environ (deux vues côte à côte sur la page)
 let IMG_CH = null;   // { bin, types } : image des deux vues des chants (PDF)
@@ -4135,7 +4135,7 @@ function typesChantsVue() {
 }
 async function imageChantsPDF() {
   const types = typesChantsVue(); if (!types.length) return null;
-  const A = vueChantsRGB(CH_W, CH_H, VUE_PDF[0][0], VUE_PDF[0][1]), B = vueChantsRGB(CH_W, CH_H, VUE_PDF[1][0], VUE_PDF[1][1]); if (!A || !B) return null;
+  const o = { gris: true, chants: true, ortho: true }, A = vueRGB(CH_W, CH_H, { ...o, yaw: VUE_PDF[0][0], pitch: VUE_PDF[0][1] }), B = vueRGB(CH_W, CH_H, { ...o, yaw: VUE_PDF[1][0], pitch: VUE_PDF[1][1] }); if (!A || !B) return null;
   const brut = new Uint8Array(2 * CH_W * CH_H * 3);
   for (let y = 0; y < CH_H; y++) { brut.set(A.subarray(y * CH_W * 3, (y + 1) * CH_W * 3), y * 2 * CH_W * 3); brut.set(B.subarray(y * CH_W * 3, (y + 1) * CH_W * 3), (y * 2 + 1) * CH_W * 3); }
   const z = new Uint8Array(await new Response(new Blob([brut]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
@@ -4946,83 +4946,62 @@ function libelleVue(se) {
 }
 
 /** Rendu 3D pour l'impression : faces en aplat (couleur du sous-ensemble), arêtes foncées, sans ombrage, selon l'angle choisi dans le viewer. Renvoie des octets RGB. */
-function vueRGB(W, H) {
-  const SS = 2, w = W * SS, h = H * SS;
-  const { c } = S.vueBox, ca = Math.cos(VUE.yaw), sa = Math.sin(VUE.yaw), cp = Math.cos(VUE.pitch), sp = Math.sin(VUE.pitch);
+/** Fil du bois d'une pièce, selon la même règle que le viewer : axe du fil (ga), panneau cintré éventuel (cin) et sens (gkc). */
+function grainDeCorps(b) {
+  const rp = GLV && GLV.rep ? GLV.rep(b) : null, lgm = ligneDeCorps(b);
+  const gk = (lgm && lgm.mE !== null && lgm.mE !== undefined && lgm.mL !== null ? (lgm.fil === 'court' ? 'W' : 'L') : null) || GRAIN3D.get(String(b.se || '') + '|' + nomDeBase(b.nom));
+  if (!gk) return null;
+  const cin = cintreDe(b), gkc = cin ? ((gk === 'L') === (cin.dev >= cin.larg) ? 'L' : 'W') : gk, ga = cin ? cin.A : rp ? (gk === 'L' ? rp.L : rp.W) : null;
+  return ga ? { cin, gkc, ga } : null;
+}
+/** Rendu logiciel pour le PDF (z-buffer, suréchantillonné ×2) : ombrage par face, arêtes fines, filets du fil du bois.
+    o : { yaw, pitch } (par défaut ceux du viewer) ; gris : pièces en gris au lieu de la couleur du sous-ensemble ; chants : colorer les tranches à chant ; ortho : sans perspective. Retourne les pixels RGB (null si rien à montrer). */
+function vueRGB(W, H, o = {}) {
+  const SS = 2, w = W * SS, h = H * SS, yaw = o.yaw ?? VUE.yaw, pitch = o.pitch ?? VUE.pitch;
+  const { c } = S.vueBox, ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const brut = (P, i) => { const x = P[i] - c[0], y = P[i + 1] - c[1], z = P[i + 2] - c[2], x1 = x * ca - y * sa, y1 = x * sa + y * ca; return [x1, z * cp + y1 * sp, y1 * cp - z * sp]; };
-  // cadrage automatique : l'angle de vue est celui du viewer, l'échelle est ajustée pour que tout le projet remplisse la page
+  // cadrage automatique : l'angle de vue est celui demandé, l'échelle est ajustée pour que tout le projet remplisse l'image
   let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity, mnz = Infinity, mxz = -Infinity;
   const visibles = S.vue.map(b => !corpsMasque(b)), tousMasques = !visibles.some(Boolean);   // corps masqués : absents du PDF comme de la fiche
+  if (tousMasques && o.chants) return null;
   for (const [bi, b] of S.vue.entries()) if (visibles[bi] || tousMasques) for (let i = 0; i < b.P.length; i += 3) { const q = brut(b.P, i); mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); mnz = Math.min(mnz, q[2]); mxz = Math.max(mxz, q[2]); }
   const S2 = Math.min(w * 0.94 / Math.max(1e-6, mxx - mnx), h * 0.94 / Math.max(1e-6, mxy - mny)), rayon = Math.hypot(mxx - mnx, mxy - mny, mxz - mnz) / 2;
   const mx = (mnx + mxx) / 2, my = (mny + mxy) / 2;
   const K = (w / 2) * 65 / 18;   // perspective : focale 65 mm sur capteur de 36 mm de large
-  const D = VUE.persp ? Math.max((mxx - mnx) / 2 * K / (w * 0.47), (mxy - mny) / 2 * K / (h * 0.47)) + rayon * 0.5 : 0;
-  const proj = (P, i) => { const q = brut(P, i); if (!D) return [w / 2 + (q[0] - mx) * S2, h / 2 - (q[1] - my) * S2, q[2]]; const k = K / (D + q[2]); return [w / 2 + (q[0] - mx) * k, h / 2 - (q[1] - my) * k, q[2]]; };
+  const D = VUE.persp && !o.ortho ? Math.max((mxx - mnx) / 2 * K / (w * 0.47), (mxy - mny) / 2 * K / (h * 0.47)) + rayon * 0.5 : 0;
+  const proj = (P, i) => { const q = brut(P, i); if (!D) return [w / 2 + (q[0] - mx) * S2, h / 2 - (q[1] - my) * S2, q[2], 1]; const k = K / (D + q[2]); return [w / 2 + (q[0] - mx) * k, h / 2 - (q[1] - my) * k, q[2], 1 / (D + q[2])]; };
+  const esp = Math.min(S.vueBox.r / 70, 12);   // écartement des filets du fil : le même que dans le viewer
   const tris = [];
-  S.vue.forEach((b, bi) => { if (!visibles[bi]) return; for (let t = 0; t + 2 < b.idx.length; t += 3)
-    tris.push({ id: bi, p: [proj(b.P, b.idx[t] * 3), proj(b.P, b.idx[t + 1] * 3), proj(b.P, b.idx[t + 2] * 3)], v: b.vif ? b.vif[t / 3] : [true, true, true] }); });
-  const zb = new Float32Array(w * h).fill(Infinity), nb = new Uint8Array(w * h), ib = new Uint8Array(w * h).fill(255);
-  for (const t of tris) {
-    const [A, B, C] = t.p, aire = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]); if (Math.abs(aire) < 1e-9) continue;
-    const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(w - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
-    const y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]))), y1 = Math.min(h - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const X = x + 0.5, Y = y + 0.5;
-      const w0 = ((B[0] - X) * (C[1] - Y) - (C[0] - X) * (B[1] - Y)) / aire, w1 = ((C[0] - X) * (A[1] - Y) - (A[0] - X) * (C[1] - Y)) / aire, w2 = 1 - w0 - w1;
-      if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
-      const z = w0 * A[2] + w1 * B[2] + w2 * C[2], i = y * w + x; if (z < zb[i]) { zb[i] = z; ib[i] = t.id; }
-    }
-  }
-  const biais = rayon * 0.004, ep = 3;
-  for (const t of tris) for (let m = 0; m < 3; m++) if (t.v[m]) {
-    const p = t.p[m], q = t.p[(m + 1) % 3], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])));
-    for (let j = 0; j <= n; j++) {
-      const f = j / n, x = Math.round(p[0] + (q[0] - p[0]) * f), y = Math.round(p[1] + (q[1] - p[1]) * f), z = p[2] + (q[2] - p[2]) * f;
-      for (let dx = 0; dx < ep; dx++) for (let dy = 0; dy < ep; dy++) {
-        const X = x + dx - 1, Y = y + dy - 1; if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
-        const i = Y * w + X; if (z <= zb[i] + biais) nb[i] = 1;
-      }
-    }
-  }
-  const cols = S.vue.map(b => melange(baseSE(b.se).hex, 0.72).map(v => v * 255)), trait = [29, 53, 87], out = new Uint8Array(W * H * 3);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    let r = 0, g = 0, bl = 0;
-    for (const i of [2 * y * w + 2 * x, 2 * y * w + 2 * x + 1, (2 * y + 1) * w + 2 * x, (2 * y + 1) * w + 2 * x + 1]) {
-      const c = nb[i] ? trait : ib[i] === 255 ? [255, 255, 255] : cols[ib[i]];
-      r += c[0]; g += c[1]; bl += c[2];
-    }
-    const o = (y * W + x) * 3; out[o] = r / 4; out[o + 1] = g / 4; out[o + 2] = bl / 4;
-  }
-  return out;
-}
-/** Vue du meuble pour le PDF : pièces en gris (ombrage léger), chants posés en couleur (couleur du type de chant). Retourne les pixels RGB, ou null si rien à montrer. */
-function vueChantsRGB(W, H, yaw, pitch) {
-  const SS = 2, w = W * SS, h = H * SS, { c } = S.vueBox, ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const brut = (P, i) => { const x = P[i] - c[0], y = P[i + 1] - c[1], z = P[i + 2] - c[2], x1 = x * ca - y * sa, y1 = x * sa + y * ca; return [x1, z * cp + y1 * sp, y1 * cp - z * sp]; };
-  const corps = S.vue.filter(b => !corpsMasque(b));
-  let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity, mnz = Infinity, mxz = -Infinity;
-  for (const b of corps) for (let i = 0; i < b.P.length; i += 3) { const q = brut(b.P, i); mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); mnz = Math.min(mnz, q[2]); mxz = Math.max(mxz, q[2]); }
-  if (!corps.length) return null;
-  const S2 = Math.min(w * 0.94 / Math.max(1e-6, mxx - mnx), h * 0.94 / Math.max(1e-6, mxy - mny)), rayon = Math.hypot(mxx - mnx, mxy - mny, mxz - mnz) / 2, mx = (mnx + mxx) / 2, my = (mny + mxy) / 2;
-  const proj = (P, i) => { const q = brut(P, i); return [w / 2 + (q[0] - mx) * S2, h / 2 - (q[1] - my) * S2, q[2]]; };
-  const tris = [];
-  for (const b of corps) {
-    const l = ligneDeCorps(b), pc = l ? pieceDe(l) : null, coul = new Map();
-    if (pc && aChants(pc) && FACES_CORPS) {
+  S.vue.forEach((b, bi) => {
+    if (!visibles[bi]) return;
+    const l = ligneDeCorps(b), pc = l ? pieceDe(l) : null, coul = new Map(), gr = o.fil === false ? null : grainDeCorps(b);
+    if (o.chants && pc && actif(pc) && aChants(pc) && FACES_CORPS) {
       const cf = FACES_CORPS(b), col = hx(couleurCh(pc.chType || 1)).map(v => v * 255);
       for (const k of ['cAv', 'cAr', 'cG', 'cD']) if (pc[k]) for (const t of cf[k]) coul.set(t, col);
       for (const a of b._cfa || []) if (a.keys.every(k => pc[k])) for (const t of a.tris) coul.set(t, col);
     }
+    const base = o.gris ? null : melange(baseSE(b.se).hex, 0.72).map(v => v * 255);
     for (let t = 0; t + 2 < b.idx.length; t += 3) {
-      const A = brut(b.P, b.idx[t] * 3), B = brut(b.P, b.idx[t + 1] * 3), C = brut(b.P, b.idx[t + 2] * 3);
-      let n = [(B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]), (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])];
+      const i0 = b.idx[t], i1 = b.idx[t + 1], i2 = b.idx[t + 2], A = brut(b.P, i0 * 3), B = brut(b.P, i1 * 3), C = brut(b.P, i2 * 3);
+      const n = [(B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]), (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])];
       const ln = Math.hypot(...n) || 1, sh = Math.min(1, Math.abs((n[0] * -0.4 + n[1] * 0.6 + n[2] * -0.7) / ln) / 0.95), cc = coul.get(t);
-      tris.push({ p: [proj(b.P, b.idx[t] * 3), proj(b.P, b.idx[t + 1] * 3), proj(b.P, b.idx[t + 2] * 3)], v: b.vif ? b.vif[t / 3] : [true, true, true], ch: cc || null,
-        c: cc ? cc.map(v => v * (0.78 + 0.22 * sh)) : (g => [g, g, g + 4])(150 + 80 * sh) });
+      let s3 = null;   // fil : coordonnée « rangée » de chaque sommet (perpendiculaire au fil), en unités d'écartement
+      if (gr && !cc) {
+        const P3 = i => [b.P[i * 3], b.P[i * 3 + 1], b.P[i * 3 + 2]], a3 = P3(i0), b3 = P3(i1), c3 = P3(i2), u = [b3[0] - a3[0], b3[1] - a3[1], b3[2] - a3[2]], v = [c3[0] - a3[0], c3[1] - a3[1], c3[2] - a3[2]];
+        let nn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const lw3 = Math.hypot(...nn) || 1; nn = nn.map(x => x / lw3);
+        const ga = gr.ga, dg = Math.abs(nn[0] * ga[0] + nn[1] * ga[1] + nn[2] * ga[2]);
+        if (gr.cin) {
+          if (gr.cin.ud && dg < 0.3 && !GLV.tranche(gr.cin, b, t)) s3 = gr.gkc === 'L' ? [a3, b3, c3].map(q => (q[0] * ga[0] + q[1] * ga[1] + q[2] * ga[2]) / esp) : [i0, i1, i2].map(i => GLV.udDev(gr.cin, b, i) / esp);
+        } else if (dg < 0.5) {
+          const pv = [nn[1] * ga[2] - nn[2] * ga[1], nn[2] * ga[0] - nn[0] * ga[2], nn[0] * ga[1] - nn[1] * ga[0]], lp = Math.hypot(...pv) || 1;
+          s3 = [a3, b3, c3].map(q => (q[0] * pv[0] + q[1] * pv[1] + q[2] * pv[2]) / lp / esp);
+        }
+      }
+      tris.push({ p: [proj(b.P, i0 * 3), proj(b.P, i1 * 3), proj(b.P, i2 * 3)], v: b.vif ? b.vif[t / 3] : [true, true, true], ch: cc || null, s: s3,
+        c: cc ? cc.map(x => x * (0.78 + 0.22 * sh)) : base ? base.map(x => x * (0.84 + 0.16 * sh)) : (g => [g, g, g + 4])(150 + 80 * sh) });
     }
-  }
-  const zb = new Float32Array(w * h).fill(Infinity), ib = new Int32Array(w * h).fill(-1), nb = new Uint8Array(w * h), cb = new Int32Array(w * h).fill(-1);
+  });
+  const zb = new Float32Array(w * h).fill(Infinity), ib = new Int32Array(w * h).fill(-1), sb = new Float32Array(w * h).fill(NaN), nb = new Uint8Array(w * h), cb = new Int32Array(w * h).fill(-1);
   tris.forEach((t, ti) => {
     const [A, B, C] = t.p, aire = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]); if (Math.abs(aire) < 1e-9) return;
     const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0]))), x1 = Math.min(w - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
@@ -5030,13 +5009,18 @@ function vueChantsRGB(W, H, yaw, pitch) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const X = x + 0.5, Y = y + 0.5, w0 = ((B[0] - X) * (C[1] - Y) - (C[0] - X) * (B[1] - Y)) / aire, w1 = ((C[0] - X) * (A[1] - Y) - (A[0] - X) * (C[1] - Y)) / aire, w2 = 1 - w0 - w1;
       if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
-      const z = w0 * A[2] + w1 * B[2] + w2 * C[2], i = y * w + x; if (z < zb[i]) { zb[i] = z; ib[i] = ti; }
+      const z = w0 * A[2] + w1 * B[2] + w2 * C[2], i = y * w + x;
+      if (z < zb[i]) {
+        zb[i] = z; ib[i] = ti;
+        if (t.s) { const a = w0 * A[3], bq = w1 * B[3], cq = w2 * C[3]; sb[i] = (a * t.s[0] + bq * t.s[1] + cq * t.s[2]) / (a + bq + cq); }   // interpolation exacte en perspective
+        else sb[i] = NaN;
+      }
     }
   });
-  // arêtes (testées contre le tampon de profondeur) ; celles des tranches à chant, plus épaisses et en couleur, pour qu'on les repère même sur un grand meuble
+  // arêtes (testées contre le tampon de profondeur) ; celles des tranches à chant, plus épaisses et en couleur
   const biais = rayon * 0.004;
   tris.forEach((t, ti) => { for (let m = 0; m < 3; m++) if (t.v[m] || t.ch) {
-    const p = t.p[m], q = t.p[(m + 1) % 3], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]))), ep = t.ch ? 5 : 3, mk = t.ch ? 2 : 1;
+    const p = t.p[m], q = t.p[(m + 1) % 3], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]))), ep = t.ch ? 5 : 2, mk = t.ch ? 2 : 1;
     for (let j = 0; j <= n; j++) {
       const f = j / n, x = Math.round(p[0] + (q[0] - p[0]) * f), y = Math.round(p[1] + (q[1] - p[1]) * f), z = p[2] + (q[2] - p[2]) * f;
       for (let dx = 0; dx < ep; dx++) for (let dy = 0; dy < ep; dy++) {
@@ -5045,14 +5029,22 @@ function vueChantsRGB(W, H, yaw, pitch) {
       }
     }
   } });
-  const out = new Uint8Array(W * H * 3);
+  const trait = [40, 52, 74], out = new Uint8Array(W * H * 3);
+  const px = i => {   // couleur d'un sous-pixel
+    if (nb[i] === 2) return tris[cb[i]].ch;
+    if (nb[i] === 1) return trait;
+    if (ib[i] < 0) return [255, 255, 255];
+    const t = tris[ib[i]], s = sb[i];
+    if (s === s) {   // filet du fil : fin, clair, un peu irrégulier d'une rangée à l'autre
+      const k = Math.floor(s), f = s - k, d = Math.min(f, 1 - f), hs = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1;
+      if (hs > 0.18 && d < 0.05 + 0.08 * hs) return [t.c[0] + (255 - t.c[0]) * 0.5, t.c[1] + (255 - t.c[1]) * 0.5, t.c[2] + (255 - t.c[2]) * 0.5];
+    }
+    return t.c;
+  };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     let r = 0, g = 0, bl = 0;
-    for (const i of [2 * y * w + 2 * x, 2 * y * w + 2 * x + 1, (2 * y + 1) * w + 2 * x, (2 * y + 1) * w + 2 * x + 1]) {
-      const cc = nb[i] === 2 ? tris[cb[i]].ch : nb[i] === 1 ? [60, 66, 78] : ib[i] < 0 ? [255, 255, 255] : tris[ib[i]].c;
-      r += cc[0]; g += cc[1]; bl += cc[2];
-    }
-    const o = (y * W + x) * 3; out[o] = r / 4; out[o + 1] = g / 4; out[o + 2] = bl / 4;
+    for (const i of [2 * y * w + 2 * x, 2 * y * w + 2 * x + 1, (2 * y + 1) * w + 2 * x, (2 * y + 1) * w + 2 * x + 1]) { const cc = px(i); r += cc[0]; g += cc[1]; bl += cc[2]; }
+    const o2 = (y * W + x) * 3; out[o2] = r / 4; out[o2 + 1] = g / 4; out[o2 + 2] = bl / 4;
   }
   return out;
 }
@@ -5305,7 +5297,7 @@ const GLV = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER, bufO); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(A), gl.DYNAMIC_DRAW);
   }
   return {
-    rep: repere, overlay, gv(v) { GV = v; sig = null; },
+    rep: repere, udDev, tranche, overlay, gv(v) { GV = v; sig = null; },
     dessiner(W, H, dpr, ech, D) {
       const cle = S.vue.length + ':' + S.vue.reduce((s, b) => s + b.idx.length, 0) + ':' + seToutes().join(',') + ':' + VUE.coul + (VUE.coul === 'mat' ? matListe().join(',') + S.vue.map(matCorps).join('') : '') + ':' + [...GRAIN3D].join(';') + ':' + (S.fiche ? S.fiche.lignes.map(l => (l.fil || '') + (l.off ? '!' : '') + (l.sousOff || []).join('.')).join('') : '');
       if (this.vue !== S.vue) { VUE.iso = -1; VUE.sel = -1; VUE.hf = null; }   // nouvelle scène : plus de pièce isolée ni sélectionnée
