@@ -1071,8 +1071,8 @@ body.glisse-on, body.glisse-on * { cursor: grabbing !important; user-select: non
     <symbol id="i-chant" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16V7a2.500 2.500 0 0 1 2.500-2.500h10A2.500 2.500 0 0 1 19.500 7v9" stroke-width="1.600"/><path d="M4.5 19.500h15" stroke-width="3.400"/></g></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-ch-av" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L13 3" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
-    <symbol id="i-ch-ar" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 13L13 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
+    <symbol id="i-ch-ar" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L13 3" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
+    <symbol id="i-ch-av" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 13L13 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
     <symbol id="i-ch-g" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M3 3L3 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
     <symbol id="i-ch-d" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M13 3L13 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
@@ -3766,8 +3766,8 @@ const teteBande = (p, x, y, w, h) => p.rrect(x, y, w, h, 7, PANEL2);
 function iconeChants(p, cx, cy, [av, ar, g, d]) {   // petit carré : trait épais sur chaque côté à plaquer
   const w = 15, hh = 11, x1 = cx - w / 2, y1 = cy - hh / 2, x2 = cx + w / 2, y2 = cy + hh / 2;
   p.ligne(x1, y1, x2, y1, 0.5, MUTED); p.ligne(x1, y2, x2, y2, 0.5, MUTED); p.ligne(x1, y1, x1, y2, 0.5, MUTED); p.ligne(x2, y1, x2, y2, 0.5, MUTED);
-  if (av) p.ligne(x1 - 1, y1, x2 + 1, y1, 2.6, INK);
-  if (ar) p.ligne(x1 - 1, y2, x2 + 1, y2, 2.6, INK);
+  if (ar) p.ligne(x1 - 1, y1, x2 + 1, y1, 2.6, INK);   // icône inversée : « avant » = trait en bas
+  if (av) p.ligne(x1 - 1, y2, x2 + 1, y2, 2.6, INK);
   if (g) p.ligne(x1, y1 - 1, x1, y2 + 1, 2.6, INK);
   if (d) p.ligne(x2, y1 - 1, x2, y2 + 1, 2.6, INK);
 }
@@ -3785,7 +3785,7 @@ function iconeChantPDF(p, cx, cy, cote, on) {   // petit carré, trait épais su
   const w = 8, x1 = cx - w / 2, y1 = cy - w / 2, x2 = cx + w / 2, y2 = cy + w / 2, c = on ? INK : GRIS_ICO;
   p.ligne(x1, y1, x2, y1, 0.5, GRIS_ICO); p.ligne(x1, y2, x2, y2, 0.5, GRIS_ICO); p.ligne(x1, y1, x1, y2, 0.5, GRIS_ICO); p.ligne(x2, y1, x2, y2, 0.5, GRIS_ICO);
   if (!on) return;
-  if (cote === 0) p.ligne(x1 - 0.5, y1, x2 + 0.5, y1, 2.2, c); else if (cote === 1) p.ligne(x1 - 0.5, y2, x2 + 0.5, y2, 2.2, c);
+  if (cote === 1) p.ligne(x1 - 0.5, y1, x2 + 0.5, y1, 2.2, c); else if (cote === 0) p.ligne(x1 - 0.5, y2, x2 + 0.5, y2, 2.2, c);   // icône inversée : « avant » (0) = trait en bas
   else if (cote === 2) p.ligne(x1, y1 - 0.5, x1, y2 + 0.5, 2.2, c); else p.ligne(x2, y1 - 0.5, x2, y2 + 0.5, 2.2, c);
 }
 function iconeMatPDF(p, cx, cy, massif) {   // même dessin que les pictogrammes de l'interface (grille 24, traits arrondis)
