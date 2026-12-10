@@ -1245,7 +1245,7 @@ const FORMATS = [   // formats commerciaux courants (plus utilisés en agencemen
   ['trois plis', 2500, 1250], ['3 plis', 2500, 1250], ['osb', 2500, 1250],
   ['mdf', 2800, 2070], ['melamine', 2800, 2070]
 ];
-const AVEC_FIL = /contreplaqu|\bcp\b|trois.?plis|3.?plis|replaqu|placage/i;
+const AVEC_FIL = /contreplaqu|\bcp\b|trois.?plis|3.?plis|\b(re)?plaqu[eé]e?s?(?![a-zà-ÿ])(?! d[e']\s)|placage|veneer/i;   // « plaqué / replaqué » (chêne, noyer…) : un placage porte un fil, quel que soit le panneau dessous (aggloméré, MDF, CP…)
 const modeDefaut = mat => AVEC_FIL.test(mat) ? 'longueur' : 'libre';
 const filDefaut = mat => AVEC_FIL.test(mat) ? 'long' : 'aucun';
 const FILS = [['aucun', 'Pas de sens de fil'], ['long', 'Fil long : traits dans le sens de la longueur du panneau'], ['court', 'Fil court : traits dans le sens de la largeur du panneau']];
@@ -4698,6 +4698,9 @@ function appliquerSens(b, type, v, retour = false) {   // b : un bouton de la li
   else {
     const st = S.stock[i]; if (!st) return; if ((st.fil || 'aucun') === v && retour && v !== 'aucun') v = 'aucun';
     st.fil = v; memoFormat(st);
+    // les pièces de cette matière suivent : sans fil → rotation libre ; avec fil → fil dans la longueur (un choix déjà fait « fil dans la largeur » est conservé)
+    S.pieces.forEach(p => { if (cleGroupe(p.mat, p.ep) !== cleGroupe(st.mat, st.ep)) return; const m = v === 'aucun' ? 'libre' : (p.mode === 'libre' || !p.mode ? 'longueur' : p.mode); if (m !== p.mode) { p.mode = m; fusionDiffere(p.se); } });
+    document.querySelectorAll('tr[data-pi]').forEach(r => { const p = S.pieces[+r.dataset.pi]; if (p) majSens(r, p.mode); });
     b.closest('.seg').querySelectorAll('button').forEach(x => { const on = x.dataset.fil === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   }
   planifier();
