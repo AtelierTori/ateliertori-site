@@ -836,6 +836,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-event
   :root[data-theme="dark"] #btn-menu[aria-expanded="true"] { background: #fff; } :root[data-theme="dark"] #btn-menu[aria-expanded="true"] svg { color: #1d3557; }
   .actions { display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; flex-direction: column; gap: 2px; width: min(290px, calc(100vw - 24px)); padding: 6px; border-radius: 14px; background: var(--panel); box-shadow: 0 10px 30px rgba(29,53,87,.3); }
   .actions.ouvert { display: flex; }
+  /* menu téléphone : fenêtre centrée sur un fond flouté, comme la fenêtre d'export */
+  .actions { position: fixed; top: 64px; right: 12px; left: 12px; margin: 0 auto; width: min(360px, calc(100vw - 24px)); padding: 10px; border-radius: 22px; box-shadow: 0 30px 80px rgba(29,53,87,.35), 0 0 0 1px var(--line); z-index: 90; max-height: calc(100vh - 84px); overflow-y: auto; }
+  #menu-fond { position: fixed; inset: 0; z-index: 80; background: rgba(29,53,87,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: none; } #menu-fond.on { display: block; }
   .actions > button.act, .actions .menu-wrap > button.act { width: 100%; min-height: 46px; justify-content: flex-start; padding: 10px 14px; gap: 12px; border-radius: 10px; background: transparent !important; color: var(--ink) !important; font-size: 15px; font-weight: 500; }
   .actions > button.act:hover:not(:disabled), .actions .menu-wrap > button.act:hover:not(:disabled) { background: var(--panel2) !important; transform: none; }
   .actions > button.act svg, .actions .menu-wrap > button.act svg { width: 20px; height: 20px; }
@@ -4484,8 +4487,9 @@ function planifier() { clearTimeout(minuterie); minuterie = setTimeout(() => { a
 
 (function () {   /* téléphone : le menu déroulant regroupe les actions de l'en-tête */
   const bm = document.getElementById('btn-menu'), nav = document.querySelector('.actions');
-  const fermer = () => { nav.classList.remove('ouvert'); bm.setAttribute('aria-expanded', 'false'); };
-  bm.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('ouvert'); bm.setAttribute('aria-expanded', o); });
+  const fond = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'menu-fond' }));
+  const fermer = () => { nav.classList.remove('ouvert'); fond.classList.remove('on'); bm.setAttribute('aria-expanded', 'false'); };
+  bm.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('ouvert'); fond.classList.toggle('on', o); bm.setAttribute('aria-expanded', o); });
   document.addEventListener('click', e => {
     if (!nav.classList.contains('ouvert')) return;
     const b = e.target.closest('button');
